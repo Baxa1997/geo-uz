@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale: segment, firstRunId } = await params;
   const locale = setPageLocale(segment);
   const [snapshot, t] = await Promise.all([getSnapshot(firstRunId, locale), getTranslations({ locale, namespace: "Report.snapshot" })]);
-  return { title: t("metaTitle", { brand: snapshot.wave.project.brand.name }) };
+  // Sent as a link to one business: it isn't for search engines (its shared card still shows)
+  return { title: t("metaTitle", { brand: snapshot.wave.project.brand.name }), robots: { index: false, follow: false } };
 }
 
 /**
