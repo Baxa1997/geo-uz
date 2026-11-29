@@ -7,10 +7,11 @@ Two things live here:
 
 ## The stack (decided 14 Nov 2026)
 
-- **Supabase** for the database (Postgres) and the login (email code; Google next).
+- **Supabase** for the database (Postgres) only: since 15 Nov 2026 this service sends the login code itself (see
+  "On the server"). Google login comes later.
 - **A server at Contabo** runs this Python service: the API and the runs that ask the assistants.
 - The frontend talks only to this service, which sets the `geo_session` cookie the pages already expect.
-- **Assistants:** ChatGPT and Gemini. Each is asked only when its key is set.
+- **Assistants:** ChatGPT and Gemini. Each is asked only when its key is set and it is in `ANSWER_ENGINES`.
 
 ## Run it on this computer
 
@@ -85,8 +86,9 @@ server, an assistant or an inbox.
 | `GET /runs/{id}/progress` | A run's progress (a project's first check is done when the project is made) |
 | `GET /health` | Which assistants have a key, and which login is on |
 
-**The first run** (`app/firstrun.py`): reads the website and makes the four site checks; a model works out who
-the business is and writes ten questions its customers ask (half Russian, half Uzbek, none naming a business);
+**The first run** (`app/firstrun.py`): reads the website and makes the site checks (four at first, ten since 23 Nov
+2026: "The user's test of 23 Nov 2026" below); a model works out who the business is and writes ten questions its
+customers ask (in the country's languages since 16 Nov, half Russian and half Uzbek in Uzbekistan; none naming a business);
 each is asked once to every assistant, five at a time; a model reads who each answer names, in order, in what
 tone, and whom it recommends; plain code counts the scores. About a minute and a half and about $0.47 on
 ChatGPT alone (`gpt-6.1-terra`, measured 14 Nov 2026). One account may start three a day; the same website
@@ -99,7 +101,8 @@ Beside the `Snapshot` of the contract the result carries `engines` (the scores p
 **Plans, and free then paid (the user's decision, 15 Nov 2026).** A new account's first check is free: ten
 questions to Gemini and five of them to ChatGPT too (`FIRST_RUN_CHATGPT_QUESTIONS`; an assistant asked alone
 gets all ten). The project saved from it is a trial (`billing.status` "trial", `projects.paid` empty): it
-keeps its first check and is not checked again. We switch a plan on by hand, `python -m app.admin plan
+keeps its first check and is not checked again. Standard and Pro are paid through Stripe once its key is set
+("Paying with Stripe" below); until then, and for Enterprise, we switch a plan on by hand, `python -m app.admin plan
 <project id> start|business|agency` (`list` shows the projects), and from then the timer checks it:
 **Standard** (`start`, $34.99 a month) on Mondays with 25 questions, **Pro** (`business`, $79.99) on Mondays
 and Thursdays with 50 questions and the facts check, **Enterprise** (`agency`, custom price) for several
@@ -175,7 +178,7 @@ gathers the spellings of each business with the tracked brands' names among them
 found about each cited site and reads the five most cited new ones. With `FIRST_RUN_REPLAY=true` it asks
 nobody and saves the project's latest check again as a new one: that is how it was first tried. On the server
 the timer `geo-weekly` starts it every day at 01:00 UTC (installed 15 Nov; it checks only paid projects due that
-day: one since 16 Nov, the user's own site, every Monday until it goes back to a trial), with `WEEKLY_RUNS=true`
+day: the user's own site from 16 Nov, none since 22 Nov 2026, when it went back to a trial), with `WEEKLY_RUNS=true`
 so the report names the next check.
 
 **Fixes** (`app/fixes.py`, 15 Nov 2026). After a project is made and after every check, the most cited pages
@@ -214,7 +217,8 @@ server.
 anything is asked, and closed with what came of it (report spec §6.1). A slot is one question (or brand
 question) to one assistant for one run: its wording and language, `discovery` or `branded`, the engine, the
 run, the location the call was told (`{country, city, timezone, set, how}`: ChatGPT's `user_location` is set;
-Gemini on Vertex is told the place in one sentence of its instructions, which is no location setting), and
+Gemini on Vertex was told the place only in one sentence of its instructions until 0.7, and since then also gets
+the city's coordinates: "Location" below), and
 then its status: `completed` (with the model, the cost, whether it searched the web, the answer's row),
 `failed` (with a reason code and the error) or `excluded` (left out, with why: the free first check asks
 ChatGPT half the questions, `free_check_subset`). A retry fills its own slot. The first check writes its slots
@@ -321,12 +325,12 @@ refuses to run with `FIRST_RUN_REPLAY` on. Test: `tests/test_prospects.py` (stan
 
 **Limits against abuse** (22 Nov 2026, the user's numbers; `app/limits.py`, the table `limit_hits`, kept two days):
 a login code sent 5 an hour and 20 a day from one connection and 300 a day in all (the Gmail account's sending
-limit); a free check asked 2 a day from one connection and `FREE_CHECKS_A_DAY` (20) in all; a website read for a first
+limit); a free check asked 2 a day from one connection and `FREE_CHECKS_A_DAY` in all (20 by default, 10 on the server since 25 Nov 2026); a website read for a first
 check 6 a day from one connection; a request form (demo, First Audit) 3 a day from one connection and one a phone a
 day, past which it is answered as sent and dropped. The team's accounts and a replayed check aren't counted. A limit
 for everyone emails the team once that day. The connection is `x-vercel-forwarded-for`, else the first of
-`X-Forwarded-For`, else `X-Real-IP`; the login-code route logs the three until a real login through the site has shown
-which one Vercel sends. Refused: 429 `too_many_codes`, `first_run_limit` (one connection) or `free_checks_busy` (all).
+`X-Forwarded-For`, else `X-Real-IP`; the login-code route logs the three, and the logins through the site on 23 Nov 2026
+showed that Vercel passes the visitor's own address as `x-vercel-forwarded-for`, so each visitor is counted apart. Refused: 429 `too_many_codes`, `first_run_limit` (one connection) or `free_checks_busy` (all).
 
 **Guided tours seen** (23 Nov 2026): `users.seen_tours` (a list, added at start) holds the pages' tours an account has
 seen; `GET /auth/me` returns it as `seenTours`, and `POST /auth/me/tours` `{"tour": "<id>"}` adds one (an id of
@@ -417,7 +421,7 @@ repository.
   Supabase is the database only: the login email is this service's own (`SMTP_*` in the `.env`, a Gmail
   account; `/health` says `"login": "email"`), because Supabase's emails kept the default sign-in link whatever
   its saved templates said. A code reached a real inbox on 15 Nov.
-- Its `.env` holds the OpenAI key and the Google credentials (15 Nov); since 21 Nov `ANSWER_ENGINES=chatgpt`, so `/health` lists `chatgpt` alone (Gemini with Google Search paused for Google's terms; Gemini still reads and writes).
+- Its `.env` holds the OpenAI key and the Google credentials (15 Nov); `ANSWER_ENGINES=chatgpt,gemini` since 23 Nov, so `/health` lists both (it was `chatgpt` from 21 to 23 Nov, Gemini with Google Search paused for Google's terms; the user turned it back on). Gemini also reads and writes, without Google Search.
 - To update: copy `app/` and `requirements.txt` (rsync), `pip install -r requirements.txt` in its `.venv`,
   `systemctl restart geo-backend`.
 - **Backups** (since 24 Nov 2026, the user's "Backups + failure alerts"; the free Supabase plan keeps no copy that can be

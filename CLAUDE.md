@@ -58,7 +58,7 @@ something on the website.
   set (`backend/app/billing.py`); until then, and for Enterprise, a plan is switched on by hand (`python -m app.admin
   plan`). The table is in `PLAN.md`.
 
-## Where the project stands (21 November 2026)
+## Where the project stands (26 November 2026)
 
 Read this section first in a new session: it says what exists, how to run it, and where to go on. The entries
 under "Done" hold the detail, newest first.
@@ -79,15 +79,18 @@ under "Done" hold the detail, newest first.
    `backend/pilot/` from a brief (`backend/pilot/README.md`). Run for real for the first client; on hold until
    the platform's flow is set up (the user, 14 Nov).
 
-**The latest work (17–19 Nov), each merged, pushed and deployed, each waiting for the user's look** (entries
-under "Done"): the name Seenova AI, then its logo as two rounds; the first part of the user's list of 17 Nov
-(speed, loading, fields, the report's section on each assistant, Manbalar rebuilt); Harakatlar made simple,
-with a task for the owner's own AI on every action; Notoʻgʻri faktlar rebuilt; a real PDF download; the
-reader's signature lines gone from the report; the landing page's indicator, the sentence with chips and a
-smaller headline; (19 Nov) full-height screens for the first check and the login, black and gray buttons in the
-dashboard, and Savollar made simple. **(21 Nov) Phase 0 of the report spec**, its test harness and items 0.1–0.3
-(the slot log and the data object with the scope card; counts in the place of the 0–100 score; every percentage
-beside its count), merged, pushed and deployed; 0.1–0.3 confirmed by the user, the harness waiting for their look.
+**The latest work (22–26 Nov), each merged, pushed and deployed, each waiting for the user's look** (entries
+under "Done", newest first): the customers' market read from the website, and websites we can't read, with the two
+owners concerned emailed on 26 Nov and what stops AI from reading a website first in every plan (25–26 Nov); the
+team's admin page; the queue's page moving on by itself; 10 free checks a day, the queue asked by the server every
+15 minutes; the Terms of use, the Privacy policy and the contact; nightly backups and failure alerts; the Answers
+page by language, a loader while a choice loads, a brief for every page of a new project; the picture a shared link
+shows; the site public at www.seenovai.com; each page's tour once per account; Gemini back on; the research and the
+decision page; the user's test of 23 Nov; English as the default language; the free checks' queue; Vercel's
+Analytics; the new prices; "Check for free" going to the login; paying with Stripe (no key yet); limits against
+abuse; Free Snapshots for prospects. Before them, **(21 Nov) Phase 0 of the report spec**: every item built and
+deployed, 0.1–0.3 confirmed by the user. Before that (17–19 Nov): the name Seenova AI and its logo, the list of 17
+Nov's first part, Harakatlar, Notoʻgʻri faktlar and Savollar made simple, the PDF download, full-height screens.
 
 **The user's decisions that hold now:**
 
@@ -97,7 +100,8 @@ beside its count), merged, pushed and deployed; 0.1–0.3 confirmed by the user,
 - Supabase is the database only. The backend sends the login email itself (15 Nov, "switch to backend":
   Supabase's emails kept the default sign-in link through six tests, whatever the saved templates said). A
   server at Contabo runs the backend; the frontend talks only to it. Google login comes later.
-- The prices of 15 Nov ("What the project is", and `PLAN.md`); a plan is switched on by hand.
+- The prices of 22 Nov ("What the project is", and `PLAN.md`); Standard and Pro are paid through Stripe once its key
+  is set, and until then, and for Enterprise, a plan is switched on by hand.
 - The pilot report "is good for now"; its polishing and sending come after the platform's flow is set up.
 - The look is "navy and paper" with our own key icons and Phosphor for the rest; the Uzbek metric names are
   Tilga olinish, Oʻrni, Baho; the name is Seenova AI and the mark two rounds (`frontend/CLAUDE.md`, "Our look").
@@ -115,7 +119,7 @@ waits for their look. The open work, in the order the user picks (ask as a short
    the user's look. Spec §2: Phase 1 waits for the demand signal (at least 5 paid First Audits out of 20 offers);
    until then the First Audits are made with these tools plus the founder's review. The Phase 0 review (21 Nov)
    found three gaps before the demand test; the close-out (branch `phase0-closeout`, merged and deployed 21 Nov) handles them:
-   Gemini paused for Google's terms, each evidence card's channel and place, the
+   Gemini paused for Google's terms (back on since 23 Nov, the user's choice), each evidence card's channel and place, the
    digest's change over the same questions; the links open at www.seenovai.com since 23 Nov.
 1. The rest of the user's list of 17 Nov: the report's competitors and sources (3–4), the bug in the dynamics
    window. Each waits for its screenshots. (Savollar, point 5, was made simple on 18 Nov from the user's own
@@ -228,7 +232,7 @@ that is committed.
    time: a branch for the work, a commit, a merge into `main`, and a push of both. Before any commit, check
    that no key and no client's name is in it.
 
-## Done (as of 18 November 2026)
+## Done (newest first; the latest of 26 November 2026)
 
 - **Built, waiting for the user's look: the first check measures the customers' market, and says when it can't read a
   website (25 Nov), on the branch `market-detect`; merged, pushed and deployed the same day, when the user chose "Deploy +
@@ -541,8 +545,8 @@ that is committed.
   logged in with a throwaway local account with no project and an account with projects (removed after). Type check
   and linter clean. No new variable, no backend change.
 
-- **Built, waiting for the user's look: paying with Stripe (22 Nov), on the branch `stripe-billing`, not committed; no
-  Stripe key yet.** The user: "I have a stripe account … every company will have 7 days free trial"; asked, they chose
+- **Built, waiting for the user's look: paying with Stripe (22 Nov), on the branch `stripe-billing`; merged and pushed
+  the same day, and on the server with the new prices' deploy; no Stripe key yet.** The user: "I have a stripe account … every company will have 7 days free trial"; asked, they chose
   one free report with 7 days to look (no card), the report staying after them with the tracking stopped, and the
   checks paused while a payment fails. `backend/app/billing.py`: Standard and Pro (monthly, or a year for 10 months)
   through Stripe's checkout; the plan paid for, the card, cancelling and invoices on Stripe's billing page; the webhook
@@ -558,7 +562,8 @@ that is committed.
   changed: other pages still offer Telegram (Hisobotlar's "Connect Telegram"); the plan cards' "reports in Telegram" now
   reads "Email and PDF reports" (the user's choice).
 
-- **Built, waiting for the user's look: limits against abuse (22 Nov), on the branch `abuse-limits`, not committed.**
+- **Built, waiting for the user's look: limits against abuse (22 Nov), on the branch `abuse-limits`; merged and pushed the
+  same day, and on the server with the new prices' deploy.**
   The user asked for "limits, and stripe integration"; asked, they chose the free checks, login codes and forms, with
   the numbers proposed: per connection 2 free checks, 6 websites read, 5 login codes an hour and 20 a day, 3 request
   forms a day (one a phone a day); for everyone 20 free checks a day (`FREE_CHECKS_A_DAY`, new) and 300 login codes,
@@ -566,14 +571,14 @@ that is committed.
   codes were asked for (three languages); a refused check reads "No checks left for today"; a form past its limit is
   answered as sent and dropped. Not yet known: which header carries the visitor's address through Vercel (its docs
   don't say for an outside server); the login-code route logs them until the user's own login through the site shows
-  it, before Vercel's login is turned off. Tests: `pytest` 60 pass, `-m page` 20 pass; type check and linter clean.
+  it, before Vercel's login is turned off (answered on 23 Nov: Vercel passes `x-vercel-forwarded-for`). Tests: `pytest` 60 pass, `-m page` 20 pass; type check and linter clean.
   New table `limit_hits` (locked like the others), new variable `FREE_CHECKS_A_DAY` (default 20). Decided at the same
   time, for Stripe (the user has an account): a 7-day trial with one free report and no card; the weekly checks start
   only with a subscription (Standard or Pro through Stripe, Enterprise by agreement); after the 7 days the report
   stays and the tracking stops.
 
 - **Built, waiting for the user's look: Free Snapshots for a list of prospects (22 Nov), on the branch
-  `prospect-snapshots`, not committed.** After "what is next" the user chose "Prospect snapshot command" for the
+  `prospect-snapshots`; merged and pushed the same day, and on the server with the new prices' deploy.** After "what is next" the user chose "Prospect snapshot command" for the
   demand test, and, asked, "Straight away": no review of the draft, as spec §8 sets for the snapshot. `python -m
   app.prospects <websites.txt>` (on the server) makes for each website the free first check without its screens,
   saves it as a trial project on the team's account, and prints and writes to a CSV each snapshot's link, the
@@ -1256,7 +1261,7 @@ that is committed.
   Tried in a browser in Uzbek: the Overview's notice, Tarif, the landing page's prices. No paid request.
 
 - **Built, waiting for the user's look (not yet "done"): fixes and wrong facts, stage 4 of `PLAN.md` (15 Nov),
-  on the branch `real-projects`, not committed.** The user said "yes, start stage 4" (whether "yes" also
+  on the branch `real-projects`; merged into `main` with stages 1–4 on 15 Nov, deployed on 16 Nov.** The user said "yes, start stage 4" (whether "yes" also
   confirmed stages 1–3 was asked and not answered: they stay "waiting"). `backend/app/fixes.py`: the most
   cited pages are read, the actions are made by rule (listings, pages to write, site fixes, wrong facts) and
   keep the client's status from check to check, a done action gets its proof after the next check, and
@@ -1265,7 +1270,7 @@ that is committed.
   Tried by script and in a browser (Harakatlar, Notoʻgʻri faktlar) in Uzbek. No new variable.
 
 - **Built, waiting for the user's look (not yet "done"): the report's delivery, stage 3 of `PLAN.md` (15 Nov),
-  on the branch `real-projects`, not committed.** The user said "start stage 3". A real project's report opens
+  on the branch `real-projects`; merged into `main` with stages 1–4 on 15 Nov, deployed on 16 Nov.** The user said "start stage 3". A real project's report opens
   by its link without login; the backend prints that page as a PDF with a headless Chrome and, after a weekly
   check, emails the summary, the link and the PDF to the address set in Hisobotlar (`backend/app/delivery.py`).
   On a real project the report and the pages say "not checked yet" where they said no wrong fact was found.
@@ -1274,7 +1279,7 @@ that is committed.
   address. Not done: Chrome on the server, an email to a real inbox, the report in Telegram.
 
 - **Built, waiting for the user's look (not yet "done"): the pages' buttons and the weekly check, stage 2 of
-  `PLAN.md` (15 Nov), on the branch `real-projects`, not committed.** The user said "do next stage". On a real
+  `PLAN.md` (15 Nov), on the branch `real-projects`; merged into `main` with stages 1–4 on 15 Nov, deployed on 16 Nov.** The user said "do next stage". On a real
   project the buttons now reach the backend: questions (add, edit, archive, topics, tags, fact-checking),
   competitors (add from the untracked brands, edit, stop tracking, hide), the brand profile, facts, where the
   report goes, a plan request. `backend/app/weekly.py` is the weekly check; it has never asked an assistant
@@ -1283,7 +1288,7 @@ that is committed.
   Telegram, inviting members, the timer on the server. Tried by script and, for adding a question, in a browser.
 
 - **Built, waiting for the user's look (not yet "done"): real projects, stage 1 of `PLAN.md` (15 Nov), on the
-  branch `real-projects`, not committed.** The user asked "so what is next" after the plan; stage 1 needs
+  branch `real-projects`; merged into `main` with stages 1–4 on 15 Nov, deployed on 16 Nov.** The user asked "so what is next" after the plan; stage 1 needs
   nothing from them and no paid request. The setup's last button saves a real project from the first run
   (`POST /projects` with `firstRunId`), and the project list, Overview, Savollar, Javoblar, Raqobatchilar,
   Manbalar, Hisobotlar and Sozlamalar read it from the backend (`backend/app/projects.py`; the slice
@@ -1710,8 +1715,9 @@ that is committed.
 
 3. **Parts that are design only:** the Seenova AI side panel answers every question with a demo reply; Yandex
    and Google's AI answers are marked "tez orada" (Gemini is real since 15 Nov). There is no Telegram bot: the
-   backend answers 501 to connecting one, and only the mocks tie a chat at once. No payment: a plan is switched
-   on by hand (`python -m app.admin plan`), and a new project is a trial with Standard's limits. The backend
+   backend answers 501 to connecting one, and only the mocks tie a chat at once. No payment yet: Stripe's
+   checkout is built (22 Nov) and waits for its key, so a plan is switched on by hand (`python -m app.admin plan`),
+   and a new project is a trial with Standard's limits. The backend
    doesn't serve suggested questions, Discovery, keywords or members yet (empty answers). On sample data only:
    a past week's report shows the latest answers (the mocks keep one run), and every mock project is on Biznes.
 4. **Backend.** Step 0 of `backend/PLAN.md` is done (14 Nov), and stages 1–4 of `PLAN.md` are built (15–16 Nov,
@@ -1739,7 +1745,7 @@ All from `frontend/`: `npm run dev` (development), `npm run build` then `npm run
 - Work on one Phase 0 item at a time. Show me a plan before writing code.
 - Decided with the user on 21 Nov 2026, while planning Phase 0: the baseline's scope card shows 20 slots, 15 completed and 5 excluded, with the reason that the free check asks ChatGPT 5 of the 10 questions (nothing failed: only 15 were planned); a Gemini answer that ran no web search counts as completed and says so ("Gemini searched in k of n"); the report surfaces (the report, its Hisobotlar copy, the PDF, the snapshot, the digest, the email) read the single data object in Phase 0, and the 0–100 score goes from everywhere (Hisobotlar's register, the dashboard's project cards, the landing page's sample report, the email too), while the other pages move to the object later.
 - Decided with the user on 21 Nov 2026, for item 0.9: a page about a topic is suggested only for a topic with at least 3 answers where competitors are named and the client never (the same 3 answers as spec §6.3's topic ranking). **Changed on 23 Nov 2026** (the user's "Build the full plan", after a free check gave 0 actions): a page is suggested for every topic where the answers name other businesses (tracked or not) and never the client, whatever its number of answers, each action saying how many it stands on; the topic ranking keeps the 3. The 0.4 rule changed the same day: a "get listed" action needs neither a checked route nor a tracked competitor beside the site; a route is still only ever ours or a review's, never the AI's.
-- Decided with the user on 21 Nov 2026, after the Phase 0 review (spec §9.3 question 2, the Google Search grounding terms): Google Cloud's Service Specific Terms 20(k) say Grounded Results are shown "only … to the End User who submitted the prompt" and may not be cached, syndicated, resold or analysed (the Gemini API's own terms say the same), so Gemini is paused as an assistant that answers in new checks (`ANSWER_ENGINES=chatgpt` on the server; the free check then asks ChatGPT all 10 questions); past checks stay as they are; the landing page and the plans say Gemini is coming. Spec §9.3 question 1: Vertex takes the city's coordinates (`latLng`), but its effect was never measured. Also for the close-out: each evidence card says its channel and its place (spec rule 3, §4.13, in the scope card's words, never the word "API"), and the digest's biggest change is counted over the questions asked on the same assistant in both checks, its visibility line saying when the check before was asked another way (spec §4.15, §9.2).
+- Decided with the user on 21 Nov 2026, after the Phase 0 review (spec §9.3 question 2, the Google Search grounding terms): Google Cloud's Service Specific Terms 20(k) say Grounded Results are shown "only … to the End User who submitted the prompt" and may not be cached, syndicated, resold or analysed (the Gemini API's own terms say the same), so Gemini is paused as an assistant that answers in new checks (`ANSWER_ENGINES=chatgpt` on the server; the free check then asks ChatGPT all 10 questions); past checks stay as they are; the landing page and the plans say Gemini is coming. **Changed on 23 Nov 2026** (the user's "Turn it on now"): Gemini answers again (`ANSWER_ENGINES=chatgpt,gemini`), on EngProgress's Google Cloud account, until Google answers the letter; the free check asks Gemini 10 and ChatGPT 5, and the landing page and the plans name both. Spec §9.3 question 1: Vertex takes the city's coordinates (`latLng`), but its effect was never measured. Also for the close-out: each evidence card says its channel and its place (spec rule 3, §4.13, in the scope card's words, never the word "API"), and the digest's biggest change is counted over the questions asked on the same assistant in both checks, its visibility line saying when the check before was asked another way (spec §4.15, §9.2).
 - Decided with the user on 21 Nov 2026, for item 0.8: the Free Snapshot reports today's free check as it is asked (10 questions, Gemini 10 and ChatGPT 5); its call to action is a request button with no price (the price and contacts when the user gives them); the digest is copied by hand from Hisobotlar and the snapshot, and opens the report's email.
 - Decided with the user on 21 Nov 2026, for item 0.7: a project without a city is asked from its market's main city (Uzbekistan Tashkent, Kazakhstan Almaty, Kyrgyzstan Bishkek); a project's own city wins; other countries are told the country alone. Gemini on Vertex gets the city's coordinates as its grounding's location (one test call approved and made).
 - Decided with the user on 21 Nov 2026, for item 0.6: three runs of each question only for the paid First Audit, started by hand (`--runs 3`); weekly checks stay at one run until prices are set for more (three would cost Standard more than its $39.99). With several runs the PDF prints in full only the questions where the client or a tracked competitor is named, the others by their beginning.

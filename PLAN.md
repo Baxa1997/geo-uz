@@ -20,10 +20,10 @@ One business can do all of this by itself, on real data, and pay for it:
 The MVP is finished when a first client goes through steps 1–7 without us touching the database by hand.
 
 **Not in the MVP** (each exists as a design, or is planned for after it): the Telegram bot, Yandex, Google login,
-team members, automatic billing, the Seenova AI assistant, Discovery and keyword import, the agency's own
+team members, automatic billing (built through Stripe on 22 Nov 2026, off until its key is set), the Seenova AI assistant, Discovery and keyword import, the agency's own
 branding, a full site audit.
 
-## Where it stands (18 Nov 2026)
+## Where it stands (26 Nov 2026)
 
 | Part | State |
 | --- | --- |
@@ -31,10 +31,12 @@ branding, a full site audit.
 | Login by email | **Real**: the backend sends the code; used on this computer and on the Vercel site |
 | First check | **Real** on ChatGPT and Gemini together since 16 Nov, as "confirm, then check" (the website read, the owner confirms the business, competitors and questions, then the check): $0.84 and about five minutes on the user's own site. It also finds competitors by a web search, asks the brand questions, writes a conclusion and shows results while it runs |
 | Projects and the dashboard | **Built, deployed, waiting for the user's look**: a first check saved as a real project, every page reading and writing it |
-| Checks by plan | **Ran live once** (16 Nov, Standard, the user's own site: 20 answers of 20, $1.63, about seven minutes). The server's timer checks paid projects on their days; one is paid |
+| Checks by plan | **Ran live twice**: 16 Nov (Standard, the user's own site: 20 answers of 20, $1.63, about seven minutes) and 22 Nov (a First Audit of 3 runs on ChatGPT alone: 30 answers of 30, $1.42). The server's timer checks paid projects on their days; none is paid since 22 Nov, when the user's own site went back to a trial |
+| Payment | **Built, waiting for its key**: Standard and Pro through Stripe's checkout and billing page (22 Nov); until `STRIPE_SECRET_KEY` is on the server, a plan is switched on by hand |
+| Free checks | One an account, 10 a day for everyone (`FREE_CHECKS_A_DAY`, 25 Nov); past that a check waits in the queue, which the server asks every 15 minutes, and the team can approve one on the admin page (25 Nov) |
 | The report by link, as a PDF and by email | **Built, waiting for the user's look**. The PDF download (18 Nov) works on this computer; on the live site it waits for Chromium on the server (the site is public at www.seenovai.com since 23 Nov, and `FRONTEND_ORIGIN` is that address). No report email has reached a real inbox yet |
 | Fixes and wrong facts | **Built, waiting for the user's look**. Wrong facts come from the brand answers against the website (16 Nov, no model); a page's brief ran in the live check of 16 Nov; the check against the owner's own facts (Pro) has never run |
-| Backend on the server | Running at `geo-api.shopsready.com` with Supabase's database (in Mumbai), the OpenAI key and Google credentials (since 15 Nov) |
+| Backend on the server | Running at `geo-api.shopsready.com` with Supabase's database (in Mumbai), the OpenAI key and Google credentials (since 15 Nov); nightly backups and failure alerts since 24 Nov |
 | Frontend on Vercel | Deployed, its server in Frankfurt (17 Nov); public at https://www.seenovai.com since 23 Nov (Vercel's own login covers only the vercel.app addresses) |
 | The pilot report (a one-off report made by script) | Works; run once for a first client; on hold until the platform's flow is set up |
 
@@ -42,13 +44,13 @@ branding, a full site audit.
 
 | Plan | Price a month | Checked | Questions | Notes |
 | --- | --- | --- | --- | --- |
-| Free first check | $0 | once | 10 on Gemini, 5 of them on ChatGPT | every new account; costs us about $0.50 |
-| Standard (`start`) | $34.99 (was $39.99) | weekly, Mondays | 25 | checks cost about $9 a month on two assistants |
-| Pro (`business`) | $79.99 (was $89.99) | twice a week, Mondays and Thursdays | 50 | wrong facts included; about $35 a month |
+| Free first check | $0 | once | 10 on Gemini, 5 of them on ChatGPT | every new account; costs us about $0.85 (measured 16 Nov; estimated at $0.50), and the research of 23 Nov adds about $0.10 |
+| Standard (`start`) | $34.99 (was $39.99) | weekly, Mondays | 25 | checks cost about $15 a month on two assistants (measured 16 Nov; estimated at $9) |
+| Pro (`business`) | $79.99 (was $89.99) | twice a week, Mondays and Thursdays | 50 | wrong facts included; about $35 a month (the estimate of 15 Nov, not measured) |
 | Enterprise (`agency`) | Custom | twice a week | 300, several projects | "contact us" |
 
-After the free check nothing more is checked until a plan is paid; we switch plans on by hand
-(`python -m app.admin`). The user proposed Pro "every 2 or 3 days"; it was built as twice a week with 50
+After the free check nothing more is checked until a plan is paid: through Stripe once its key is set, and until
+then, and for Enterprise, we switch plans on by hand (`python -m app.admin`). The user proposed Pro "every 2 or 3 days"; it was built as twice a week with 50
 questions because every other day with 75 would cost $55–80 of the $89.99. The user confirmed that
 correction on 15 Nov ("yes agree with your questions count"). Managed GEO stays on the pages, priced by agreement.
 On 22 Nov 2026 the user set the prices to $34.99, $79.99 and "Custom" (Enterprise; Managed GEO reads "Custom" too);
@@ -128,8 +130,10 @@ The "what to do" half: the part that keeps a small business paying.
 ### Stage 5. Ready for a paying client
 
 - Prices and plans final, shown on the landing page; the plan's limits enforced.
-- Payment by hand at first: the client asks for a plan, we invoice, we switch the plan on.
-- The landing page's claims match the product (the Telegram report, "no sign-up needed").
+- Payment by hand at first: the client asks for a plan, we invoice, we switch the plan on. Stripe's checkout and billing
+  page are built (22 Nov 2026) and wait for `STRIPE_SECRET_KEY` on the server.
+- The landing page's claims match the product (the Telegram report, "no sign-up needed"): settled by the landing page's
+  rebuild of 16 Nov (Telegram "soon", the free check "sign in with your email"), waiting for the user's look.
 - The product's own domain (seenovai.com, the site on it since 23 Nov; the emails not yet); privacy policy and terms
   (built 24 Nov: `/terms`, `/privacy`, waiting for the user's look and a lawyer's read).
 - Limits against abuse on the first check (built 22 Nov); backups of the database (every night since 24 Nov, 7 kept,
@@ -171,7 +175,7 @@ The "what to do" half: the part that keeps a small business paying.
 | --- | --- | --- |
 | Prices against cost | Decided 15 Nov (the table above), with Pro as twice a week and 50 questions, confirmed by the user | — |
 | The Google credentials for Gemini | Set on the server on 15 Nov ("do it"): for now the IELTS project's Google Cloud project, with a copy of its credentials file. A project of GEO's own, to keep the bills apart, is still owed | Stage 5 |
-| Permission to spend, and the keys on the server | The keys are on the server since 15 Nov. The user chooses each paid request; the one paid project is checked every Monday (about $1.63) until it is switched back | — |
+| Permission to spend, and the keys on the server | The keys are on the server since 15 Nov. The user chooses each paid request; no project is paid since 22 Nov (the user's own site went back to a trial), so the server spends by itself only on free checks, 10 a day | — |
 | The product's name and domain | The name is Seenova AI (17 Nov) and the logo two rounds (18 Nov). The site's address is the user's domain, https://www.seenovai.com (public since 23 Nov); a sender on it for the emails is still owed | Stage 5 |
 | Vercel's own login | Settled 23 Nov: the site is public at its own domain (www.seenovai.com), which Vercel's login doesn't cover, and the server's links use it | — |
 | Pilots or self-serve first | Whether to sell hand-made reports while the platform is built | any time |
@@ -180,7 +184,7 @@ The "what to do" half: the part that keeps a small business paying.
 ## What can go wrong
 
 - **Cost.** The largest risk. The dollar prices of 15 Nov cover it as measured on 16 Nov (Standard about $15 a
-  month in checks against $39.99), but the brand questions are a fixed share whatever the plan, and Gemini
+  month in checks against $34.99), but the brand questions are a fixed share whatever the plan, and Gemini
   Flash's price doubles on 1 Jan 2027.
 - **Answers differ between runs** (about half the businesses in common). Three answers per question hide some
   of it; one answer per question, the cheap option, hides none.
