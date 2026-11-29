@@ -10,7 +10,7 @@ It asks ChatGPT and Gemini the questions customers ask ("best dental clinic in T
 in the languages of the business's country (Uzbek and Russian in Uzbekistan), and measures how often a brand
 appears versus competitors, which sources AI cites, and whether facts about the brand are wrong.
 
-## Current phase: real projects on the backend, sample data beside them (18 Nov 2026)
+## Current phase: real projects on the backend, sample data beside them (since 15 Nov 2026)
 On a real project every page reads and writes the backend (`backend/app/`, `backend/README.md`) through the
 slices below. The MOCK data, which matches the API contract below, stays for the landing page's preview, for
 the calls the backend doesn't serve yet, and for working with the slices off (`NEXT_PUBLIC_USE_MOCKS`).
@@ -39,9 +39,10 @@ slices change in the contract below:
   progress (`status`: queued, reading_site, asking, reading_answers, done, failed) and `GET /first-runs/{id}/result` for a `Snapshot` that also carries `engines` (scores per assistant),
   `recommended` (per brand id), `answers`, `description` and `services`; an answer says its `engine`, a mention
   whether it is `recommended`. `POST /snapshot` is not built.
-- Two assistants, ChatGPT and Gemini, from 15 Nov; since 21 Nov 2026 Gemini with Google Search is paused for Google's
-  terms (`ANSWER_ENGINES=chatgpt` on the server): the first check's screens show the assistants `/health` lists
-  (`useAnswerEngines`), and the public pages and plans name ChatGPT with Gemini "soon" (`ENGINES`, `ENGINE_TILES`).
+- Two assistants, ChatGPT and Gemini, from 15 Nov. Gemini with Google Search was paused for Google's terms from 21 to
+  23 Nov 2026 (`ANSWER_ENGINES=chatgpt` on the server) and is back on since 23 Nov (`chatgpt,gemini`, the user's
+  choice): the first check's screens show the assistants `/health` lists (`useAnswerEngines`), so a pause on the
+  server needs no change here; the public pages and plans name both (`ENGINES`, `ENGINE_TILES`, both `live`).
 - **Confirm first, check after (16 Nov; the user: "I don't understand the flow we have … more structured").**
   `/onboarding/first-run` is four numbered steps before anybody is asked (`FirstRunSetup`, `FIRST_CHECK_STEPS`):
   1 the website and the country; 2 the business as we read it; 3 its competitors; 4 the questions (ten at most
@@ -87,8 +88,8 @@ slices change in the contract below:
   page's language (`language`, the email's). A check in the queue (`waiting`) shows `FirstRunQueued`: its place, the
   address the report goes to, and "Back to the home page" in the bar; since 25 Nov 2026 (the server asks the queue every 15
   minutes) the page asks for its check every 30 seconds (`QUEUE_POLL_MS`), so an open tab moves on by itself to the
-  check's progress and then the project, and its note says so. The team runs the queue
-  by hand (`backend/README.md`). The empty dashboard says the check is in the queue, its place and where the report
+  check's progress and then the project, and its note says so. The server asks the queue
+  by itself; the team can also run it by hand or approve a check on the admin page (`backend/README.md`). The empty dashboard says the check is in the queue, its place and where the report
   goes, with a link to it, in the place of "No projects yet" (the user's choice: "Queue on the dashboard").
 - **Every screen of the first check and the login is the window's height (18 Nov; the user: "full page not
   scrolling … buttons must be always visible").** The page never scrolls (`data-screen`, and globals.css keeps
@@ -175,9 +176,9 @@ structured correctly … make it clear everything"): the structure of a clear pr
 words. In order (`SECTION` in marketing/constants, `pages/landing-page.tsx`):
 
 1. **Hero**: the indicator (since 18 Nov: a pill with a dark "Jonli" badge and its live dot, a sparkle, what is
-   new and an arrow to the assistants' section; it says only what the product does: since 21 Nov 2026 "Savollar
-   mijozingiz shahridan beriladi" (Phase 0 item 0.7), no longer "Gemini kuzatuvi qoʻshildi", and never Google's AI
-   answers until they are checked), the headline, one short sentence with the
+   new and an arrow to the assistants' section; it says only what the product does: "Gemini kuzatuvi qoʻshildi"
+   (en "Gemini tracking added"), which read "Savollar mijozingiz shahridan beriladi" (Phase 0 item 0.7) while Gemini
+   was paused, 21–23 Nov 2026; never Google's AI answers until they are checked), the headline, one short sentence with the
    metrics as chips, and **the website field itself** (`SiteForm`: when `first-run` is live it opens the login at
    once with the website in `next`, `/login?next=/onboarding/first-run?site=…`, so step 1 has it after the code;
    with sample data `/check?site=`), a line "free · email · about 5 minutes · book a demo" (the check takes 4–5 minutes, as the first check's screens say; the landing said 2–3 until 22 Nov), then the dashboard preview.
@@ -187,8 +188,8 @@ words. In order (`SECTION` in marketing/constants, `pages/landing-page.tsx`):
    the free check starts right after; a new account goes to its first check after the code, one with projects to
    its dashboard; a visitor already logged in goes through `/dashboard?start=check`, which opens the first check
    for an account without a project.
-2. **Assistants** (`Engines`): ChatGPT "every check"; Gemini (paused since 21 Nov 2026), Google's AI answers and
-   Yandex "soon", then why
+2. **Assistants** (`Engines`): ChatGPT and Gemini "every check" (Gemini read "soon" while it was paused, 21–23 Nov
+   2026), Google's AI answers and Yandex "soon", then why
    these, three StatCounter figures for Uzbekistan with their month (`MARKET_FIGURES`: update the numbers and
    the month in messages together).
 3. **How it works**: three numbered steps and the button.
@@ -396,9 +397,11 @@ A strip of facts across the whole panel (a site's page) steps out of the page's 
 - Measuring ChatGPT = backend calls OpenAI with web search. Analysis can use any model.
 - All mock data lives in `frontend/src/mocks/` and uses the same TypeScript types as the real API.
   One exception runs in production too: `mocks/demo.ts` feeds the landing page's product preview (sample data).
-- UI text in three languages: Uzbek (Latin), Russian, English. Default: Uzbek.
+- UI text in three languages: Uzbek (Latin), Russian, English. Default: English since 22 Nov 2026 (`defaultLocale`,
+  the user's choice; Uzbek until then, and a project's report language still defaults to Uzbek).
 - Label the collection method (the assistant, web search, the date) on every report. Never the model's name
-  (the user, 17 Nov 2026: "we don't have to show which models we used"), and not "API".
+  (the user, 17 Nov 2026: "we don't have to show which models we used"), except on the report's scope card, which
+  names each assistant's model as spec §4.0 asks (Phase 0 item 0.1, 21 Nov 2026). Never the word "API".
 
 ## Stack
 Two separate folders, one git repository:
