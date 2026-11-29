@@ -235,7 +235,9 @@ that is committed.
 
 ## Done (newest first; the latest of 29 November 2026)
 
-- **Built, waiting for the user's look: `robots.txt` and a sitemap (29 Nov), on the branch `robots-sitemap`.** After
+- **Built, waiting for the user's look: `robots.txt` and a sitemap (29 Nov), on the branch `robots-sitemap`; merged,
+  pushed and deployed the same day, when the user chose "commit, push, deploy" (frontend only; live within a minute:
+  both files and the login's `noindex` checked on www.seenovai.com).** After
   "what is next" the user chose "robots.txt + sitemap", the live site's last small item. `/robots.txt` lets search
   engines read the public pages and keeps them off `/api/` and the pages behind the login (dashboard, onboarding,
   settings), and names the sitemap; `/sitemap.xml` lists the home page, the Terms and the Privacy policy in Uzbek,
