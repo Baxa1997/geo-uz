@@ -63,8 +63,11 @@ export function TopFinding({
         ? t("shared", { names: words.names(named.map((rival) => rival.name)), brand, named: found.client_named, answers: found.of })
         : t("client", { brand, named: found.client_named, answers: found.of });
 
+  // On paper the whole block, title and card, stays on one page: with only its answers kept whole, Chrome moved them to
+  // the next page and left the card's empty frame under its title at the foot of the page before (29 Nov 2026). A card
+  // taller than a page (many runs) is still split, as Chrome splits anything that can't fit.
   return (
-    <div data-block="top-finding" className="flex flex-col gap-2">
+    <div data-block="top-finding" className="flex flex-col gap-2 print:break-inside-avoid">
       <BlockTitle>{t("title")}</BlockTitle>
       <ReportCard className="flex flex-col gap-3 p-4">
         <div className="flex flex-col gap-1">

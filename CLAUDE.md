@@ -239,6 +239,16 @@ that is committed.
 
 ## Done (newest first; the latest of 29 November 2026)
 
+- **Built, waiting for the user's look: the top finding kept whole on paper (29 Nov), on the branch
+  `report-page-break`.** Seen while trying Chrome on the server, and chosen by the user next ("Fix the report's page
+  break"): on paper the summary's top finding ("Asosiy xulosa") left its title and its card's empty frame at the foot
+  of page 2 and its content on page 3, as only its answers were kept whole. Now the block, title and card, stays on one
+  page (`top-finding.tsx`, `print:break-inside-avoid`, as its "open shelf" version already did). Tried on the team's
+  test project's report, read from the live backend by a local dev server and printed with Chrome on this computer:
+  before, page 2 ended on the title; after, it ends on the summary's last line and page 3 opens with the whole card, in
+  Uzbek (36 pages) and English (35), the page counts unchanged; the Free Snapshot, which shows the same card, stays one
+  page in the three languages. Type check and linter clean; `pytest -m page` 20 pass. No new variable.
+
 - **Parked, the user's choice: Chrome on the server for the PDF (29 Nov), on the branch `server-pdf`; merged and
   pushed the same day, the guard not deployed (it matters only once `CHROME_PATH` is set; it goes to the server with
   it).** After "what is next" the user chose "Chromium on the server"; told why it is needed (a real PDF file from the
@@ -262,9 +272,8 @@ that is committed.
   Built on the branch: `delivery.pdf` refuses a print of one page (`not_the_report`; a report's first page is its
   letterhead and scope card), so a checkpoint or error page is never downloaded, kept or emailed
   (`tests/test_delivery.py`; `pytest` 107 pass). Waiting on the user: a Bypass rule for the server's address in
-  Vercel's Firewall; then the guard is deployed, `CHROME_PATH` set and a PDF tried through the site. Seen, not
-  changed: on paper the summary's last card (the top finding) leaves its empty frame at the foot of page 2 and its
-  content on page 3.
+  Vercel's Firewall; then the guard is deployed, `CHROME_PATH` set and a PDF tried through the site. Seen on the
+  way: on paper the summary's top finding left its empty frame at the foot of page 2 (fixed the same day, below).
 
 - **Built, waiting for the user's look: `robots.txt` and a sitemap (29 Nov), on the branch `robots-sitemap`; merged,
   pushed and deployed the same day, when the user chose "commit, push, deploy" (frontend only; live within a minute:
