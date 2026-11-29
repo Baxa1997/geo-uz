@@ -1,28 +1,63 @@
+import { CaretDownIcon as ChevronDown } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { useTranslations } from "next-intl";
 import { seriesBrands } from "@/shared/helpers/scores";
 import { cn } from "@/shared/helpers/utils";
-import type { Report, WaveMetrics, WaveResponse } from "@/shared/types/api";
+import type { Report, Tone, WaveBrand, WaveMetrics, WaveResponse } from "@/shared/types/api";
 import { useCountWords } from "@/shared/hooks/use-count-words";
 import { BlockTitle, PercentBar, ReportCard, ReportTable, Share } from "./report-parts";
 import { ReportTrend } from "./report-trend";
-import { WhoAppeared } from "./shelf-status";
+
+/** The untracked businesses listed beside the tracked brands; the rest are folded under the table. */
+const OTHERS_SHOWN = 8;
+/** At most this many, when the names after the eighth are named as often as it (ties are not cut in two). */
+const OTHERS_MAX = 12;
+/** A row of several businesses, or one not tracked: its bar in gray, as no brand's color is its own. */
+const NEUTRAL = "var(--rival-strong)";
+
+/** One business in the list: a tracked brand (its id) or a name the answers used (its spelling). */
+interface Entry {
+  key: string;
+  name: string;
+  named: number;
+  tracked: boolean;
+  own: boolean;
+}
 
 /**
- * Where the client stands among the tracked brands (report spec §4.4, Phase 0 item 0.2): every one of them,
- * the most named first, each with the buyers' answers that name it, its rank (brands named equally often
- * share it, a brand named nowhere has none), its tone per mention, its place where an answer lists brands in
- * a numbered list, and its share of voice once the brands are mentioned often enough. Their visibility over
- * the checks follows as lines from the second check.
+ * Where the client stands among every business AI named (report spec §4.4, rule 7; the user's choice of 29 Nov 2026,
+ * "One list of all named", after the conclusion called the most named tracked brand the leader at 2 of 15 answers
+ * while a name not tracked was in 7): every tracked brand, 0 too, and the names the answers used most, marked
+ * "unverified", in one list, the most named first; businesses named equally often share a row (spec §6.3: ties
+ * grouped). No rank number: the list goes on under the table, and a place among names not shown would mislead.
+ * Each tracked brand's tone and place are said once under it, when they are the same for every brand, and its
+ * share of voice once the brands are mentioned often enough. Their visibility over the checks follows from the
+ * second check.
  */
-export function CompetitivePosition({ report, metrics, wave }: { report: Report; metrics: WaveMetrics; /** The check's data object: the businesses named that aren't tracked (spec rule 7). */ wave?: WaveResponse }) {
+export function CompetitivePosition({ report, metrics, wave }: { report: Report; metrics: WaveMetrics; /** The check's data object: the businesses named that aren't tracked. */ wave: WaveResponse }) {
   const t = useTranslations("Report.competitors");
   const words = useCountWords();
   const brands = seriesBrands(report.project);
   const colors = new Map(brands.map((brand) => [brand.id, brand.color]));
   const compared = report.history.length > 1;
-  const { share_of_voice: share } = metrics.brands;
-  // The most named first; the client first among those named as often, then the project's order
-  const rows = [...metrics.brands.rows].sort((a, b) => b.named - a.named || Number(b.own) - Number(a.own));
+  const { providers } = wave.metrics;
+  const answers = providers.answers;
+
+  const others = providers.rows.filter((row) => !row.tracked);
+  let cut = Math.min(OTHERS_SHOWN, others.length);
+  while (cut < others.length && cut < OTHERS_MAX && others[cut].answers > 1 && others[cut].answers === others[cut - 1].answers) cut += 1;
+  const rest = others.slice(cut);
+  // The most named first; at equal counts the client, then the tracked brands in the project's order, then the names
+  const entries: Entry[] = [
+    ...metrics.brands.rows.map((row) => ({ key: row.id, name: row.name, named: row.named, tracked: true, own: row.own })),
+    ...others.slice(0, cut).map((row) => ({ key: row.key, name: row.name, named: row.answers, tracked: false, own: false })),
+  ].sort((a, b) => b.named - a.named || Number(b.own) - Number(a.own) || Number(b.tracked) - Number(a.tracked));
+  // Businesses named equally often share a row; the client keeps a row of its own, first among them
+  const rows: Entry[][] = [];
+  for (const entry of entries) {
+    const last = rows.at(-1);
+    if (last && last[0].named === entry.named && !last[0].own && !entry.own) last.push(entry);
+    else rows.push([entry]);
+  }
 
   return (
     <div className="flex flex-col gap-3.5">
@@ -30,72 +65,59 @@ export function CompetitivePosition({ report, metrics, wave }: { report: Report;
         <ReportTable
           head={
             <>
-              <th scope="col" className="w-24 @lg:w-28">
-                {t("rank")}
-              </th>
-              <th scope="col">{t("brand")}</th>
+              <th scope="col">{t("business")}</th>
               <th scope="col" className="w-24 @xl:w-48">
                 {t("named")}
               </th>
-              <th scope="col" className="hidden w-32 @lg:table-cell">
-                {t("tone")}
-              </th>
-              <th scope="col" className="hidden w-36 @2xl:table-cell">
-                {t("position")}
-              </th>
-              {share.shown && (
-                <th scope="col" className="hidden w-28 @2xl:table-cell">
-                  {t("shareOfVoice")}
-                </th>
-              )}
             </>
           }
         >
-          {rows.map((row) => (
-            <tr key={row.id} className={cn("align-top", row.own && "bg-you-soft/40")}>
-              <td className="pl-4! text-muted-foreground">
-                <span data-metric={`brand.${row.id}.rank`}>{words.rank(row)}</span>
-              </td>
-              <th scope="row" className="text-left">
-                <span className="flex min-w-0 items-center gap-2">
-                  <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={{ background: colors.get(row.id) }} />
-                  <span className={cn("truncate", row.own ? "font-semibold" : "font-medium")}>
-                    {row.name}
-                    {row.own && <span className="font-normal text-muted-foreground"> · {t("you")}</span>}
+          {rows.map((row, rowIndex) => {
+            const [first] = row;
+            const color = row.length === 1 && first.tracked ? colors.get(first.key) : NEUTRAL;
+            return (
+              <tr key={row.map((entry) => entry.key).join(" ")} className={cn("align-top", first.own && "bg-you-soft/40")}>
+                <th scope="row" className="text-left font-normal">
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1">
+                    {row.map((entry) => (
+                      <li key={entry.key} className="flex min-w-0 items-baseline gap-2">
+                        {entry.tracked ? (
+                          <span aria-hidden className="size-2.5 shrink-0 translate-y-px rounded-[3px]" style={{ background: colors.get(entry.key) }} />
+                        ) : (
+                          <span aria-hidden className="size-2.5 shrink-0 translate-y-px rounded-[3px] border border-dashed border-muted-foreground" />
+                        )}
+                        {/* The name and its tag as one line of text, so on a phone the tag wraps after the name, not the name */}
+                        <span className="min-w-0">
+                          <span
+                            className={entry.own ? "font-semibold" : "font-medium"}
+                            {...(entry.tracked ? { "data-metric": `brand.${entry.key}.mentions`, "data-k": entry.named, "data-n": answers, "data-tie": rowIndex } : {})}
+                          >
+                            {entry.name}
+                          </span>
+                          {entry.own && <span className="text-muted-foreground"> · {t("you")}</span>}
+                          {!entry.tracked && <span className="text-xs whitespace-nowrap text-muted-foreground"> {t("unverified")}</span>}
+                          {/* Each business with its count for a screen reader; the row's count is drawn once */}
+                          {row.length > 1 && <span className="sr-only"> {words.fraction(entry.named, answers)}</span>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </th>
+                <td>
+                  <span className="flex items-center gap-2.5" aria-hidden={row.length > 1 || undefined}>
+                    <PercentBar value={answers > 0 ? (first.named / answers) * 100 : 0} color={color} className="hidden w-24 shrink-0 @xl:block" />
+                    <span className="font-semibold tabular-nums">{words.fraction(first.named, answers)}</span>
                   </span>
-                </span>
-                {/* Narrow: tone and place under the name */}
-                <span className="mt-0.5 block text-xs font-normal text-muted-foreground @lg:hidden">{words.tone(row)}</span>
-              </th>
-              <td>
-                <span className="flex items-center gap-2.5">
-                  <PercentBar value={row.answers > 0 ? (row.named / row.answers) * 100 : 0} color={colors.get(row.id)} className="hidden w-24 shrink-0 @xl:block" />
-                  <span data-metric={`brand.${row.id}.mentions`} data-k={row.named} data-n={row.answers} className="font-semibold tabular-nums">
-                    {words.fraction(row.named, row.answers)}
-                  </span>
-                </span>
-              </td>
-              <td className="hidden @lg:table-cell">
-                <span data-metric={`brand.${row.id}.sentiment`}>{words.tone(row)}</span>
-              </td>
-              <td className="hidden @2xl:table-cell">
-                <span data-metric={`brand.${row.id}.position`}>{words.position(row)}</span>
-              </td>
-              {share.shown && <td className="hidden tabular-nums @2xl:table-cell">{share.shares?.[row.id] ? <Share k={share.shares[row.id]?.k ?? 0} n={share.shares[row.id]?.n ?? 0} /> : words.na}</td>}
-            </tr>
-          ))}
+                </td>
+              </tr>
+            );
+          })}
         </ReportTable>
+        {rest.length > 0 && <RestOfNames rest={rest} answers={answers} />}
       </ReportCard>
-      {!share.shown && <p className="text-xs text-pretty text-muted-foreground">{t("noShareOfVoice", { mentions: share.mentions, minimum: share.minimum })}</p>}
 
-      {/* The businesses the answers named that aren't tracked: the competitors confirmed at the start are often not the
-          ones AI names (the user's test of 23 Nov 2026: 5 tracked, named once; 27 others) */}
-      {wave && (
-        <div className="flex flex-col gap-2 print:break-inside-avoid">
-          <BlockTitle>{t("othersTitle")}</BlockTitle>
-          <WhoAppeared wave={wave} othersOnly />
-        </div>
-      )}
+      <TrackedNotes metrics={metrics} />
+      <p className="-mt-1.5 text-xs text-pretty text-muted-foreground">{t("countNote", { answers })}</p>
 
       {compared && (
         <div className="flex flex-col gap-2 print:break-inside-avoid">
@@ -106,5 +128,115 @@ export function CompetitivePosition({ report, metrics, wave }: { report: Report;
         </div>
       )}
     </div>
+  );
+}
+
+/** The names past the list, folded on the screen with their counts; on paper the line that says how many. */
+function RestOfNames({ rest, answers }: { rest: WaveResponse["metrics"]["providers"]["rows"]; answers: number }) {
+  const t = useTranslations("Report.competitors");
+  const words = useCountWords();
+  const counts = rest.map((row) => row.answers);
+  const [least, most] = [Math.min(...counts), Math.max(...counts)];
+  const label = least === most ? t("moreSame", { count: rest.length, named: most }) : t("moreRange", { count: rest.length, least, most });
+  return (
+    <details className="group border-t px-4 py-2.5 text-sm">
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-muted-foreground hover:text-foreground print:cursor-auto [&::-webkit-details-marker]:hidden">
+        {label}
+        <ChevronDown aria-hidden className="size-3.5 transition-transform group-open:rotate-180 print:hidden" />
+      </summary>
+      <ul className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2 @3xl:grid-cols-3">
+        {rest.map((row) => (
+          <li key={row.key} className="flex items-baseline gap-2">
+            <span className="min-w-0 flex-1 truncate">{row.name}</span>
+            <span className="shrink-0 font-medium tabular-nums">{words.fraction(row.answers, answers)}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+/**
+ * The tracked brands' tone, place in an answer and share of voice, each once: a sentence when it is the same for
+ * every brand named (one tone in every mention, no numbered list anywhere), else each brand's own words. The
+ * client's tone is always its own (N/A when it isn't named).
+ */
+function TrackedNotes({ metrics }: { metrics: WaveMetrics }) {
+  const t = useTranslations("Report.competitors");
+  const tones = useTranslations("Tone");
+  const words = useCountWords();
+  const { rows, share_of_voice: share, tone_summary_from: minimum } = metrics.brands;
+  const client = rows.find((row) => row.own);
+  const named = rows.filter((row) => row.tone.mentions > 0);
+  const brandTone = (row: WaveBrand) => <span data-metric={`brand.${row.id}.sentiment`}>{words.tone(row)}</span>;
+
+  // One tone in every mention of every brand named, none of them with enough mentions for a word of its own
+  const toneKeys = new Set(named.flatMap((row) => Object.keys(row.tone.counts) as Tone[]));
+  const sameTone = named.length > 1 && toneKeys.size === 1 && named.every((row) => row.tone.summary === null) ? [...toneKeys][0] : null;
+  const ordered = rows.filter((row) => row.position.named > 0);
+  const anyPlace = ordered.some((row) => row.position.median !== null);
+
+  const list = (items: React.ReactNode[]) => items.flatMap((item, index) => (index === 0 ? [item] : ["; ", item]));
+  const tone =
+    named.length === 0
+      ? [t("toneNobody")]
+      : sameTone
+        ? [
+            ...(client && client.tone.mentions === 0 ? [<span key="you">{client.name} ({t("you")}): {brandTone(client)}; </span>] : []),
+            t("toneSame", { tone: tones(sameTone).toLowerCase(), minimum }),
+          ]
+        : list(
+            [...(client && client.tone.mentions === 0 ? [client] : []), ...named].map((row) => (
+              <span key={row.id}>
+                {row.name}
+                {row.own && ` (${t("you")})`}: {brandTone(row)}
+              </span>
+            )),
+          );
+  const place =
+    ordered.length === 0
+      ? t("placeNobody")
+      : !anyPlace
+        ? t("placeNone")
+        : [
+            ...list(
+              ordered
+                .filter((row) => row.position.median !== null)
+                .map((row) => (
+                  <span key={row.id}>
+                    {row.name}: <span data-metric={`brand.${row.id}.position`}>{words.position(row)}</span>
+                  </span>
+                )),
+            ),
+            ...(ordered.some((row) => row.position.median === null) ? [`; ${t("placeOthers")}`] : []),
+          ];
+
+  return (
+    <dl className="flex flex-col gap-1 text-sm text-pretty print:break-inside-avoid">
+      <div>
+        <dt className="inline font-semibold">{t("tone")}: </dt>
+        <dd className="inline">{tone}</dd>
+      </div>
+      <div>
+        <dt className="inline font-semibold">{t("position")}: </dt>
+        <dd className="inline">{place}</dd>
+      </div>
+      <div>
+        <dt className="inline font-semibold">{t("shareOfVoice")}: </dt>
+        <dd className="inline">
+          {share.shown
+            ? list(
+                rows
+                  .filter((row) => share.shares?.[row.id])
+                  .map((row) => (
+                    <span key={row.id}>
+                      {row.name} <Share k={share.shares?.[row.id]?.k ?? 0} n={share.shares?.[row.id]?.n ?? 0} />
+                    </span>
+                  )),
+              )
+            : t("noShareOfVoice", { mentions: share.mentions, minimum: share.minimum })}
+        </dd>
+      </div>
+    </dl>
   );
 }

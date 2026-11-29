@@ -62,7 +62,7 @@ export function ShelfStatus({ wave, list = true }: { wave: WaveResponse; list?: 
  * 0 too, then the others the answers named most, marked "unverified" (they are as the answers wrote them). The Free
  * Snapshot, the report's decision page and its competitors share it.
  */
-export function WhoAppeared({ wave, othersOnly = false }: { wave: WaveResponse; othersOnly?: boolean }) {
+export function WhoAppeared({ wave }: { wave: WaveResponse }) {
   const t = useTranslations("Report.snapshot");
   const words = useCountWords();
   const { providers } = wave.metrics;
@@ -70,11 +70,11 @@ export function WhoAppeared({ wave, othersOnly = false }: { wave: WaveResponse; 
   const counted = new Map(providers.rows.map((row) => [row.key, row.answers]));
   const trackedRows = [{ ...project.brand, own: true }, ...project.competitors.map((brand) => ({ ...brand, own: false }))].map((brand) => ({ key: brand.id, name: brand.name, tracked: true, own: brand.own, answers: counted.get(brand.id) ?? 0 }));
   const others = providers.rows.filter((row) => !row.tracked);
-  const shown = [...(othersOnly ? [] : trackedRows), ...others.slice(0, OTHERS_SHOWN)];
+  const shown = [...trackedRows, ...others.slice(0, OTHERS_SHOWN)];
   return (
     <ReportCard className="flex flex-col p-4 text-sm print:p-3 print:text-xs">
       {shown.length === 0 ? (
-        <p className="text-muted-foreground">{t(othersOnly ? "noOthers" : "nobodyNamed")}</p>
+        <p className="text-muted-foreground">{t("nobodyNamed")}</p>
       ) : (
         <ul className="grid gap-x-8 gap-y-1.5 sm:grid-cols-2 print:grid-cols-2 print:gap-y-0.5">
           {shown.map((row) => (

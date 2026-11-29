@@ -192,18 +192,25 @@
       }
     },
     "competitors": {
-      "lead": "Every tracked brand in this check, the most named first. Brands named equally often share a rank.",
-      "brand": "Brand",
+      "lead": "Every business AI named in this check, the most named first: your tracked brands and the names AI used that you don't track yet. Businesses named equally often share a row.",
+      "business": "Business",
+      "unverified": "unverified",
+      "countNote": "Each count is the answers naming the business, of the {answers} buyer answers. A dashed square marks a name AI used that isn't tracked: as the answers wrote it, not reviewed yet (unverified).",
+      "moreSame": "{count, plural, one {# more name} other {# more names}}, {named, plural, one {# answer} other {# answers}} each",
+      "moreRange": "{count, plural, one {# more name} other {# more names}}, {least}–{most} answers each",
+      "toneNobody": "N/A: no tracked brand is named.",
+      "toneSame": "every mention of the tracked brands named is {tone}; none has the {minimum} mentions a summary needs.",
+      "placeNobody": "N/A: no tracked brand is named.",
+      "placeNone": "no answer lists the tracked brands in a numbered list, so none has a place (unordered).",
+      "placeOthers": "the others: no rank (unordered)",
       "chart": "Visibility over the checks",
       "chartLabel": "Line chart: visibility of {brands} brands over {count} checks",
       "you": "you",
-      "rank": "Rank",
       "named": "Named in",
       "tone": "Tone",
       "position": "Place in answer",
       "shareOfVoice": "Share of voice",
-      "noShareOfVoice": "No share of voice yet: the tracked brands are mentioned {mentions, plural, one {# time} other {# times}} in all, and it takes {minimum}.",
-      "othersTitle": "Also named by AI, not tracked (unverified)"
+      "noShareOfVoice": "none yet: the tracked brands are mentioned {mentions, plural, one {# time} other {# times}} in all, and it takes {minimum}."
     },
     "topics": {
       "lead": "Which of your customers' needs AI talks about with your name in the answer, and which with competitors only.",
@@ -249,10 +256,15 @@
       "listed": "Yes",
       "notListed": "No",
       "own": "Your site",
-      "competitor": "Competitor’s site",
       "sites": "{count, plural, one {# site} other {# sites}}",
       "sitesOf": "{count} of {total} sites",
       "usedOf": "Each site’s count: the answers citing it, of the {answers} answers that cite any site.",
+      "foldSame": "{count, plural, one {# more site} other {# more sites}}, each cited in {cited, plural, one {# answer} other {# answers}}",
+      "foldRange": "{count, plural, one {# more site} other {# more sites}}, each cited in {least}–{most} answers",
+      "foldHide": "Show fewer sites",
+      "controlAll": "Control: {control}, for every site in the table.",
+      "automatedNote": "◦ typed by AI, not reviewed yet (automated).",
+      "automatedHint": "Typed by AI, not reviewed yet (automated).",
       "typesTitle": "The cited sites by type",
       "typesLabel": "How the cited sites split by type: {parts}",
       "typesNote": "Each site is typed from our own checked list, the websites of the business and its competitors, a review by hand, or by AI (marked “automated”). A site none of these can type is “unclassified”, and nothing is suggested for it.",
@@ -419,13 +431,14 @@
       "smallSample": "A small sample: one answer moves this count a lot.",
       "competitionNobody": "No tracked brand is named in these answers: nobody leads.",
       "competitionYouLead": "You are named most of the tracked brands: in {named} of {answers} answers.",
-      "competitionShared": "You share the lead with {names}: {named} of {answers} answers each.",
-      "competitionLeader": "{leader} is named most: in {named} of {answers} answers; you in {you}.",
-      "competitionTied": "Nobody leads: {names} are tied at {named} of {answers} answers; you are at {you}.",
+      "competitionShared": "Of the tracked brands, you share the lead with {names}: {named} of {answers} answers each.",
+      "competitionLeader": "Of the tracked brands, {leader} is named most: in {named} of {answers} answers; you in {you}.",
+      "competitionTied": "No tracked brand leads: {names} are tied at {named} of {answers} answers; you are at {you}.",
       "sourcesNoCitations": "No answer in this check cited a site.",
       "sourcesClient": "Your site is cited in {cited} of the {answers} answers that cite a site.",
       "accuracyFew": "AI names you {count, plural, one {once} other {# times}}: too few mentions to sum up its tone (it takes {minimum}).",
-      "accuracyTone": "AI’s tone about you: {tone}, over {count, plural, one {# mention} other {# mentions}}."
+      "accuracyTone": "AI’s tone about you: {tone}, over {count, plural, one {# mention} other {# mentions}}.",
+      "competitionAhead": "AI names {names} more often than any tracked brand: in {named} of {answers} answers (not tracked, unverified)."
     },
     "events": {
       "placeUp": "You rose to {now, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} place",
@@ -688,8 +701,7 @@
       "digestTitle": "For Telegram",
       "digestHint": "Six lines to send with this page's link.",
       "paperEvidence": "The whole answers, with their cited pages, open at this page’s link.",
-      "ctaPaper": "Every question asked 3 times, checked by a person, with the actions to take first. Ask for it at this page’s link.",
-      "noOthers": "No business that isn't tracked was named."
+      "ctaPaper": "Every question asked 3 times, checked by a person, with the actions to take first. Ask for it at this page’s link."
     },
     "digest": {
       "copy": "Copy",

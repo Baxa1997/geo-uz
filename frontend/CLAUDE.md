@@ -882,9 +882,12 @@ from the check's data object (`WaveMetrics`), each with what it is counted over 
   (spec §6.3), not over every answer.
 - the report's Sources (`sources.tsx`, since Phase 0 item 0.4): the sites by the spec's type as one bar (counted in
   sites), then "Sites you can get onto" (the placement targets, each with its route as a link; a sentence when there
-  is none), then every cited site with its type, control, "automated" when the AI typed it, its count, whether the
-  client is there (a dash, explained under the table, for a type nothing is suggested for) and the competitors
-  beside it. Its table has fixed columns (a long address is cut on a screen with the whole of it on hover, written
+  is none), then every cited site, one line each, with its type (a ◦ when the AI typed it), its count, whether the
+  client is there (No on a competitor's own site; a dash, explained under the table, for a type nothing is suggested
+  for) and the competitors beside it; who controls the sites is said once under the table when it is the same for all
+  (29 Nov 2026, the user's "Short table, rest folded"). Past 12 sites the least cited are folded on the screen behind
+  one line (`Fold`, `FOLDED_ROW` in constants: a server component can't read a value from a client file), every one on
+  paper. Its table has fixed columns (a long address is cut on a screen with the whole of it on hover, written
   out on paper). The glossary lists the types; the method says how a site is typed; the risks register's
   "listings" reads the targets, at the level of the first one's action (`impact`).
 - evidence (since Phase 0 item 0.5): every buyer answer is numbered A1, A2… in the report's order
@@ -998,14 +1001,17 @@ It runs in four parts, every section numbered (`REPORT_PARTS`, `REPORT_SECTIONS`
   (`Research`) shows each lost question: who AI named and its sentence, the page it cited for them beside the client's
   closest page with both passages, what theirs states and the client's doesn't (each fact in the page's language of
   the interface, with the rival page's words), the section to add with its blanks, and that it is `automated`; "not
-  researched yet" or "no such question" when there is nothing. The competitors section adds the businesses named that
-  aren't tracked (`WhoAppeared`, "unverified"). A page action lists its rival pages' facts in the panel and its AI task.
+  researched yet" or "no such question" when there is nothing. The competitors section lists the businesses named that
+  aren't tracked among the tracked brands (since 29 Nov 2026, below). A page action lists its rival pages' facts in the panel and its AI task.
 - **II. Analysis** opens (since 17 Nov) with "Each AI assistant" (`Assistants`): each assistant's share over its
   own answers beside whom it names most (ties together, from `metrics.assistants`), a line that Google's AI
   Overview isn't checked yet, and what each
   said about the business by name, every statement against the website. Then a section per area, each with its status beside its title, opening with its conclusion
-  (`Verdict`) and closing with the plan's action that answers it (`NextStep`): 4 Competitive position (the brands
-  table with bars, visibility over the checks), 5 Topics and questions (the client over the strongest competitor
+  (`Verdict`) and closing with the plan's action that answers it (`NextStep`): 4 Competitive position (since 29 Nov
+  2026, the user's "One list of all named": every business AI named in one list with bars, the most named first, the
+  names not tracked marked "unverified" with a dashed square, those named equally often in one row, no rank number,
+  the rest folded; the tracked brands' tone, place and share of voice said once under it; its conclusion says when a
+  name not tracked is named more often than every tracked brand; visibility over the checks), 5 Topics and questions (the client over the strongest competitor
   as two bars per topic and per language, the questions where only competitors are named), 6 Sources (whom the
   citations work for as one bar, the most cited sites), 7 Accuracy and tone (the tone score with its mentions
   split by tone, the wrong facts).

@@ -121,9 +121,9 @@ waits for their look. The open work, in the order the user picks (ask as a short
    found three gaps before the demand test; the close-out (branch `phase0-closeout`, merged and deployed 21 Nov) handles them:
    Gemini paused for Google's terms (back on since 23 Nov, the user's choice), each evidence card's channel and place, the
    digest's change over the same questions; the links open at www.seenovai.com since 23 Nov.
-1. The rest of the user's list of 17 Nov: the report's competitors and sources (3–4), the bug in the dynamics
-   window. Each waits for its screenshots. (Savollar, point 5, was made simple on 18 Nov from the user's own
-   screenshot of it.)
+1. The rest of the user's list of 17 Nov: the bug in the dynamics window, which waits for its screenshot. The report's
+   competitors and sources (3–4) were rebuilt on 29 Nov from the live report itself (no screenshot came), waiting for
+   the user's look. (Savollar, point 5, was made simple on 18 Nov from the user's own screenshot of it.)
 2. The live site: public at https://www.seenovai.com, and `FRONTEND_ORIGIN` on the server is that address (23 Nov).
    A shared link shows a picture in its language since 23 Nov. Left: the PDF on the live site and the emailed
    report's attachment. Chrome is installed on the server since 29 Nov, and it waits for a rule in Vercel's
@@ -147,8 +147,9 @@ waits for their look. The open work, in the order the user picks (ask as a short
   blanks, then the "Contact sales" form. A Google Cloud project of Seenova's own would keep a suspension off
   EngProgress.
 
-- (17 Nov) The screenshots the list of 17 Nov names: the report's competitors and sources and the bug in the
-  dynamics window (only Brend savollari's arrived; Savollar's came on 18 Nov and the page was rebuilt).
+- (17 Nov) The screenshot of the bug in the dynamics window, the last of the list of 17 Nov (only Brend savollari's
+  arrived; Savollar's came on 18 Nov and the page was rebuilt; the report's competitors and sources were rebuilt on 29
+  Nov without one).
 - (29 Nov, parked by the user: "Park it for now") A rule in Vercel's Firewall for the server's address (its IPv4 and
   IPv6, action "Bypass"), when the user wants the PDF: Chrome is installed on the server, but Vercel answers every page
   to the server with its Security Checkpoint (403), so the report can't be printed there. Then: deploy `delivery.py`
@@ -239,6 +240,29 @@ that is committed.
    that no key and no client's name is in it.
 
 ## Done (newest first; the latest of 29 November 2026)
+
+- **Built, waiting for the user's look: the report's competitors and sources made clear (29 Nov), on the branch
+  `report-competitors-sources`.** Points 3–4 of the user's list of 17 Nov ("Competitors show it more clear",
+  "Sourcing make it more understandable"), whose screenshots never came; chosen after "what is next". Looked at on the
+  live report of the team's test project first: section 5's conclusion called the most named tracked brand the leader
+  at 2 of 15 answers while a name not tracked, in a box below, was in 7; every row repeated its tone and "no rank";
+  section 9 listed 38 sites in 3,100px, most cited once, every row "not yours to change · automated", and "Are you
+  there?" never said yes or no. Asked with two layouts each, the user chose "One list of all named" and "Short table,
+  rest folded". Section 5 (`competitive-position.tsx`): every business AI named in one list, the most named first, the
+  tracked brands with their colors and the names not tracked with a dashed square and "unverified" (spec §4.4, rule
+  7); businesses named equally often share a row; no rank number (the list goes on under the table, and a place among
+  names not shown would mislead); the names past the eighth (more when tied) folded with their counts; the tracked
+  brands' tone, place in an answer and share of voice said once under the table, each brand's own words only where
+  they differ; the conclusion says "of the tracked brands" and, when a name not tracked is named more often than every
+  tracked brand, says that too (`useAreaFindings`, `competitionAhead`). Section 9 (`sources.tsx`, `fold.tsx`): one line
+  a site, no row number, the control and the AI's typing said once under the table (a small ◦ marks a site the AI
+  typed), "Are you there?" says No for a competitor's own site; past twelve sites the least cited are folded on the
+  screen behind one line ("31 more sites, each cited in 1 answer"), every site on paper. Section 9 on the test project:
+  3,135px → 907px on desktop. The page tests read a tied brand's row now (`data-tie`), not its rank, and a brand's count
+  from `data-k`/`data-n` where a row draws it once (`backend/tests/pagetools.py`). Looked at with a local dev server
+  reading the live backend: both sections in English on desktop and Russian and Uzbek at 390px; the fold opened and
+  closed (7 → 38 → 7 sites); the Uzbek PDF 35 pages (36 before), every site in it, the fold's button not; no console
+  error. `pytest` 107 pass, `-m page` 20 pass; type check and linter clean. No new variable, no backend change.
 
 - **Done on the server, waiting for the user's look: SSH by key only (29 Nov), no code change.** Seen while
   installing Chrome: the server took root logins by password (Ubuntu's `50-cloud-init.conf` said yes), the password

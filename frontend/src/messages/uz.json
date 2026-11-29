@@ -192,18 +192,25 @@
       }
     },
     "competitors": {
-      "lead": "Shu tekshiruvdagi barcha kuzatilayotgan brendlar, eng koʻp tilga olinganidan boshlab. Teng tilga olingan brendlar bir oʻrinni boʻlishadi.",
-      "brand": "Brend",
+      "lead": "Shu tekshiruvda AI tilga olgan barcha bizneslar, eng koʻp tilga olinganidan boshlab: siz kuzatayotgan brendlar va siz hali kuzatmayotgan, AI ishlatgan nomlar. Teng tilga olingan bizneslar bir qatorda turadi.",
+      "business": "Biznes",
+      "unverified": "tekshirilmagan",
+      "countNote": "Har bir hisob — biznes tilga olingan javoblar, xaridorlarning {answers} ta javobidan. Punktir kvadrat — AI ishlatgan, lekin kuzatilmayotgan nom: javoblar yozganidek, hali tekshirilmagan.",
+      "moreSame": "Yana {count} ta nom, har biri {named} ta javobda",
+      "moreRange": "Yana {count} ta nom, har biri {least}–{most} ta javobda",
+      "toneNobody": "N/A: kuzatilayotgan brendlardan hech biri tilga olinmagan.",
+      "toneSame": "tilga olingan kuzatilayotgan brendlarning har bir tilga olinishi — {tone}; xulosa uchun kerakli {minimum} ta tilga olinish hech birida yoʻq.",
+      "placeNobody": "N/A: kuzatilayotgan brendlardan hech biri tilga olinmagan.",
+      "placeNone": "hech bir javob kuzatilayotgan brendlarni raqamlangan roʻyxatda bermaydi, shuning uchun hech birining oʻrni yoʻq (tartibsiz).",
+      "placeOthers": "qolganlarida: oʻrin yoʻq (tartibsiz)",
       "chart": "Tekshiruvlar davomidagi tilga olinish",
       "chartLabel": "Chiziqli grafik: {count} ta tekshiruvda {brands} ta brendning tilga olinishi",
       "you": "siz",
-      "rank": "Oʻrin",
       "named": "Tilga olingan",
       "tone": "Baho",
       "position": "Javobdagi oʻrni",
       "shareOfVoice": "Ovoz ulushi",
-      "noShareOfVoice": "Ovoz ulushi hali yoʻq: kuzatilayotgan brendlar jami {mentions} marta tilga olingan, kamida {minimum} marta kerak.",
-      "othersTitle": "AI yana tilga olganlar — kuzatilmaydi (tekshirilmagan)"
+      "noShareOfVoice": "hali yoʻq: kuzatilayotgan brendlar jami {mentions} marta tilga olingan, kamida {minimum} marta kerak."
     },
     "topics": {
       "lead": "AI mijozlaringizning qaysi ehtiyojlari haqida gapirganda sizni tilga oladi, qaysilarida esa faqat raqobatchilarni.",
@@ -249,10 +256,15 @@
       "listed": "Ha",
       "notListed": "Yoʻq",
       "own": "Sizning saytingiz",
-      "competitor": "Raqobatchi sayti",
       "sites": "{count} ta sayt",
       "sitesOf": "{total} ta saytdan {count} tasi",
       "usedOf": "Har bir sayt hisobi: unga havola bergan javoblar, biror saytga havola bergan {answers} ta javobdan.",
+      "foldSame": "Yana {count} ta sayt, har biri {cited} ta javobda keltirilgan",
+      "foldRange": "Yana {count} ta sayt, har biri {least}–{most} ta javobda keltirilgan",
+      "foldHide": "Kamroq sayt koʻrsatish",
+      "controlAll": "Boshqaruv: jadvaldagi har bir sayt uchun — {control}.",
+      "automatedNote": "◦ turini AI aniqlagan, hali tekshirilmagan (avtomatik).",
+      "automatedHint": "Turini AI aniqlagan, hali tekshirilmagan (avtomatik).",
       "typesTitle": "Keltirilgan saytlar turlari boʻyicha",
       "typesLabel": "Keltirilgan saytlar turlari boʻyicha: {parts}",
       "typesNote": "Saytning turi bizning tekshirilgan roʻyxatimizdan, biznes va raqobatchilari saytlaridan, qoʻlda tekshiruvdan yoki AI orqali («avtomatik» belgisi bilan) olinadi. Turini aniqlab boʻlmagan sayt — «turi aniqlanmagan», unga hech narsa taklif qilinmaydi.",
@@ -419,13 +431,14 @@
       "smallSample": "Bu kichik namuna: bitta javob ham hisobni sezilarli oʻzgartiradi.",
       "competitionNobody": "Bu javoblarda kuzatilayotgan brendlardan hech biri tilga olinmagan: yetakchi yoʻq.",
       "competitionYouLead": "Kuzatilayotgan brendlar orasida sizni eng koʻp tilga olishadi: {answers} ta javobdan {named} tasida.",
-      "competitionShared": "Yetakchilikni {names} bilan boʻlishasiz: har biringiz {answers} ta javobdan {named} tasida.",
-      "competitionLeader": "Eng koʻp {leader} tilga olinadi: {answers} ta javobdan {named} tasida; siz — {you} tasida.",
-      "competitionTied": "Yetakchi yoʻq: {names} teng — {answers} ta javobdan {named} tasida; sizda — {you}.",
+      "competitionShared": "Kuzatilayotgan brendlar orasida yetakchilikni {names} bilan boʻlishasiz: har biringiz {answers} ta javobdan {named} tasida.",
+      "competitionLeader": "Kuzatilayotgan brendlar orasida eng koʻp {leader} tilga olinadi: {answers} ta javobdan {named} tasida; siz — {you} tasida.",
+      "competitionTied": "Kuzatilayotgan brendlar orasida yetakchi yoʻq: {names} teng — {answers} ta javobdan {named} tasida; sizda — {you}.",
       "sourcesNoCitations": "Bu tekshiruvda birorta javob saytga havola bermadi.",
       "sourcesClient": "Saytga havola bergan {answers} ta javobdan {cited} tasida sizning saytingiz bor.",
       "accuracyFew": "AI sizni {count} marta tilga oladi: ohangi haqida xulosa uchun bu kam (kamida {minimum} ta kerak).",
-      "accuracyTone": "AI ning siz haqingizdagi ohangi: {tone}, {count} ta tilga olinish boʻyicha."
+      "accuracyTone": "AI ning siz haqingizdagi ohangi: {tone}, {count} ta tilga olinish boʻyicha.",
+      "competitionAhead": "AI {names} nomini har qanday kuzatilayotgan brenddan koʻra koʻproq tilga oladi: {answers} ta javobdan {named} tasida (kuzatilmaydi, tekshirilmagan)."
     },
     "events": {
       "placeUp": "{now}-oʻringa koʻtarildingiz",
@@ -688,8 +701,7 @@
       "digestTitle": "Telegram uchun",
       "digestHint": "Ushbu sahifa havolasi bilan yuborish uchun olti qator.",
       "paperEvidence": "Toʻliq javoblar manba sahifalari bilan ushbu sahifa havolasida ochiladi.",
-      "ctaPaper": "Har bir savol 3 marta beriladi, natijalarni inson tekshiradi, birinchi harakatlar bilan. Ushbu sahifa havolasi orqali soʻrang.",
-      "noOthers": "Kuzatilmayotgan biznes javoblarda tilga olinmadi."
+      "ctaPaper": "Har bir savol 3 marta beriladi, natijalarni inson tekshiradi, birinchi harakatlar bilan. Ushbu sahifa havolasi orqali soʻrang."
     },
     "digest": {
       "copy": "Nusxalash",
