@@ -240,7 +240,8 @@ that is committed.
 ## Done (newest first; the latest of 29 November 2026)
 
 - **Built, waiting for the user's look: the top finding kept whole on paper (29 Nov), on the branch
-  `report-page-break`.** Seen while trying Chrome on the server, and chosen by the user next ("Fix the report's page
+  `report-page-break`; merged, pushed and deployed the same day, when the user chose "commit, push, deploy" (Vercel's
+  build passed).** Seen while trying Chrome on the server, and chosen by the user next ("Fix the report's page
   break"): on paper the summary's top finding ("Asosiy xulosa") left its title and its card's empty frame at the foot
   of page 2 and its content on page 3, as only its answers were kept whole. Now the block, title and card, stays on one
   page (`top-finding.tsx`, `print:break-inside-avoid`, as its "open shelf" version already did). Tried on the team's
