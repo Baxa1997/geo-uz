@@ -117,7 +117,18 @@ def pdf(project_id: str, run_id: str, language: str) -> bytes:
             raise DeliveryError("print_failed") from error
         if not target.is_file() or target.stat().st_size < 5_000:
             raise DeliveryError("print_failed")
-        return target.read_bytes()
+        document = target.read_bytes()
+        # A report is never one page (its letterhead and scope card fill the first): one page is what the site answered
+        # in its place, such as Vercel's Security Checkpoint, which challenged the server's Chrome on 29 Nov 2026. It must
+        # not be downloaded, kept or emailed as the report: the button then opens the print dialog, the email goes without
+        if pages(document) < 2:
+            raise DeliveryError("not_the_report")
+        return document
+
+
+def pages(document: bytes) -> int:
+    """The pages of a PDF Chrome printed: it writes each page's object plainly (`/Type /Page`, beside one `/Pages`)."""
+    return document.count(b"/Type /Page") - document.count(b"/Type /Pages")
 
 
 def summary(found: Dict[str, Any]) -> Dict[str, Any]:
