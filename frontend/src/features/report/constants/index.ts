@@ -38,3 +38,6 @@ export const ACTION_AREAS: Record<ActionKind, ReportArea> = { technical: "visibi
 
 /** A section's number, for its title and the contents. */
 export const sectionNumber = (key: ReportSectionKey) => REPORT_SECTIONS.indexOf(key) + 1;
+
+/** A table row folded on the screen until the reader opens the rest (`Fold`); on paper every row prints. */
+export const FOLDED_ROW = "hidden group-data-[open=true]/fold:table-row print:table-row";

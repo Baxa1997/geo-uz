@@ -5,7 +5,8 @@ one that starts passing fail the run until its mark is taken off, so a mark neve
 
 What the page tests read, the report marks as each part is built:
 - `data-metric="<key>"` on the element that shows a value: `headline`, `scope.<name>`, `brand.<id>.<name>`,
-  `claims.<verdict>`, `share_of_voice`;
+  `claims.<verdict>`, `share_of_voice`; a brand's `mentions` sits on its name with `data-k`, `data-n` and `data-tie`
+  (its row: brands named equally often share one);
 - `data-block="<name>"` on a block: `branded`, `top-finding`, `single-run-note`;
 - `data-domain` and `data-type` on a cited site's row;
 - `data-answer` (the answer's id), `data-engine` and `data-date` on an answer inside an evidence block;
@@ -139,8 +140,10 @@ def test_rivals_named_once_are_tied_without_place_tone_or_share(report_page: Pag
     first, second = (brand_ids[name] for name in expected["tied_at_one"])
     answers = expected["scope"]["completed"]
     assert report_page.fraction(f"brand.{first}.mentions") == report_page.fraction(f"brand.{second}.mentions") == (1, answers)
-    assert report_page.metric(f"brand.{first}.rank") is not None
-    assert report_page.metric(f"brand.{first}.rank") == report_page.metric(f"brand.{second}.rank")
+    # Tied: they share one row of the competitors' list (since 29 Nov 2026 it shows no rank number, ties grouped)
+    ties = [report_page.root.find("data-metric", f"brand.{brand}.mentions") for brand in (first, second)]
+    assert all(node is not None and "data-tie" in node.attrs for node in ties)
+    assert ties[0].attrs["data-tie"] == ties[1].attrs["data-tie"]
     assert not re.search(r"#\d", report_page.text)
     assert not re.search(r"\b100\s*/\s*100\b", report_page.text)
     assert "too few mentions" in (report_page.metric("share_of_voice") or "")

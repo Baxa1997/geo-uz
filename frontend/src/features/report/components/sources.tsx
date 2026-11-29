@@ -3,8 +3,11 @@ import { CheckCircleIcon as CircleCheck } from "@phosphor-icons/react/dist/ssr/C
 import { XCircleIcon as CircleX } from "@phosphor-icons/react/dist/ssr/XCircle";
 import { useTranslations } from "next-intl";
 import { Hint } from "@/shared/components/hint";
+import { cn } from "@/shared/helpers/utils";
 import { shareOf, useCountWords } from "@/shared/hooks/use-count-words";
-import type { DomainType, WaveMetrics, WaveSource } from "@/shared/types/api";
+import type { DomainControl, DomainType, WaveMetrics, WaveSource } from "@/shared/types/api";
+import { FOLDED_ROW } from "../constants";
+import { Fold } from "./fold";
 import { BlockTitle, PercentBar, ReportCard, ReportTable, Share } from "./report-parts";
 
 /**
@@ -27,16 +30,43 @@ export const DOMAIN_TYPES: { type: DomainType; color: string }[] = [
 const COLOR = Object.fromEntries(DOMAIN_TYPES.map(({ type, color }) => [type, color])) as Record<DomainType, string>;
 /** The types a "get listed" step may name (spec §7): on these, whether the client is there is checked. */
 const PLACEABLE: DomainType[] = ["directory", "media", "ugc", "telegram"];
+/** Whether "Are you there?" has an answer for a site of this type: its own, a competitor's, or one it can get onto. */
+const checked = (type: DomainType) => PLACEABLE.includes(type) || type === "client_owned" || type === "competitor_site";
+/** From this many sites the ones cited least are folded on the screen (on paper every one prints). */
+const FOLD_FROM = 12;
+/** The sites shown when folding the least cited would leave fewer than three. */
+const FIRST_SHOWN = 10;
+
+/** How many of the sites (most cited first) stay open: all of a short list, else those cited more than the least. */
+function openRows(rows: WaveSource[]): number {
+  if (rows.length <= FOLD_FROM) return rows.length;
+  const least = Math.min(...rows.map((row) => row.cited));
+  const above = rows.filter((row) => row.cited > least).length;
+  return above >= 3 ? above : FIRST_SHOWN;
+}
 
 function TypeDot({ type }: { type: DomainType }) {
   return <span aria-hidden className="size-2 shrink-0 rounded-full ring-1 ring-border ring-inset" style={{ background: COLOR[type] }} />;
 }
 
-/** Whether the client is on a site: its own and competitors' sites say what they are; a type nobody acts on isn't checked. */
+/** A site typed by AI, not reviewed (spec rule 10): a small mark, said in words under the table and on hover. */
+function Typed({ source }: { source: WaveSource }) {
+  const t = useTranslations("Report.sources");
+  const types = useTranslations("DomainTypes");
+  if (source.review !== "automated") return null;
+  return (
+    <Hint text={t("automatedHint")} focusable={false} className="text-muted-foreground">
+      <span aria-hidden>◦</span>
+      <span className="sr-only">{types("review.automated")}</span>
+    </Hint>
+  );
+}
+
+/** Whether the client is on a site: its own says so, a competitor's own site is a no, and a type nobody acts on isn't checked. */
 function Presence({ source }: { source: WaveSource }) {
   const t = useTranslations("Report.sources");
   if (source.type === "client_owned") return <span className="text-muted-foreground">{t("own")}</span>;
-  if (source.type === "competitor_site") return <span className="text-muted-foreground">{t("competitor")}</span>;
+  if (source.type === "competitor_site") return <span className="text-muted-foreground">{t("notListed")}</span>;
   if (!PLACEABLE.includes(source.type)) {
     // A dash, explained on hover and under the table: a long word didn't fit the column on a phone
     return (
@@ -60,7 +90,9 @@ function Presence({ source }: { source: WaveSource }) {
  * sites a "get listed" step may name (§7: a directory, media or community site with a known way onto it, where
  * the answers name competitors and not the client), each with that way; then every cited site with its type, who
  * controls it and who typed it, the answers citing it (once an answer) of the answers that cite any site (§6.3),
- * whether the client is on it and the competitors beside it. Every share stands beside its count.
+ * whether the client is on it and the competitors beside it. Every share stands beside its count. Since 29 Nov 2026
+ * (the user's "Short table, rest folded"): one line a site, what every row shares said once under the table, the
+ * sites cited least folded on the screen past twelve, every site on paper.
  */
 export function Sources({ metrics }: { metrics: WaveMetrics }) {
   const t = useTranslations("Report.sources");
@@ -72,8 +104,14 @@ export function Sources({ metrics }: { metrics: WaveMetrics }) {
     return sites > 0 ? [{ type, color, sites }] : [];
   });
   const targets = sources.rows.filter((row) => row.target);
-  const typeLine = (source: WaveSource) =>
-    [types(`control.${source.control}`), ...(source.review === "automated" ? [types("review.automated")] : [])].join(" · ");
+  // The rows' labels said once under the table when they are the same for every site (29 Nov 2026: every row read
+  // "not yours to change · automated"), and the least cited sites folded on the screen
+  const controls = new Set(sources.rows.map((row) => row.control));
+  const oneControl: DomainControl | null = controls.size === 1 ? [...controls][0] : null;
+  const shown = openRows(sources.rows);
+  const rest = sources.rows.slice(shown).map((row) => row.cited);
+  const foldLabel =
+    rest.length === 0 ? "" : Math.min(...rest) === Math.max(...rest) ? t("foldSame", { count: rest.length, cited: rest[0] }) : t("foldRange", { count: rest.length, least: Math.min(...rest), most: Math.max(...rest) });
 
   return (
     <div className="flex flex-col gap-3.5">
@@ -143,76 +181,77 @@ export function Sources({ metrics }: { metrics: WaveMetrics }) {
         <BlockTitle>{t("allTitle")}</BlockTitle>
         {/* An explicit empty state, never a table of headings alone (spec defect 13, Phase 0 item 0.9) */}
         {sources.rows.length === 0 ? (
-          <ReportCard className="px-4 py-3 text-sm text-pretty text-muted-foreground">
-            {t("noSites")}
-          </ReportCard>
+          <ReportCard className="px-4 py-3 text-sm text-pretty text-muted-foreground">{t("noSites")}</ReportCard>
         ) : (
-        <ReportCard className="@container">
-          {/* Fixed columns: a long address is cut, never the columns after it (on a phone they ran off the card) */}
-          <ReportTable
-            className="table-fixed"
-            head={
-              <>
-                <th scope="col" className="hidden w-11 @md:table-cell">
-                  #
-                </th>
-                <th scope="col" className="@max-md:pl-4!">
-                  {t("site")}
-                </th>
-                <th scope="col" className="hidden w-48 @2xl:table-cell print:w-40">
-                  {t("type")}
-                </th>
-                <th scope="col" className="w-22 @xl:w-44 print:w-40">
-                  {t("used")}
-                </th>
-                <th scope="col" className="w-26 @lg:w-36">
-                  {t("you")}
-                </th>
-                <th scope="col" className="hidden w-24 text-right @lg:table-cell print:w-28">
-                  {t("rivals")}
-                </th>
-              </>
-            }
-          >
-            {sources.rows.map((source, index) => (
-              <tr key={source.domain} data-domain={source.domain} data-type={source.type} className="print:break-inside-avoid">
-                <td className="hidden pl-4! text-muted-foreground tabular-nums @md:table-cell">{index + 1}</td>
-                <th scope="row" className="text-left font-medium @max-md:pl-4!">
-                  {/* Cut on a screen, with the whole address on hover; written out in full on paper */}
-                  <span title={source.domain} className="block truncate print:overflow-visible print:whitespace-normal print:wrap-anywhere">
-                    {source.domain}
-                  </span>
-                  {/* On a narrow screen the type goes under the site */}
-                  <span className="mt-0.5 flex items-center gap-1.5 text-xs font-normal text-muted-foreground @2xl:hidden">
-                    <TypeDot type={source.type} />
-                    {types(`names.${source.type}`)}
-                  </span>
-                </th>
-                <td className="hidden @2xl:table-cell">
-                  <Hint text={types(`about.${source.type}`)} focusable={false} className="inline-flex items-center gap-1.5">
-                    <TypeDot type={source.type} />
-                    {types(`names.${source.type}`)}
-                  </Hint>
-                  <span className="block text-xs text-muted-foreground">{typeLine(source)}</span>
-                </td>
-                <td>
-                  <span className="flex items-center gap-2.5">
-                    <PercentBar value={shareOf(source.cited, sources.cited_answers) ?? 0} color="var(--rival-strong)" className="hidden w-20 shrink-0 @xl:block" />
-                    <Share k={source.cited} n={sources.cited_answers} className="font-semibold whitespace-nowrap" />
-                  </span>
-                </td>
-                <td>
-                  <Presence source={source} />
-                </td>
-                <td className="hidden text-right tabular-nums @lg:table-cell">{source.rivals > 0 ? source.rivals : <span className="text-muted-foreground">—</span>}</td>
-              </tr>
-            ))}
-          </ReportTable>
-          <p className="border-t px-4 py-2 text-xs text-pretty text-muted-foreground">
-            {t("usedOf", { answers: sources.cited_answers })}
-            {sources.rows.some((row) => !PLACEABLE.includes(row.type) && row.type !== "client_owned" && row.type !== "competitor_site") && ` ${t("dashNote")}`}
-          </p>
-        </ReportCard>
+          <ReportCard className="@container">
+            <Fold label={foldLabel} hideLabel={t("foldHide")}>
+              {/* Fixed columns: a long address is cut, never the columns after it (on a phone they ran off the card) */}
+              <ReportTable
+                className="table-fixed"
+                head={
+                  <>
+                    <th scope="col">{t("site")}</th>
+                    <th scope="col" className="hidden w-44 @2xl:table-cell print:w-40">
+                      {t("type")}
+                    </th>
+                    <th scope="col" className="w-22 @xl:w-44 print:w-40">
+                      {t("used")}
+                    </th>
+                    <th scope="col" className="w-20 @lg:w-28">
+                      {t("you")}
+                    </th>
+                    <th scope="col" className="hidden w-24 text-right @lg:table-cell print:w-28">
+                      {t("rivals")}
+                    </th>
+                  </>
+                }
+              >
+                {sources.rows.map((source, index) => (
+                  <tr key={source.domain} data-domain={source.domain} data-type={source.type} className={cn("print:break-inside-avoid", index >= shown && FOLDED_ROW)}>
+                    <th scope="row" className="text-left font-medium">
+                      {/* Cut on a screen, with the whole address on hover; written out in full on paper */}
+                      <span title={source.domain} className="block truncate print:overflow-visible print:whitespace-normal print:wrap-anywhere">
+                        {source.domain}
+                      </span>
+                      {/* On a narrow screen the type goes under the site */}
+                      <span className="mt-0.5 flex items-center gap-1.5 text-xs font-normal text-muted-foreground @2xl:hidden">
+                        <TypeDot type={source.type} />
+                        {types(`names.${source.type}`)}
+                        <Typed source={source} />
+                      </span>
+                    </th>
+                    <td className="hidden @2xl:table-cell">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Hint text={types(`about.${source.type}`)} focusable={false} className="inline-flex items-center gap-1.5">
+                          <TypeDot type={source.type} />
+                          {types(`names.${source.type}`)}
+                        </Hint>
+                        <Typed source={source} />
+                      </span>
+                      {/* Who controls it, only when the sites differ in it; else it is said once under the table */}
+                      {!oneControl && <span className="block text-xs text-muted-foreground">{types(`control.${source.control}`)}</span>}
+                    </td>
+                    <td>
+                      <span className="flex items-center gap-2.5">
+                        <PercentBar value={shareOf(source.cited, sources.cited_answers) ?? 0} color="var(--rival-strong)" className="hidden w-20 shrink-0 @xl:block" />
+                        <Share k={source.cited} n={sources.cited_answers} className="font-semibold whitespace-nowrap" />
+                      </span>
+                    </td>
+                    <td>
+                      <Presence source={source} />
+                    </td>
+                    <td className="hidden text-right tabular-nums @lg:table-cell">{source.rivals > 0 ? source.rivals : <span className="text-muted-foreground">—</span>}</td>
+                  </tr>
+                ))}
+              </ReportTable>
+            </Fold>
+            <div className="flex flex-col gap-1 border-t px-4 py-2 text-xs text-pretty text-muted-foreground">
+              <p>{t("usedOf", { answers: sources.cited_answers })}</p>
+              {oneControl && <p>{t("controlAll", { control: types(`control.${oneControl}`) })}</p>}
+              {sources.rows.some((row) => row.review === "automated") && <p>{t("automatedNote")}</p>}
+              {sources.rows.some((row) => !checked(row.type)) && <p>{t("dashNote")}</p>}
+            </div>
+          </ReportCard>
         )}
       </div>
     </div>

@@ -43,6 +43,13 @@ export function useAreaFindings(report: Pick<Report, "project" | "wrongFacts" | 
               ? t("competitionLeader", { leader: first.name, named: first.named, answers: seen.answers, you })
               : t("competitionTied", { names: words.names(others.map((row) => row.name)), named: first.named, answers: seen.answers, you });
 
+  // A business AI named that isn't tracked, named more often than every tracked brand (spec rule 7): the section's
+  // conclusion says so, or "named most" would read as the leader of the whole market (29 Nov 2026)
+  const untracked = metrics.providers.rows.filter((row) => !row.tracked);
+  const mostTracked = Math.max(0, ...rows.map((row) => row.named));
+  const ahead = untracked[0] && untracked[0].answers > mostTracked ? untracked.filter((row) => row.answers === untracked[0].answers) : [];
+  const competitionDetail = ahead.length > 0 ? t("competitionAhead", { names: words.names(ahead.map((row) => row.name)), named: ahead[0].answers, answers: metrics.providers.answers, count: ahead.length }) : "";
+
   const coverage = [
     t("coverage", { named: seen.prompts_named, total: seen.prompts }),
     seen.prompts_only_rivals > 0 ? t("coverageMissing", { count: seen.prompts_only_rivals }) : t("coverageAll"),
@@ -63,7 +70,7 @@ export function useAreaFindings(report: Pick<Report, "project" | "wrongFacts" | 
   const sentence = (parts: string[]) => parts.filter(Boolean).join(" ");
   return {
     visibility: { finding: sentence(visibility), detail: "" },
-    competition: { finding: competition, detail: "" },
+    competition: { finding: competition, detail: competitionDetail },
     coverage: { finding: sentence(coverage), detail: "" },
     sources: { finding: sources, detail: "" },
     accuracy: { finding: sentence(accuracy), detail: "" },

@@ -166,7 +166,11 @@ class Page:
         return int(match.group()) if match else None
 
     def fraction(self, key: str) -> Optional[Tuple[int, int]]:
-        """A count a metric shows as "k/n" (or "k of n")."""
+        """A count a metric shows as "k/n" (or "k of n"), or carries as `data-k` and `data-n` where the count is drawn
+        once for several (the competitors' list: businesses named equally often share a row, 29 Nov 2026)."""
+        node = self.root.find("data-metric", key)
+        if node and "data-k" in node.attrs and "data-n" in node.attrs and not FRACTION.search(node.text):
+            return int(node.attrs["data-k"]), int(node.attrs["data-n"])
         match = FRACTION.search(self.metric(key) or "")
         return (int(match.group(1)), int(match.group(2))) if match else None
 
