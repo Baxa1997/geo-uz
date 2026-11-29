@@ -214,6 +214,14 @@ The sections are `TERMS_SECTIONS` and `PRIVACY_SECTIONS` (marketing/constants), 
 link. They state what the product does and keeps: change them with it, and the date. The footer's Legal column links
 them and writes to us; the login's email step says continuing accepts both (`Login.agree`).
 
+**Search engines** (29 Nov 2026): `/robots.txt` (`features/marketing/pages/robots.ts`) lets them read every public page
+and keeps them off `/api/` and the parts behind the login (dashboard, onboarding, settings); `/sitemap.xml`
+(`sitemap.ts`, `PUBLIC_PAGES`) lists the home page, the Terms and the Privacy policy in the three languages, each with
+its other languages and English as `x-default`: add a public page there when one is made. A page sent to one business
+or behind its own login says `noindex` in its metadata (`robots: { index: false, follow: false }`): the report, the
+snapshot, the pilot report, the login and the admin login. Never list those in robots.txt: anyone can read it, and X's
+crawler obeys it, so a report's shared card would be lost; `noindex` leaves the cards as they are.
+
 Every claim says what the product does on that date, and a planned part says "tez orada" wherever it appears
 (Telegram, Google's AI answers, Yandex, the full site audit, the agency's name on reports). Never add customer
 quotes, logos, ratings or contacts we haven't got: the footer's placeholder contacts were removed. A market

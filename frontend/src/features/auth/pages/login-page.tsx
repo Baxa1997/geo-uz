@@ -15,7 +15,8 @@ type Props = PageProps<"/[locale]/login">;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = setPageLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "Login" });
-  return { title: t("title") };
+  // Every private page sends a visitor here with its address in `next`: none of it is for search engines
+  return { title: t("title"), robots: { index: false, follow: false } };
 }
 
 export default async function LoginPage({ params, searchParams }: Props) {

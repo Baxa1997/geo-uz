@@ -126,7 +126,8 @@ waits for their look. The open work, in the order the user picks (ask as a short
    screenshot of it.)
 2. The live site: public at https://www.seenovai.com, and `FRONTEND_ORIGIN` on the server is that address (23 Nov).
    A shared link shows a picture in its language since 23 Nov. Left: Chromium on the server, when the user says
-   (the PDF on the live site, the emailed report's attachment); `robots.txt` and a sitemap (the contacts on the public pages came on 24 Nov).
+   (the PDF on the live site, the emailed report's attachment). (The contacts on the public pages came on 24 Nov,
+   `robots.txt` and a sitemap on 29 Nov.)
 3. The database stays in Mumbai for now (the user, 23 Nov 2026, of the Frankfurt project: "no need for this one",
    then, told it would be free, "for now just use it"). A backend call costs 0.6–2 s from Germany; what code can
    still do is fewer round trips and longer caching, when the user asks for it. If the move comes back: a free
@@ -232,7 +233,19 @@ that is committed.
    time: a branch for the work, a commit, a merge into `main`, and a push of both. Before any commit, check
    that no key and no client's name is in it.
 
-## Done (newest first; the latest of 26 November 2026)
+## Done (newest first; the latest of 29 November 2026)
+
+- **Built, waiting for the user's look: `robots.txt` and a sitemap (29 Nov), on the branch `robots-sitemap`.** After
+  "what is next" the user chose "robots.txt + sitemap", the live site's last small item. `/robots.txt` lets search
+  engines read the public pages and keeps them off `/api/` and the pages behind the login (dashboard, onboarding,
+  settings), and names the sitemap; `/sitemap.xml` lists the home page, the Terms and the Privacy policy in Uzbek,
+  Russian and English, each with its other languages and English as `x-default` (`frontend/CLAUDE.md`, "Search
+  engines"). The report, the snapshot and the login now say `noindex` (the pilot report and the admin login did
+  already); they are not listed in robots.txt, which anyone can read and X's crawler obeys (a shared report would lose
+  its card). Looked at on this computer's dev server: both files as served, `noindex` on the login (English, Uzbek), a
+  local project's report and a snapshot, none on the home page and the Terms, the report's share picture still there.
+  Type check and linter clean. No new variable. Once deployed: the sitemap can be given to Google Search Console and
+  Yandex Webmaster (the user's accounts, not set up).
 
 - **Built, waiting for the user's look: the first check measures the customers' market, and says when it can't read a
   website (25 Nov), on the branch `market-detect`; merged, pushed and deployed the same day, when the user chose "Deploy +

@@ -23,7 +23,8 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { locale: segment, id } = await params;
   const locale = setPageLocale(segment);
   const [report, t] = await Promise.all([getReport(id, runOf(await searchParams)), getTranslations({ locale, namespace: "Report" })]);
-  return { title: t("metaTitle", { brand: report.project.brand.name }) };
+  // A client's report is sent as a link: it isn't for search engines (its shared card still shows)
+  return { title: t("metaTitle", { brand: report.project.brand.name }), robots: { index: false, follow: false } };
 }
 
 /**
