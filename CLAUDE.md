@@ -162,9 +162,10 @@ waits for their look. The open work, in the order the user picks (ask as a short
   previous `.env` kept as `.env.bak-before-cap10`). Past the cap a check joins the queue (live since 22 Nov), and when
   the balance is empty a check goes back to it and the team gets an alert; since 25 Nov the server asks the queue by
   itself every 15 minutes within the day's limit (`geo-queue.timer`), and by hand: `python -m app.queue --run N`.
-- New passwords, since all were pasted in chat on 15 Nov: the server's root password (an SSH key is installed,
-  so it is no longer needed), the Supabase database password (the same one) and the Gmail app password; each
-  goes into `backend/.env.server` (ignored by git), not into chat.
+- New passwords, since all were pasted in chat on 15 Nov: the server's root password (since 29 Nov it no longer
+  opens SSH, which takes keys only; it still opens Contabo's web console), the Supabase database password (the same
+  one, and it still opens the database) and the Gmail app password; each goes into `backend/.env.server` (ignored by
+  git), not into chat.
 - Google: Gemini runs through Vertex with the IELTS project's Google Cloud project and a copy of its
   credentials, for now; a Google Cloud project of our own is owed. A Gemini API key (the other path in
   `backend/app/engines.py`) has never run.
@@ -238,6 +239,18 @@ that is committed.
    that no key and no client's name is in it.
 
 ## Done (newest first; the latest of 29 November 2026)
+
+- **Done on the server, waiting for the user's look: SSH by key only (29 Nov), no code change.** Seen while
+  installing Chrome: the server took root logins by password (Ubuntu's `50-cloud-init.conf` said yes), the password
+  pasted in chat on 15 Nov, with bots trying passwords every few seconds. Asked, the user chose "Close password
+  login". Checked first: root is the only account with a shell; its 4 keys are the user's own, GitHub Actions, the
+  IELTS project's deploy and this computer's; since 1 Nov the auth logs show key logins only (this computer, and
+  GitHub Actions from Azure addresses), besides our own two password logins of 15 Nov, before the key. Done:
+  `/etc/ssh/sshd_config.d/00-keys-only.conf` (`PasswordAuthentication no`, `KbdInteractiveAuthentication no`,
+  `PermitRootLogin prohibit-password`; read before cloud-init's file, the first value winning), checked with `sshd
+  -t`, applied by a reload with an automatic undo scheduled for 10 minutes, cancelled once a new key login worked and
+  a login without a key was offered "publickey" alone. A lost key: Contabo's web console (VNC) still takes the root
+  password. Still owed (stage 5): the passwords themselves; the same one still opens the Supabase database.
 
 - **Built, waiting for the user's look: the top finding kept whole on paper (29 Nov), on the branch
   `report-page-break`; merged, pushed and deployed the same day, when the user chose "commit, push, deploy" (Vercel's

@@ -138,7 +138,8 @@ The "what to do" half: the part that keeps a small business paying.
   (built 24 Nov: `/terms`, `/privacy`, waiting for the user's look and a lawyer's read).
 - Limits against abuse on the first check (built 22 Nov); backups of the database (every night since 24 Nov, 7 kept,
   `backend/README.md`, "Backups"); an alert when a run fails (since 24 Nov, `app/alerts.py`). Built, waiting for the user's look.
-- Every password and key that passed through a chat replaced.
+- Every password and key that passed through a chat replaced. (Since 29 Nov 2026 the server's SSH takes keys only, so
+  its root password no longer opens it; the same password still opens the Supabase database.)
 - The lawyer's answer on where personal data may be stored.
 
 ## Every value the product shows
