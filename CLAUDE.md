@@ -125,9 +125,10 @@ waits for their look. The open work, in the order the user picks (ask as a short
    window. Each waits for its screenshots. (Savollar, point 5, was made simple on 18 Nov from the user's own
    screenshot of it.)
 2. The live site: public at https://www.seenovai.com, and `FRONTEND_ORIGIN` on the server is that address (23 Nov).
-   A shared link shows a picture in its language since 23 Nov. Left: Chromium on the server, when the user says
-   (the PDF on the live site, the emailed report's attachment). (The contacts on the public pages came on 24 Nov,
-   `robots.txt` and a sitemap on 29 Nov.)
+   A shared link shows a picture in its language since 23 Nov. Left: the PDF on the live site and the emailed
+   report's attachment. Chrome is installed on the server since 29 Nov, and it waits for a rule in Vercel's
+   Firewall that lets the server's address through (Vercel answers the server with its Security Checkpoint; see
+   "Done", 29 Nov). (The contacts on the public pages came on 24 Nov, `robots.txt` and a sitemap on 29 Nov.)
 3. The database stays in Mumbai for now (the user, 23 Nov 2026, of the Frankfurt project: "no need for this one",
    then, told it would be free, "for now just use it"). A backend call costs 0.6–2 s from Germany; what code can
    still do is fewer round trips and longer caching, when the user asks for it. If the move comes back: a free
@@ -148,8 +149,11 @@ waits for their look. The open work, in the order the user picks (ask as a short
 
 - (17 Nov) The screenshots the list of 17 Nov names: the report's competitors and sources and the bug in the
   dynamics window (only Brend savollari's arrived; Savollar's came on 18 Nov and the page was rebuilt).
-- Chromium on the server: not yet (the user's choice, 18 Nov); until it is installed the PDF buttons open the print
-  dialog and the emailed report has no PDF. (Vercel's login: settled on 23 Nov, the site is public at its own domain.)
+- (29 Nov, parked by the user: "Park it for now") A rule in Vercel's Firewall for the server's address (its IPv4 and
+  IPv6, action "Bypass"), when the user wants the PDF: Chrome is installed on the server, but Vercel answers every page
+  to the server with its Security Checkpoint (403), so the report can't be printed there. Then: deploy `delivery.py`
+  (the one-page guard), set `CHROME_PATH`, download a PDF through the site. Until the rule exists `CHROME_PATH` stays out of the server's `.env`, the PDF buttons
+  open the print dialog and the emailed report has no PDF. (Vercel's login: settled on 23 Nov.)
 - The paid project on the server: the user's own site, switched to Standard by hand on 16 Nov for the first
   weekly check, and back to a trial on 22 Nov (the user's choice: "Skip it this week", to keep the OpenAI balance of
   about $2 for visitors), so the timer leaves it. Back on: `python -m app.admin plan <id> start` (without `--trial`).
@@ -234,6 +238,33 @@ that is committed.
    that no key and no client's name is in it.
 
 ## Done (newest first; the latest of 29 November 2026)
+
+- **Parked, the user's choice: Chrome on the server for the PDF (29 Nov), on the branch `server-pdf`; merged and
+  pushed the same day, the guard not deployed (it matters only once `CHROME_PATH` is set; it goes to the server with
+  it).** After "what is next" the user chose "Chromium on the server"; told why it is needed (a real PDF file from the
+  button on phones and in Telegram, and attached to the report's email, where today the button opens the print dialog
+  and the email has the link alone) and that the link already works everywhere, they chose "Park it for now": Chrome
+  stays installed and switched off until they want the PDF and add the Vercel rule. Done on the server: Google's Chrome for
+  Testing 158 (a pinned build, no automatic updates) in `/opt/geo-backend/chrome/<version>`, with `current` pointing
+  at it, owned by root and run by `geo`; the 40 Ubuntu libraries it lacked (graphics, fonts, print; a dry run first:
+  nothing upgraded or removed) and the DejaVu font, the server having none. Found on the way and fixed: `/dev/null` had
+  been mode 644 since 22 Nov 05:21 UTC, when one of our sessions, deploying `digest-material`, ran `cp -a
+  app/digest.py /dev/null` (`cp -a` copies the file's mode onto the target). Programs not run as root couldn't write
+  to it, so apt couldn't verify its package lists and the server's security updates stopped for a week; only apt's own
+  logs show failures (66), no service of ours or the other projects. `chmod 666 /dev/null` put it back; apt updates
+  again. Tried: the backend's own `delivery.pdf`, as a one-off process, printed the team's test project's report
+  from the live site in English (35 pages) and Uzbek (36), 10.6 s then 4.6 s, with Onest and the Uzbek ʻ in place.
+  Then, with `CHROME_PATH` set and the service restarted (`/health` `pdf: true`), a PDF downloaded through the site
+  was Vercel's Security Checkpoint ("Failed to verify your browser", one page, 19 KB): Vercel's firewall had begun to
+  answer every page to the server's address with 403 (the home page, `robots.txt`; this computer gets 200), whatever
+  the browser says it is. So the server's `.env` was restored from `.env.bak-before-chrome` within minutes (no
+  `CHROME_PATH`, `pdf: false`, the buttons open the print dialog as before; nothing was running, no visitor got it).
+  Built on the branch: `delivery.pdf` refuses a print of one page (`not_the_report`; a report's first page is its
+  letterhead and scope card), so a checkpoint or error page is never downloaded, kept or emailed
+  (`tests/test_delivery.py`; `pytest` 107 pass). Waiting on the user: a Bypass rule for the server's address in
+  Vercel's Firewall; then the guard is deployed, `CHROME_PATH` set and a PDF tried through the site. Seen, not
+  changed: on paper the summary's last card (the top finding) leaves its empty frame at the foot of page 2 and its
+  content on page 3.
 
 - **Built, waiting for the user's look: `robots.txt` and a sitemap (29 Nov), on the branch `robots-sitemap`; merged,
   pushed and deployed the same day, when the user chose "commit, push, deploy" (frontend only; live within a minute:

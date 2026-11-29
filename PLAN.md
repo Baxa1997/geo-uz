@@ -109,7 +109,7 @@ After each check the client gets its status report.
 - **State (15 Nov): built, waiting for the user's look.** On this computer the report's link opens without
   login, the server prints it as a 10-page PDF, and the email (summary, link, PDF) reached a local test mail
   server. Since 18 Nov the report's PDF buttons download that file, and open the print dialog where the
-  backend can't make it. Still owed: a browser on the server (the user: not yet), one email to a real inbox, and later
+  backend can't make it. Still owed: the PDF on the server (Chrome is installed since 29 Nov and waits for a rule in Vercel's Firewall that lets the server through), one email to a real inbox, and later
   a mail service on our own domain (the site's public address is in `FRONTEND_ORIGIN` since 23 Nov).
 
 ### Stage 4. Fixes and wrong facts
