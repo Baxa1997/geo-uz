@@ -66,7 +66,7 @@ function SidebarContent({
   return (
     <div className={cn("flex h-full flex-col gap-4 py-4", collapsed ? "px-2" : "px-3")}>
       <div className={cn("flex items-center gap-2", collapsed ? "flex-col" : "justify-between pl-1.5")}>
-        <Logo compact={collapsed} />
+        <Logo compact={collapsed} href="/dashboard" />
         {onToggle && (
           <button
             type="button"

@@ -63,6 +63,8 @@ export interface Project {
   plan: Plan;
   limits: ProjectLimits;
   billing: ProjectBilling;
+  /** When the timer checks it next (a paid project); null for a trial, which is checked once. Absent in sample data. */
+  nextCheckAt?: string | null;
 }
 
 /**
@@ -101,6 +103,41 @@ export interface CheckoutRequest {
 /** An address on Stripe to send the browser to: its checkout or its billing page. */
 export interface StripePage {
   url: string;
+}
+
+/** Why a rerun can't start now: not Pro or Enterprise, used today, no assistant on the server. */
+export type RerunBlock = "plan" | "used_today" | "no_assistant";
+
+/** One question of a rerun: its answers then (the last full check) and now, each with those naming the client. */
+export interface RerunQuestion {
+  promptId: string;
+  text: string;
+  language: string;
+  now: { answers: number; named: number } | null;
+  before: { answers: number; named: number } | null;
+}
+
+/**
+ * A rerun (30 Nov 2026, `backend/app/rerun.py`): up to `max` questions asked again now, on Pro and Enterprise once a
+ * day. A check of its own that the project's report never counts; the questions' own pages do.
+ */
+export interface RerunState {
+  max: number;
+  canStart: boolean;
+  reason: RerunBlock | null;
+  /** When the next one may start, once today's is used. */
+  nextAt: string | null;
+  rerun: {
+    id: string;
+    status: "running" | "analyzing" | "done" | "failed";
+    answered: number;
+    total: number;
+    collectedAt: string;
+    engines: string[];
+    /** The full check it is compared with. */
+    before: string | null;
+    questions: RerunQuestion[];
+  } | null;
 }
 
 export type BillingCycle = "month" | "year";

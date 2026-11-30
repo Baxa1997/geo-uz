@@ -1,18 +1,15 @@
 "use client";
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "@/i18n/navigation";
+import { useMutation } from "@tanstack/react-query";
+import { useLocale } from "next-intl";
 import { api } from "@/shared/api/client";
+import { hardNavigate } from "@/shared/helpers/hard-navigate";
 
 export function useLogout() {
-  const router = useRouter();
-  const queryClient = useQueryClient();
+  const locale = useLocale();
   return useMutation({
     mutationFn: () => api.logout(),
-    onSuccess: () => {
-      // The next account must not see this one's cached projects
-      queryClient.clear();
-      router.replace("/login");
-    },
+    // A full page load: the next account must not see this one's pages or cached projects
+    onSuccess: () => hardNavigate("/login", locale),
   });
 }

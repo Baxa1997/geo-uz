@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { NavigationProgress } from "@/shared/components/navigation-progress";
 import { AssistantProvider } from "@/shared/hooks/use-assistant";
+import { CurrentProjectProvider } from "@/shared/hooks/use-current-project";
 import { TourMemoryProvider } from "@/shared/hooks/use-tour-memory";
 import type { Project, User } from "@/shared/types/api";
 import { SIDEBAR_COOKIE } from "../constants";
@@ -72,7 +73,8 @@ export function WorkspaceShell({
               <Suspense fallback={null}>
                 <NavigationProgress />
               </Suspense>
-              {children}
+              {/* Every page of the open project reads it: its next check and its rerun in the page's bar */}
+              <CurrentProjectProvider value={current ?? null}>{children}</CurrentProjectProvider>
             </main>
           </div>
           {assistant.open && (

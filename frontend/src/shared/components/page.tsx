@@ -1,6 +1,7 @@
 import { CaretRightIcon as ChevronRight } from "@phosphor-icons/react/dist/ssr/CaretRight";
 import { useTranslations } from "next-intl";
 import { Fragment } from "react";
+import { CheckStatus } from "@/shared/components/check-status";
 import { EngineSwitcher } from "@/shared/components/engine-switcher";
 import { LocaleSwitcher } from "@/shared/components/locale-switcher";
 import { PageTour, type TourId } from "@/shared/components/page-tour";
@@ -62,6 +63,8 @@ export function Page({
           <h1 className="min-w-0 truncate px-1.5 py-1">{title}</h1>
         </div>
         {engines && <EngineSwitcher available={Array.isArray(engines) ? engines : undefined} />}
+        {/* The open project's next check and its rerun, on every page of it (30 Nov 2026) */}
+        <CheckStatus />
         {actions}
         {tour && <PageTour id={tour} />}
         {/* The interface language, on every page as in the landing page's header (the user, 16 Nov 2026) */}

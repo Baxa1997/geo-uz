@@ -5,7 +5,9 @@ import { ArrowLink } from "@/shared/components/arrow-link";
 import { FilteredEmpty } from "@/shared/components/filtered-empty";
 import { NoData } from "@/shared/components/no-data";
 import { Page } from "@/shared/components/page";
+import { PageSection } from "@/shared/components/page-section";
 import { ReportFilterBar } from "@/shared/components/report-filter-bar";
+import { Research } from "@/shared/components/research";
 import { BrandTable } from "@/shared/components/scores/brand-table";
 import { KpiStrip } from "@/shared/components/scores/kpi-strip";
 import { MethodLabel } from "@/shared/components/scores/method-label";
@@ -114,6 +116,11 @@ export default async function CompetitorsPage({ params, searchParams }: Props) {
           description={tTable(report.history.length > 1 ? "description" : "descriptionFirst")}
         />
       </div>
+      {/* Why AI names them and not the client, from the pages it cited for them (the user, 30 Nov 2026: "why the AI is
+          choosing for competitors"); the report's section 6, here in the app's look */}
+      <PageSection title={tCompetitors("research.title")} description={tCompetitors("research.description")} tour="research">
+        <Research report={report} look="app" />
+      </PageSection>
       <div data-tour="topics">
         <TopicRankings
           rankings={rankings}

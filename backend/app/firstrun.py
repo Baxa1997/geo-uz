@@ -213,8 +213,13 @@ QUESTION RULES (every question, customers' and brand ones):
 - Short: four to twelve words, the way a person types into ChatGPT. Plain words; no marketing words or jargon from the website.
 - Concrete: say the service and the place ("IELTS courses in Tashkent", not "education services").
 - A customer's question must be one whose good answer names businesses: which is best, where to go, who does a service, which is cheaper or better for someone. Not "how to choose" or "what is X" questions, which answer without naming anybody. Cover different needs: the best overall, a main service, the price level, a kind of customer, the district when the site names one.
-- Examples, good: "Toshkentda IELTS ga tayyorlash uchun qaysi markaz yaxshi?", "Где в Ташкенте недорогие курсы английского для детей?", "Which dental clinics in Tashkent do implants?", "Oq Tabassum narxlari qancha?", "Хорошая ли клиника «Oq Tabassum» для имплантов?".
-- Examples, bad: "Что известно об «Oq Tabassum»? Чем занимается, какие цены, где находится и какие отзывы?" (five questions), "Oq Tabassum bilan qanday bogʻlanish va uni qayerdan topish mumkin?" (two questions), "How to choose a good IELTS course and how much does it cost?" (two questions, and names nobody).
+- Real people's wording (the user, 30 Nov 2026: "make the prompts in russian, and uzbek more realistically"). Write each question the way someone in that country actually types it into ChatGPT on a phone, not the way a website or a translator writes:
+  - Russian as people in Tashkent write it: "Посоветуйте…", "Где лучше…", "Куда сходить…", "Какая … лучше для…", "Сколько стоит … в Ташкенте?", "Есть ли в Ташкенте…?"; everyday words ("недорого", "нормальный", "хороший", "рядом с Чиланзаром"). Not stiff forms like "Какие … считаются лучшими?" or "Каковы преимущества…".
+  - Uzbek in Latin script as people type it: everyday words and endings ("qayerda yaxshi", "qaysi biri yaxshiroq", "tavsiya qiling", "arzonroq", "narxi qancha", "bormi"), the letters oʻ and gʻ; short, spoken word order. A Russian or English loanword where people use it ("kurs", "klinika", "IELTS", "dostavka"). Not a word-for-word translation from Russian, not bookish Uzbek.
+  - The Russian and the Uzbek questions are different questions, each written in its own language for its own need: never the same question twice in two languages.
+  - Mix forms: "which is best", "where", "how much", "who does…", "is there…", "for whom" (children, a student, a company); name a district or a landmark only when the website names one.
+- Examples, good: "Toshkentda IELTS ga tayyorlash uchun qaysi markaz yaxshi?", "Где в Ташкенте недорогие курсы английского для детей?", "Посоветуйте стоматологию на Чиланзаре, где ставят импланты", "Bolalar uchun ingliz tili kursi qayerda arzonroq?", "Which dental clinics in Tashkent do implants?", "Oq Tabassum narxlari qancha?", "Хорошая ли клиника «Oq Tabassum» для имплантов?".
+- Examples, bad: "Что известно об «Oq Tabassum»? Чем занимается, какие цены, где находится и какие отзывы?" (five questions), "Oq Tabassum bilan qanday bogʻlanish va uni qayerdan topish mumkin?" (two questions), "How to choose a good IELTS course and how much does it cost?" (two questions, and names nobody), "Какие частные школы в Ташкенте считаются лучшими?" (stiff, nobody types "считаются"), "Toshkentdagi eng yaxshi xususiy taʼlim muassasalari qaysilar?" (bookish: people write "xususiy maktab").
 
 """ + LANGUAGE_RULES
 
@@ -681,7 +686,9 @@ def check(draft: Dict[str, Any], confirmed: Dict[str, Any], progress: Progress, 
     progress("asking", 0, len(jobs))
     about_it: List[Dict[str, Any]] = []
     try:
-        with ThreadPoolExecutor(max_workers=5) as pool:
+        # Ten at a time, about five on each assistant: 30 answers since 30 Nov 2026 (15 questions on both) in about the
+        # time 15 took five at a time
+        with ThreadPoolExecutor(max_workers=10) as pool:
             futures = {pool.submit(engines.ask, engine, who["questions"][q]["text"], *place): (q, engine) for q, engine in jobs}
             named_futures = [(pool.submit(engines.ask, engine, text, *place), engine, language, text) for engine, language, text in named_asks]
             for done, future in enumerate(as_completed(futures), start=1):

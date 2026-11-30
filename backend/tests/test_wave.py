@@ -7,6 +7,7 @@ project's when it is saved. Tests that add rows remove them after, so the baseli
 
 from __future__ import annotations
 
+import dataclasses
 from typing import Any, Dict, List
 
 import pytest
@@ -93,6 +94,13 @@ def stand_in_draft() -> Dict[str, Any]:
     return {"who": who, "country": "UZ", "own": "stand-in.example", "checks": [], "siteText": "", "brandQuestions": BRAND_QUESTIONS}
 
 
+@pytest.fixture()
+def half_on_chatgpt(monkeypatch: Any) -> None:
+    """The free check's split until 30 Nov 2026, which `FIRST_RUN_CHATGPT_QUESTIONS` can still set: ChatGPT 5 of the 10
+    questions Gemini gets (the default is all of them since). These tests are about the slots it leaves out."""
+    monkeypatch.setattr(firstrun, "settings", dataclasses.replace(firstrun.settings, first_run_chatgpt_questions=5))
+
+
 def first_check(first_run_id: str) -> Any:
     draft = stand_in_draft()
     return firstrun.check(draft, firstrun.confirmed_of(draft), lambda *step: None, ["chatgpt", "gemini"], log=slots.SlotLog(first_run_id=first_run_id))
@@ -103,7 +111,7 @@ def logged(db: Any, **where: Any) -> List[Slot]:
     return list(db.scalars(select(Slot).filter_by(**where)))
 
 
-def test_a_first_check_logs_every_slot_as_it_goes(db: Any, stand_ins: None) -> None:
+def test_a_first_check_logs_every_slot_as_it_goes(db: Any, stand_ins: None, half_on_chatgpt: None) -> None:
     first_run_id = "stand-in-first-run-1"
     try:
         first_check(first_run_id)
@@ -130,7 +138,7 @@ def test_a_first_check_logs_every_slot_as_it_goes(db: Any, stand_ins: None) -> N
         db.commit()
 
 
-def test_saving_a_first_run_hands_its_slots_to_the_project(db: Any, project: Any, stand_ins: None) -> None:
+def test_saving_a_first_run_hands_its_slots_to_the_project(db: Any, project: Any, stand_ins: None, half_on_chatgpt: None) -> None:
     first_run_id = "stand-in-first-run-2"
     owner = db.get(User, project.user_id)
     made = None

@@ -72,11 +72,12 @@ class Settings:
     # decision, 15 Nov 2026), else OpenAI's. Reading is many calls at once, so it has the steadier model.
     read_model: str = field(default_factory=lambda: os.environ.get("READ_MODEL") or ("gemini-3.8-flash" if os.environ.get("GOOGLE_CLOUD_PROJECT") else "gpt-6.1-terra"))
     write_model: str = field(default_factory=lambda: os.environ.get("WRITE_MODEL") or ("gemini-4-hydrogen" if os.environ.get("GOOGLE_CLOUD_PROJECT") else "gpt-6.1-terra"))
-    # The first run a new account gets: questions, each asked once to every assistant
-    first_run_questions: int = field(default_factory=lambda: int(os.environ.get("FIRST_RUN_QUESTIONS", "10")))
-    # Of those, how many ChatGPT is asked when Gemini is asked too (the user's decision, 15 Nov 2026: Gemini
-    # answers all of them, ChatGPT about half, to keep a free first check cheap). Alone, ChatGPT is asked all.
-    first_run_chatgpt_questions: int = field(default_factory=lambda: int(os.environ.get("FIRST_RUN_CHATGPT_QUESTIONS", "5")))
+    # The first run a new account gets: questions, each asked once to every assistant (10 until 30 Nov 2026)
+    first_run_questions: int = field(default_factory=lambda: int(os.environ.get("FIRST_RUN_QUESTIONS", "15")))
+    # Of those, how many ChatGPT is asked when Gemini is asked too. 15 Nov 2026: 5 of 10, to keep a free first check
+    # cheap; since 30 Nov 2026 all 15 on both (the user: "increase first result 15 chatgpt, 15 gemini"; about $1.40 a
+    # check). Alone, ChatGPT is asked all.
+    first_run_chatgpt_questions: int = field(default_factory=lambda: int(os.environ.get("FIRST_RUN_CHATGPT_QUESTIONS", "15")))
     # A first run costs real money: how many one account may start in a day
     first_runs_a_day: int = field(default_factory=lambda: int(os.environ.get("FIRST_RUNS_A_DAY", "3")))
     # Free first checks a day across every account but the team's (each about $0.6 on ChatGPT): past it a new one is

@@ -1,7 +1,7 @@
 import { ArrowSquareOutIcon as ExternalLink } from "@phosphor-icons/react/dist/ssr/ArrowSquareOut";
 import { useLocale, useTranslations } from "next-intl";
+import { cn } from "@/shared/helpers/utils";
 import type { PromptLanguage, Report, ResearchFinding } from "@/shared/types/api";
-import { ReportCard } from "./report-parts";
 
 /** The interface languages, which a finding's facts are written in. */
 const LANGUAGES = ["uz", "ru", "en"] as const;
@@ -21,8 +21,10 @@ export const researchShown = (report: Report) => {
  * business named and the sentence the answer said about it, the page it cited for it beside the client's closest
  * page, what that page states and the client's doesn't (each with the page's own words), and a section the client
  * could put on its page, its unknown figures left as blanks. Every finding is `automated`: the report says so.
+ * `look`: "paper" in the report (square, ruled), "app" on the Competitors page (30 Nov 2026, the user: "why the AI is
+ * choosing for competitors" belongs where the competitors are, not only in the report).
  */
-export function Research({ report }: { report: Report }) {
+export function Research({ report, look = "paper" }: { report: Report; look?: "paper" | "app" }) {
   const t = useTranslations("Report.research");
   const findings = researchShown(report);
   if (findings === null) return <p className="text-sm text-pretty text-muted-foreground">{t("notYet")}</p>;
@@ -44,7 +46,7 @@ export function Research({ report }: { report: Report }) {
       <ol className="flex flex-col gap-3">
         {researchOrder(findings).map((finding, index) => (
           <li key={finding.promptId} className="print:break-inside-avoid">
-            <FindingCard finding={finding} number={index + 1} />
+            <FindingCard finding={finding} number={index + 1} look={look} />
           </li>
         ))}
       </ol>
@@ -53,14 +55,14 @@ export function Research({ report }: { report: Report }) {
   );
 }
 
-function FindingCard({ finding, number }: { finding: ResearchFinding; number: number }) {
+function FindingCard({ finding, number, look }: { finding: ResearchFinding; number: number; look: "paper" | "app" }) {
   const t = useTranslations("Report.research");
   const locale = useLocale();
   const language = (LANGUAGES as readonly string[]).includes(locale) ? (locale as PromptLanguage) : "en";
   const missing = finding.missing ?? [];
 
   return (
-    <ReportCard className="flex flex-col gap-3 p-4 text-sm print:gap-2 print:p-3">
+    <div className={cn("flex flex-col gap-3 overflow-hidden bg-card p-4 text-sm print:gap-2 print:p-3", look === "paper" ? "rounded-[3px] border border-foreground/20" : "rounded-xl border")}>
       <p className="flex items-baseline gap-2">
         <span className="shrink-0 font-semibold text-muted-foreground tabular-nums">{number}.</span>
         <span className="min-w-0 flex-1 font-medium text-pretty">“{finding.question}”</span>
@@ -114,7 +116,7 @@ function FindingCard({ finding, number }: { finding: ResearchFinding; number: nu
           )}
         </>
       )}
-    </ReportCard>
+    </div>
   );
 }
 
