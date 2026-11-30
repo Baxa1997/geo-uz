@@ -92,7 +92,8 @@
       "answers": "{count, plural, one {# ответ} few {# ответа} many {# ответов} other {# ответа}}",
       "surfaces": {
         "api_web_search": "веб-поиск включён",
-        "api_grounded": "поиск Google включён"
+        "api_grounded": "поиск Google включён",
+        "serp_api": "страница результатов Google"
       },
       "located": "местоположение: {place}",
       "toldInInstructions": "место сообщено только в инструкции ({place}), не как настройка местоположения",
@@ -126,7 +127,8 @@
         "not_planned": "не запланировано в этой проверке",
         "error": "ассистент ответил ошибкой после повторных попыток",
         "empty_answer": "ассистент ответил без текста",
-        "not_logged": "не записано: проверка была до того, как каждый запланированный ответ стал записываться"
+        "not_logged": "не записано: проверка была до того, как каждый запланированный ответ стал записываться",
+        "no_ai_overview": "Google не показал обзор от ИИ по этому запросу"
       },
       "byLanguage": "Ответы по языку",
       "branded": "Вопросы о бренде",
@@ -3479,7 +3481,8 @@
     "chatgpt": "ChatGPT",
     "gemini": "Gemini",
     "yandex": "Yandex",
-    "ai": "ИИ"
+    "ai": "ИИ",
+    "google_aio": "Google AI Overview"
   },
   "Assistant": {
     "label": "Помощник Seenova AI",

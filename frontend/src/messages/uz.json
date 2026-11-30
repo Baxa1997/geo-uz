@@ -92,7 +92,8 @@
       "answers": "{count} ta javob",
       "surfaces": {
         "api_web_search": "veb-qidiruv yoqilgan",
-        "api_grounded": "Google qidiruvi yoqilgan"
+        "api_grounded": "Google qidiruvi yoqilgan",
+        "serp_api": "Google natijalar sahifasi"
       },
       "located": "joylashuv: {place}",
       "toldInInstructions": "joy faqat koʻrsatmasida aytilgan ({place}), joylashuv sozlamasi sifatida emas",
@@ -126,7 +127,8 @@
         "not_planned": "bu tekshiruvda rejalanmagan",
         "error": "assistent qayta urinishlardan keyin ham xato qaytardi",
         "empty_answer": "assistent matnsiz javob berdi",
-        "not_logged": "yozib qoʻyilmagan: tekshiruv har bir rejalangan javob yozib borilishidan oldin qilingan"
+        "not_logged": "yozib qoʻyilmagan: tekshiruv har bir rejalangan javob yozib borilishidan oldin qilingan",
+        "no_ai_overview": "bu qidiruvda Google AI sharhini koʻrsatmadi"
       },
       "byLanguage": "Javoblar tili boʻyicha",
       "branded": "Brend savollari",
@@ -3479,7 +3481,8 @@
     "chatgpt": "ChatGPT",
     "gemini": "Gemini",
     "yandex": "Yandex",
-    "ai": "AI"
+    "ai": "AI",
+    "google_aio": "Google AI Overview"
   },
   "Assistant": {
     "label": "Seenova AI yordamchisi",

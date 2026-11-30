@@ -686,11 +686,11 @@ def check(draft: Dict[str, Any], confirmed: Dict[str, Any], progress: Progress, 
     progress("asking", 0, len(jobs))
     about_it: List[Dict[str, Any]] = []
     try:
-        # Ten at a time, about five on each assistant: 30 answers since 30 Nov 2026 (15 questions on both) in about the
-        # time 15 took five at a time
-        with ThreadPoolExecutor(max_workers=10) as pool:
-            futures = {pool.submit(engines.ask, engine, who["questions"][q]["text"], *place): (q, engine) for q, engine in jobs}
-            named_futures = [(pool.submit(engines.ask, engine, text, *place), engine, language, text) for engine, language, text in named_asks]
+        # Fifteen at a time, about five on each assistant: 30 answers since 30 Nov 2026 (15 questions on both) in about
+        # the time 15 took five at a time, and Google's AI Overview, whose searches take 40 to 60 seconds, beside them
+        with ThreadPoolExecutor(max_workers=15) as pool:
+            futures = {pool.submit(engines.ask, engine, who["questions"][q]["text"], *place, language=who["questions"][q]["language"]): (q, engine) for q, engine in jobs}
+            named_futures = [(pool.submit(engines.ask, engine, text, *place, language=language), engine, language, text) for engine, language, text in named_asks]
             for done, future in enumerate(as_completed(futures), start=1):
                 q, engine = futures[future]
                 slot = slot_of.get(("discovery", q, engine))
@@ -701,7 +701,12 @@ def check(draft: Dict[str, Any], confirmed: Dict[str, Any], progress: Progress, 
                     print(f"first run {domain}: {engine} failed on question {q + 1}: {error}")
                     if log:
                         log.close(slot, "failed", reason="error", detail=str(error))
-                if answer and answer["text"].strip():
+                if answer and engines.no_overview(answer):
+                    # Google showed no AI Overview for this search: an outcome, paid for, not a failure
+                    cost += answer["usd"] or 0.0
+                    if log:
+                        log.close(slot, "excluded", reason="no_ai_overview", answer=answer)
+                elif answer and answer["text"].strip():
                     answers.append({"question": q, **answer})
                     cost += answer["usd"] or 0.0
                     if log:
@@ -720,7 +725,11 @@ def check(draft: Dict[str, Any], confirmed: Dict[str, Any], progress: Progress, 
                     if log:
                         log.close(slot, "failed", reason="error", detail=str(error))
                     continue
-                if answer["text"].strip():
+                if engines.no_overview(answer):
+                    cost += answer["usd"] or 0.0
+                    if log:
+                        log.close(slot, "excluded", reason="no_ai_overview", answer=answer)
+                elif answer["text"].strip():
                     about_it.append({"language": language, "asked": text, **answer})
                     cost += answer["usd"] or 0.0
                     if log:

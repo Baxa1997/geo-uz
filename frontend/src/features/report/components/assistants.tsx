@@ -6,6 +6,7 @@ import { cn } from "@/shared/helpers/utils";
 import { shareOf, useCountWords } from "@/shared/hooks/use-count-words";
 import type { BrandView, Report, WaveMetrics } from "@/shared/types/api";
 import { BlockTitle, PercentBar, ReportCard, ReportTable, Share } from "./report-parts";
+import { isEngineKey } from "@/shared/constants";
 
 type Locale = "uz" | "ru" | "en";
 
@@ -53,7 +54,7 @@ export function Assistants({ report, metrics }: { report: Report; metrics: WaveM
             {metrics.assistants.map((row) => (
               <tr key={row.engine}>
                 <th scope="row" className="text-left font-semibold">
-                  {row.engine === "chatgpt" || row.engine === "gemini" ? engineNames(row.engine) : row.engine}
+                  {isEngineKey(row.engine) ? engineNames(row.engine) : row.engine}
                 </th>
                 <td className="text-right tabular-nums">{row.answers}</td>
                 <td>

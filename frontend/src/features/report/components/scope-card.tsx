@@ -1,5 +1,5 @@
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
-import { TIME_ZONE } from "@/shared/constants";
+import { isEngineKey, TIME_ZONE } from "@/shared/constants";
 import { formatLongDate } from "@/shared/helpers/dates";
 import type { ScopeEngine, SlotTally, WaveScope } from "@/shared/types/api";
 import { useSlotWords } from "../hooks/use-slot-words";
@@ -17,7 +17,7 @@ function Metric({ name, children }: { name: string; children: React.ReactNode })
 }
 
 /** The reasons a slot is left out or fails that the card puts into words (`backend/app/slots.py`, REASONS). */
-const REASONS = ["free_check_subset", "brand_free_check_subset", "not_planned", "error", "empty_answer", "not_logged"] as const;
+const REASONS = ["free_check_subset", "brand_free_check_subset", "not_planned", "error", "empty_answer", "not_logged", "no_ai_overview"] as const;
 type Reason = (typeof REASONS)[number];
 const isReason = (key: string): key is Reason => (REASONS as readonly string[]).includes(key);
 
@@ -38,7 +38,7 @@ export function ScopeCard({ scope }: { scope: WaveScope }) {
   const locale = useLocale();
   const timeZone = useTimeZone() ?? TIME_ZONE;
   const { slots, prompts, branded } = scope;
-  const nameOf = (engine: string) => (engine === "chatgpt" || engine === "gemini" ? engineNames(engine) : engine);
+  const nameOf = (engine: string) => (isEngineKey(engine) ? engineNames(engine) : engine);
   const chatgpt = scope.engines.find((engine) => engine.engine === "chatgpt");
 
   const words = useSlotWords();

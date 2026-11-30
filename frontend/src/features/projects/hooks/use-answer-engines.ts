@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 /** Asked once per page. */
 let probe: Promise<string[]> | null = null;
-const KNOWN = ["chatgpt", "gemini"] as const;
+const KNOWN = ["chatgpt", "gemini", "google_aio"] as const;
 type Known = (typeof KNOWN)[number];
 
 /**

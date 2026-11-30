@@ -92,7 +92,8 @@
       "answers": "{count, plural, one {# answer} other {# answers}}",
       "surfaces": {
         "api_web_search": "web search on",
-        "api_grounded": "Google Search on"
+        "api_grounded": "Google Search on",
+        "serp_api": "Google's results page"
       },
       "located": "asked as from {place}",
       "toldInInstructions": "told the place only in its instructions ({place}), not as a location setting",
@@ -126,7 +127,8 @@
         "not_planned": "not planned in this check",
         "error": "the assistant answered with an error, after its retries",
         "empty_answer": "the assistant answered with no text",
-        "not_logged": "not written down: the check came before each planned answer was logged"
+        "not_logged": "not written down: the check came before each planned answer was logged",
+        "no_ai_overview": "Google showed no AI Overview for this search"
       },
       "byLanguage": "Answers by language",
       "branded": "Brand questions",
@@ -3479,7 +3481,8 @@
     "chatgpt": "ChatGPT",
     "gemini": "Gemini",
     "yandex": "Yandex",
-    "ai": "AI"
+    "ai": "AI",
+    "google_aio": "Google AI Overview"
   },
   "Assistant": {
     "label": "Seenova AI assistant",

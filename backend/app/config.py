@@ -48,6 +48,10 @@ class Settings:
     smtp_from: Optional[str] = field(default_factory=lambda: os.environ.get("SMTP_FROM"))
     openai_key: Optional[str] = field(default_factory=lambda: os.environ.get("OPENAI_API_KEY"))
     gemini_key: Optional[str] = field(default_factory=lambda: os.environ.get("GEMINI_API_KEY"))
+    # DataForSEO's API login and password, for Google's AI Overview (`app/serp.py`, 30 Nov 2026): asked only when
+    # `google_aio` is in ANSWER_ENGINES too
+    dataforseo_login: Optional[str] = field(default_factory=lambda: os.environ.get("DATAFORSEO_LOGIN") or None)
+    dataforseo_password: Optional[str] = field(default_factory=lambda: os.environ.get("DATAFORSEO_PASSWORD") or None)
     # Stripe (`app/billing.py`): the secret key (sk_test_… in test mode, then sk_live_…) and the webhook's signing
     # secret, which `python -m app.billing setup` writes. Without the key, plans are switched on by hand as before
     stripe_secret_key: Optional[str] = field(default_factory=lambda: os.environ.get("STRIPE_SECRET_KEY") or None)
@@ -56,7 +60,8 @@ class Settings:
     # Search is paused on the server (the user's decision, 21 Nov 2026): Google's terms for it (Service Specific
     # Terms 20(k)) allow its answers to be shown only to the person who asked, and forbid storing, analysing or
     # reselling them, which a report for a business does. Gemini still reads and writes for us (READ_MODEL,
-    # WRITE_MODEL), without Google Search, which those terms don't cover.
+    # WRITE_MODEL), without Google Search, which those terms don't cover. Back on since 23 Nov 2026. `google_aio`
+    # (30 Nov 2026) adds Google's AI Overview through DataForSEO, when its login is set: off unless listed here.
     answer_engines: List[str] = field(default_factory=lambda: [name.strip().lower() for name in os.environ.get("ANSWER_ENGINES", "chatgpt,gemini").split(",") if name.strip()])
     # The models that answer customers' questions, and the one that reads the answers
     chatgpt_model: str = field(default_factory=lambda: os.environ.get("CHATGPT_MODEL", "gpt-6.1-terra"))
@@ -127,7 +132,8 @@ class Settings:
     @property
     def engines(self) -> List[str]:
         """The assistants that are asked customers' questions now: those with a key, of `ANSWER_ENGINES`."""
-        return [name for name, key in (("chatgpt", self.openai_key), ("gemini", self.gemini_key or self.google_cloud_project)) if key and name in self.answer_engines]
+        keys = (("chatgpt", self.openai_key), ("gemini", self.gemini_key or self.google_cloud_project), ("google_aio", self.dataforseo_login and self.dataforseo_password))
+        return [name for name, key in keys if key and name in self.answer_engines]
 
 
 settings = Settings()

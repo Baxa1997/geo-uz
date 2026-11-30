@@ -25,7 +25,8 @@ from typing import Any, Dict, List, Optional
 from . import domains
 
 # The assistants the scope card lists, in its order, and the ones not checked yet (spec §2, Phase 2)
-ENGINE_ORDER = ["chatgpt", "gemini"]
+ENGINE_ORDER = ["chatgpt", "gemini", "google_aio"]
+# Not checked yet; Google's AI Overview leaves the list in a check that asked it (30 Nov 2026)
 NOT_TRACKED = ["google_ai_overviews", "yandex"]
 
 # Spec §6.3: a count over fewer answers than this carries the "small sample" badge
@@ -114,7 +115,7 @@ def scope(wave: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "wave": {key: wave["wave"][key] for key in ("number", "is_baseline", "kind", "collected_at", "settings_hash", "reconstructed")},
         "engines": [_engine(engine, discovery) for engine in engines],
-        "not_tracked": NOT_TRACKED,
+        "not_tracked": [name for name in NOT_TRACKED if not (name == "google_ai_overviews" and "google_aio" in engines)],
         "prompts": {
             "discovery": len(asked),
             "by_language": dict(Counter(prompts[prompt_id]["lang"] for prompt_id in asked if prompt_id in prompts)),

@@ -40,15 +40,21 @@ export const ACTION_STEP_COUNT = 3;
 /**
  * The assistants the plans ask: ChatGPT and Gemini (Gemini paused on 21 Nov 2026 for Google's terms for Gemini with
  * Google Search, and back on 23 Nov at the user's choice, until Google answers the letter: `ANSWER_ENGINES` on the
- * server); Yandex says "soon". Names are in messages/Engines.
+ * server); Google's AI Overview (30 Nov 2026, through DataForSEO, `backend/app/serp.py`), "soon" on the public pages
+ * until the server asks it, and shown on a project's pages wherever it answered; Yandex says "soon". Names are in
+ * messages/Engines.
  */
 export const ENGINES = [
   { key: "chatgpt", live: true },
   { key: "gemini", live: true },
+  { key: "google_aio", live: false },
   { key: "yandex", live: false },
 ] as const;
 
 export type EngineKey = (typeof ENGINES)[number]["key"];
+
+/** An assistant's key the pages know (and name through messages/Engines), as opposed to anything else a check holds. */
+export const isEngineKey = (key: string): key is EngineKey => ENGINES.some((engine) => engine.key === key);
 
 /** The engine a report names (`method.engine`); ChatGPT for a name this version doesn't know. */
 export const engineOf = (name: string): EngineKey => ENGINES.find((engine) => engine.key === name)?.key ?? "chatgpt";

@@ -156,7 +156,7 @@ def test_the_links_must_open_somewhere(db: Any, accounts: List[User], asking: Li
 
 
 def test_a_check_the_balance_ran_out_under_goes_back_to_its_place(db: Any, accounts: List[User], asking: List[Tuple[str, EmailMessage]], monkeypatch: Any) -> None:
-    def empty(engine: str, question: str, *place: Any) -> Dict[str, Any]:
+    def empty(engine: str, question: str, *place: Any, language: Any = None) -> Dict[str, Any]:
         raise engines.EngineError(EMPTY_BALANCE)
 
     first = queued(db, accounts[0], "dry-queue.example")

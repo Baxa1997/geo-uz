@@ -1,6 +1,6 @@
 import { useLocale, useMessages, useTimeZone, useTranslations } from "next-intl";
 import { AnswerMarkdown } from "@/shared/components/scores/answer-viewer";
-import { TIME_ZONE } from "@/shared/constants";
+import { isEngineKey, TIME_ZONE } from "@/shared/constants";
 import { formatLongDate } from "@/shared/helpers/dates";
 import { labelFor } from "@/shared/helpers/labels";
 import { cn } from "@/shared/helpers/utils";
@@ -48,7 +48,7 @@ export function AnswerCard({
   const locale = useLocale();
   const timeZone = useTimeZone() ?? TIME_ZONE;
   const surface = slotWords.surface(slot?.surface);
-  const engine = answer.engine === "chatgpt" || answer.engine === "gemini" ? engines(answer.engine) : answer.engine;
+  const engine = isEngineKey(answer.engine) ? engines(answer.engine) : answer.engine;
 
   return (
     <article

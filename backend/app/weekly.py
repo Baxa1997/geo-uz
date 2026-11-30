@@ -55,8 +55,9 @@ def _ask(engine: str, prompt: Prompt, country: str) -> Tuple[Optional[Dict[str, 
     detail: Optional[str] = None
     for attempt in range(ASK_TRIES):
         try:
-            answer = engines.ask(engine, prompt.text, *_place(country, prompt.location))
-            if answer["text"].strip():
+            answer = engines.ask(engine, prompt.text, *_place(country, prompt.location), language=prompt.language)
+            # Google showing no AI Overview is the search's outcome: never asked again
+            if answer["text"].strip() or engines.no_overview(answer):
                 return answer, attempt + 1, None, None
             reason, detail = "empty_answer", None
         except engines.EngineError as error:
@@ -186,7 +187,7 @@ def _brand_view(project: Project, client: Brand, run: Run, log: Optional[slots.S
     about_it: List[Dict[str, Any]] = []
     cost = 0.0
     with ThreadPoolExecutor(max_workers=5) as pool:
-        futures = [(pool.submit(engines.ask, engine, question["text"], *place), engine, question, slot) for (question, engine), slot in zip(asks, planned)]
+        futures = [(pool.submit(engines.ask, engine, question["text"], *place, language=question["language"]), engine, question, slot) for (question, engine), slot in zip(asks, planned)]
         for future, engine, question, slot in futures:
             try:
                 answer = future.result()
@@ -195,7 +196,11 @@ def _brand_view(project: Project, client: Brand, run: Run, log: Optional[slots.S
                 if log:
                     log.close(slot, "failed", reason="error", detail=str(error))
                 continue
-            if answer["text"].strip():
+            if engines.no_overview(answer):
+                cost += answer["usd"] or 0.0
+                if log:
+                    log.close(slot, "excluded", reason="no_ai_overview", answer=answer)
+            elif answer["text"].strip():
                 about_it.append({"language": question["language"], "asked": question["text"], **answer})
                 cost += answer["usd"] or 0.0
                 if log:
@@ -228,7 +233,12 @@ def _collect(db: Any, project: Project, brands: List[Brand], run: Run, jobs: Lis
             prompt, engine, sample = futures[future]
             answer, attempts, reason, detail = future.result()
             slot = slot_of[(prompt.id, engine, sample)]
-            if answer:
+            if answer and engines.no_overview(answer):
+                # Google showed no AI Overview for this search: an outcome, paid for, not a failure
+                cost += answer["usd"] or 0.0
+                if log:
+                    log.close(slot, "excluded", attempts=attempts, reason="no_ai_overview", answer=answer)
+            elif answer:
                 answers.append({"prompt": prompt, "sample": sample, "slot": slot, **answer})
                 cost += answer["usd"] or 0.0
                 if log:
