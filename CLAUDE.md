@@ -147,6 +147,15 @@ waits for their look. The open work, in the order the user picks (ask as a short
   blanks, then the "Contact sales" form. A Google Cloud project of Seenova's own would keep a suspension off
   EngProgress.
 
+- (29 Nov) Google's AI Overview as a third assistant: "Not now", the user's choice, after asking how to add it, what
+  DataForSEO is, why Peec collects with its own browsers ("I need own our") and whether DataForSEO is reliable. Found:
+  Google lists Uzbekistan, Uzbek and Russian for AI Overviews; DataForSEO returns an AI Overview's text and cited pages
+  for about $0.0012 a search (queue) or $0.004 (live), refunded when none is shown; our own collector would need
+  Uzbek residential proxies and Google's bot checks passed, at our risk under Google's terms (spec §9.2, §12 rule it
+  out for now). Ready when it comes back: `backend/pilot/aio.py` (the branch `aio-pilot`, merged and pushed on 30 Nov, when the user said "commit, push") and the
+  50 buyer questions in `backend/pilot/out/aio-questions.json` (this computer only); it needs a DataForSEO account
+  (`DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` in `backend/.env.server`), about $0.20. The spec's own test (§9.3 question
+  3) and a comparison with Google on the user's phone in Tashkent come before any build.
 - (17 Nov) The screenshot of the bug in the dynamics window, the last of the list of 17 Nov (only Brend savollari's
   arrived; Savollar's came on 18 Nov and the page was rebuilt; the report's competitors and sources were rebuilt on 29
   Nov without one).
