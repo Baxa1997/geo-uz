@@ -258,7 +258,9 @@ that is committed.
 ## Done (newest first; the latest of 30 November 2026)
 
 - **Built, waiting for the user's look: the user's list of 30 Nov (six points), on the branch `feedback-30-nov`; the
-  database's move done on the server the same day, the rest not committed or deployed.** The user, after "read the
+  database's move done on the server the same day; merged, pushed and deployed the same day, when the user said "yes"
+  to "commit, push and deploy" (the server's previous `app/` kept as `app.bak-before-rerun`; the free check asks 15 + 15
+  from then, so the OpenAI balance needs its top-up).** The user, after "read the
   docs": (1) "Rerun or time for next run is not showing up"; (2) "At the initial login the Projects list not working";
   (3) "Back to project is not working correctly"; (4) "Too slow, some pages are not even opening"; (5) SEO
   recommendations for AI Overview, AI Overview shown, "why the AI is choosing for competitors"; (6) a rerun button or
