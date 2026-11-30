@@ -36,7 +36,7 @@ branding, a full site audit.
 | Free checks | One an account, 10 a day for everyone (`FREE_CHECKS_A_DAY`, 25 Nov); past that a check waits in the queue, which the server asks every 15 minutes, and the team can approve one on the admin page (25 Nov) |
 | The report by link, as a PDF and by email | **Built, waiting for the user's look**. The PDF download (18 Nov) works on this computer; on the live site it waits for Chromium on the server (the site is public at www.seenovai.com since 23 Nov, and `FRONTEND_ORIGIN` is that address). No report email has reached a real inbox yet |
 | Fixes and wrong facts | **Built, waiting for the user's look**. Wrong facts come from the brand answers against the website (16 Nov, no model); a page's brief ran in the live check of 16 Nov; the check against the owner's own facts (Pro) has never run |
-| Backend on the server | Running at `geo-api.shopsready.com` with Supabase's database (in Mumbai), the OpenAI key and Google credentials (since 15 Nov); nightly backups and failure alerts since 24 Nov |
+| Backend on the server | Running at `geo-api.shopsready.com` with its own Postgres on the same server since 30 Nov (Supabase's in Mumbai before: a report took 1.9 s to make, now 0.05–0.13 s), the OpenAI key and Google credentials (since 15 Nov); nightly backups and failure alerts since 24 Nov |
 | Frontend on Vercel | Deployed, its server in Frankfurt (17 Nov); public at https://www.seenovai.com since 23 Nov (Vercel's own login covers only the vercel.app addresses) |
 | The pilot report (a one-off report made by script) | Works; run once for a first client; on hold until the platform's flow is set up |
 
@@ -44,9 +44,9 @@ branding, a full site audit.
 
 | Plan | Price a month | Checked | Questions | Notes |
 | --- | --- | --- | --- | --- |
-| Free first check | $0 | once | 10 on Gemini, 5 of them on ChatGPT | every new account; costs us about $0.85 (measured 16 Nov; estimated at $0.50), and the research of 23 Nov adds about $0.10 |
+| Free first check | $0 | once | 15 on ChatGPT and Gemini both (since 30 Nov; 10 on Gemini and 5 of them on ChatGPT before) | every new account; about $1.40 (estimated 30 Nov from $0.85 measured on 16 Nov for 15 answers), and the research of 23 Nov adds about $0.10 |
 | Standard (`start`) | $34.99 (was $39.99) | weekly, Mondays | 25 | checks cost about $15 a month on two assistants (measured 16 Nov; estimated at $9) |
-| Pro (`business`) | $79.99 (was $89.99) | twice a week, Mondays and Thursdays | 50 | wrong facts included; about $35 a month (the estimate of 15 Nov, not measured) |
+| Pro (`business`) | $79.99 (was $89.99) | twice a week, Mondays and Thursdays | 50 | wrong facts included; about $35 a month (the estimate of 15 Nov, not measured); since 30 Nov one rerun a day of up to 10 questions (about $1.30 each, at most about $40 a month) |
 | Enterprise (`agency`) | Custom | twice a week | 300, several projects | "contact us" |
 
 After the free check nothing more is checked until a plan is paid: through Stripe once its key is set, and until
@@ -195,6 +195,5 @@ The "what to do" half: the part that keeps a small business paying.
   $0.52 and two and a half minutes each. Since then Gemini also reads the answers and writes the profile, the
   questions and the conclusion (`backend/README.md`). ChatGPT and Gemini together in one first check first ran
   on 16 Nov ($0.84). Gemini runs on another project's Google credentials until GEO has its own.
-- **The database is far from the server** (Supabase in Mumbai, the server in Germany): a statement costs about
-  0.12 s. The caches of 17 Nov hide most of it; a database in Frankfurt would remove it, but the user dropped the
-  move on 23 Nov ("no need for this one"), so what is left is fewer round trips and longer caching.
+- **The database and its backups are on one server** since 30 Nov (Postgres next to the service, the user's choice
+  when pages were slow): losing the server loses both, until a copy is kept elsewhere.

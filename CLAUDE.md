@@ -74,7 +74,8 @@ under "Done" hold the detail, newest first.
    (the website read, the owner confirms the business, competitors and questions, then ChatGPT and Gemini are
    asked, with the results filling in as they come); real projects behind every page; checks by plan, started
    by a timer; fixes and wrong facts; the report by its link, as a PDF and by email. Deployed at
-   `https://geo-api.shopsready.com` on the Contabo server, with Supabase's database (in Mumbai).
+   `https://geo-api.shopsready.com` on the Contabo server, with its own Postgres on the same server since 30 Nov
+   (Supabase's in Mumbai before).
 3. **The pilot report**: `/pilots/<slug>` draws a one-off report from `frontend/pilots/<slug>.json`, made by
    `backend/pilot/` from a brief (`backend/pilot/README.md`). Run for real for the first client; on hold until
    the platform's flow is set up (the user, 14 Nov).
@@ -97,9 +98,13 @@ Nov's first part, Harakatlar, Notoʻgʻri faktlar and Savollar made simple, the 
 - The first flow (16 Nov, "confirm, then check"): login → the website and country → the business, competitors
   and questions, confirmed → the check on ChatGPT and Gemini → the first statistics → the project's dashboard.
   One free check an account; one website, one project.
-- Supabase is the database only. The backend sends the login email itself (15 Nov, "switch to backend":
-  Supabase's emails kept the default sign-in link through six tests, whatever the saved templates said). A
-  server at Contabo runs the backend; the frontend talks only to it. Google login comes later.
+- The database is Postgres on the Contabo server itself since 30 Nov (the user's "Postgres on our server", when pages
+  were slow; Supabase in Mumbai from 15 to 30 Nov, its copy left as it was). The backend sends the login email itself
+  (15 Nov, "switch to backend": Supabase's emails kept the default sign-in link through six tests, whatever the saved
+  templates said). The server at Contabo runs the backend; the frontend talks only to it. Google login comes later.
+- The free first check asks 15 questions on ChatGPT and Gemini both (30 Nov: "increase first result 15 chatgpt, 15
+  gemini"; about $1.40). Pro and Enterprise may rerun up to 10 questions once a day (30 Nov, the user's choice of three;
+  a full Pro check is about $6-7, so a daily full rerun would cost about $200 a month).
 - The prices of 22 Nov ("What the project is", and `PLAN.md`); Standard and Pro are paid through Stripe once its key
   is set, and until then, and for Enterprise, a plan is switched on by hand.
 - The pilot report "is good for now"; its polishing and sending come after the platform's flow is set up.
@@ -129,18 +134,20 @@ waits for their look. The open work, in the order the user picks (ask as a short
    report's attachment. Chrome is installed on the server since 29 Nov, and it waits for a rule in Vercel's
    Firewall that lets the server's address through (Vercel answers the server with its Security Checkpoint; see
    "Done", 29 Nov). (The contacts on the public pages came on 24 Nov, `robots.txt` and a sitemap on 29 Nov.)
-3. The database stays in Mumbai for now (the user, 23 Nov 2026, of the Frankfurt project: "no need for this one",
-   then, told it would be free, "for now just use it"). A backend call costs 0.6–2 s from Germany; what code can
-   still do is fewer round trips and longer caching, when the user asks for it. If the move comes back: a free
-   Supabase project in Central EU (Frankfurt) (the free plan has 2 active projects; the database is 13 MB of its
-   500), its Session pooler string as `NEW_DATABASE_URL` in `backend/.env.server`; the server has no `pg_dump`, so
-   the copy runs in a `postgres:17` Docker container there (the database is Postgres 17).
+3. The database moved to the server itself on 30 Nov 2026 (the user's "Postgres on our server": "Too slow, some pages
+   are not even opening"): a report made afresh takes 0.05–0.13 s there (1.9 s against Mumbai). Left: a copy of the
+   nightly backup kept off the server, and the Supabase project, to delete when the user is sure.
 4. Stage 5 of `PLAN.md`, ready for a paying client: new passwords, and a lawyer's answer on where personal data may
    be stored (the domain, the limits against abuse, the nightly backups, the alerts, the Terms and the Privacy policy
    are built: 22–24 Nov).
 
 **Waiting on the user (ask once, don't block on it):**
 
+- (30 Nov) For the list of 30 Nov: a top-up of the OpenAI balance before the 15 + 15 first check goes live (about $0.66
+  of each free check is ChatGPT's; the balance was about $2 on 22 Nov); a DataForSEO account for Google's AI Overview
+  (`DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD` in `backend/.env.server`); whether to try the new question rules once (a
+  paid request of about a cent); where to keep a copy of the nightly backup off the server; when to delete the Supabase
+  project, left as it was at the move.
 - (21 Nov, back on 23 Nov) Gemini with Google Search breaks Google's terms (Service Specific Terms 20(k)) until Google
   permits it in writing; the user turned it back on on 23 Nov, on EngProgress's Google Cloud account. The letter to
   Google is drafted (a Claude Doc, 23 Nov; the user filled the signature) and waits: its volume, project and contact
@@ -195,7 +202,7 @@ waits for their look. The open work, in the order the user picks (ask as a short
 **What is measured (details in `backend/PLAN.md`, change log):** an answer with web search costs $0.024 to
 $0.077 on OpenAI's models ($0.044 on `gpt-6.1-terra`, the default) and about $0.035 on Gemini. A first check
 on both assistants (ten questions on Gemini, five of them on ChatGPT, the brand questions) took about five
-minutes and cost $0.84 (16 Nov); a weekly check on Standard (ten questions on both, six brand questions) took
+minutes and cost $0.84 (16 Nov; since 30 Nov it asks 15 on both, about $1.40 by that measure, not yet measured); a weekly check on Standard (ten questions on both, six brand questions) took
 about seven minutes and cost $1.63. At that rate Standard's 25 questions cost about $3.50 a check, about $15 a
 month against its $34.99. Gemini Flash's price doubles on 1 Jan 2027. Answers differ between runs and between
 models (about half the businesses in common); the pattern over many answers holds.
@@ -248,7 +255,40 @@ that is committed.
    time: a branch for the work, a commit, a merge into `main`, and a push of both. Before any commit, check
    that no key and no client's name is in it.
 
-## Done (newest first; the latest of 29 November 2026)
+## Done (newest first; the latest of 30 November 2026)
+
+- **Built, waiting for the user's look: the user's list of 30 Nov (six points), on the branch `feedback-30-nov`; the
+  database's move done on the server the same day, the rest not committed or deployed.** The user, after "read the
+  docs": (1) "Rerun or time for next run is not showing up"; (2) "At the initial login the Projects list not working";
+  (3) "Back to project is not working correctly"; (4) "Too slow, some pages are not even opening"; (5) SEO
+  recommendations for AI Overview, AI Overview shown, "why the AI is choosing for competitors"; (6) a rerun button or
+  one a day on Pro, the first result 15 ChatGPT + 15 Gemini + 20 AI Overview, questions in Russian and Uzbek "more
+  realistically". Measured first: the server's log for the user's session of that morning; a report took 1.9 s to make
+  on the server and project pages 2.5–4 s from outside, every statement going to Supabase in Mumbai; the next check's
+  date is shown only for a paid project and none is paid; inside the app the logo led to the public home page, which
+  says "Log in". Asked with four questions, the user chose "Postgres on our server", "Daily, up to 10 questions", "15 +
+  15, as you asked" and, of the login bug, "Empty or wrong list" (not reproduced on this computer, on the dev server or a
+  production build, with an account switch). Done: (4) on the server, Postgres 17 in Docker (`geo-postgres`,
+  127.0.0.1:5433), Supabase's data copied with the service stopped for a minute, every table's rows the same on both
+  sides (17 tables), the `.env` before kept as `.env.bak-before-localdb`, the night's backup tried on it (956 KB): a
+  report 1.9 s → 0.05–0.13 s on the server, the API about 0.4 s from outside; the Privacy policy says the database is
+  at Contabo in Germany (its date 30 Nov). (2) after a login and a logout the app loads the next page whole
+  (`hardNavigate`), so nothing of the account before can show. (3) the app's logo opens the projects list. (1, 6) every
+  page of a project shows its next check (paid) or "Checked once" with the plans, and Rerun: up to 10 questions asked
+  again now on both assistants, once a Tashkent day, on a paid Pro or Enterprise project or a team account
+  (`app/rerun.py`, `POST /projects/{id}/reruns`); a rerun never counts as the project's check, the Overview shows it
+  beside the same questions in the last full check and a question's page counts its answers. (6) the free first check
+  asks 15 questions on both (`FIRST_RUN_QUESTIONS` and `FIRST_RUN_CHATGPT_QUESTIONS` 15, ten at a time), the site's
+  texts and plan table say 15 (30 answers); the question rules ask for the words people in Uzbekistan type, Russian and
+  Uzbek questions different, with good and bad examples (not tried: a paid request). (5) the Competitors page has "Why
+  AI names them, not you" (the report's research, moved to shared). Not done: Google's AI Overview (needs the user's
+  DataForSEO account, `backend/pilot/aio.py` ready) and so its 20 searches in the first check and its SEO advice.
+  Tests: `pytest` 108 pass (one new, `test_rerun.py`; the two slot tests pin the old split). Looked at on this computer:
+  login, account switch, the rerun from the bar to the Overview's card and a question's page, in English, Russian at
+  390px and Uzbek on desktop, the Competitors page in Uzbek; nothing wider than the screen. Type check and linter
+  clean. No new variable; `FIRST_RUN_QUESTIONS` and `FIRST_RUN_CHATGPT_QUESTIONS` default to 15 (`ENVIRONMENT.md`), and
+  `DATABASE_URL` on the server is the local Postgres.
+
 
 - **Built, waiting for the user's look: the report's competitors and sources made clear (29 Nov), on the branch
   `report-competitors-sources`.** Points 3–4 of the user's list of 17 Nov ("Competitors show it more clear",

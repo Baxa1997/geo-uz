@@ -204,11 +204,12 @@ export const PLAN_TABLE: {
     group: "coverage",
     rows: [
       { key: "engines", cells: [text("assistants"), text("assistants"), text("assistants"), text("assistants")] },
-      { key: "prompts", cells: [10, 25, 50, 300] },
+      { key: "prompts", cells: [15, 25, 50, 300] },
       { key: "frequency", cells: [text("once"), text("weekly"), text("twiceWeekly"), text("twiceWeekly")] },
-      // Questions × two assistants × checks a month (4 weekly, 8 twice a week); the free check asks 10 on Gemini
-      // and 5 of them on ChatGPT. One answer a question and assistant (RUN_SAMPLES=1). Gemini back on 23 Nov 2026
-      { key: "answers", cells: [15, 200, 800, 4800] },
+      // Questions × two assistants × checks a month (4 weekly, 8 twice a week); the free check asks its 15 on both
+      // since 30 Nov 2026 (10 on Gemini and 5 of them on ChatGPT before). One answer a question and assistant
+      // (RUN_SAMPLES=1). Gemini back on 23 Nov 2026
+      { key: "answers", cells: [30, 200, 800, 4800] },
       { key: "projects", cells: [1, 1, 1, text("several")] },
       { key: "competitors", cells: [5, 5, 5, 5] },
       { key: "languages", cells: [text("byCountry"), text("byCountry"), text("byCountry"), text("byCountry")] },

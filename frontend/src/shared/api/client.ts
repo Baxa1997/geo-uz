@@ -7,6 +7,7 @@ import type {
   PlanRequest,
   CheckoutRequest,
   StripePage,
+  RerunState,
   TagSummary,
   UpdateBrandRequest,
   UpdateMeRequest,
@@ -218,6 +219,10 @@ export interface ApiClient {
   startCheckout(projectId: string, body: CheckoutRequest): Promise<StripePage>;
   /** Stripe's billing page for the project's customer: plan, card, cancel, invoices. 409 before a first payment. */
   openBillingPortal(projectId: string, body: { language: CheckoutRequest["language"] }): Promise<StripePage>;
+  /** The newest rerun beside the last full check, and whether one can start now (Pro, once a day: 30 Nov 2026). */
+  getLatestRerun(projectId: string): Promise<RerunState>;
+  /** Up to `RerunState.max` questions asked again now: 403 `rerun_plan`, 409 `rerun_used_today`. */
+  startRerun(projectId: string, promptIds: string[]): Promise<{ id: string }>;
 }
 
 export class ApiError extends Error {
@@ -344,6 +349,8 @@ const httpApi: ApiClient = {
   requestPlan: (projectId, body) => send("POST", `/projects/${id(projectId)}/plan-requests`, body),
   startCheckout: (projectId, body) => send<StripePage>("POST", `/projects/${id(projectId)}/checkout`, body),
   openBillingPortal: (projectId, body) => send<StripePage>("POST", `/projects/${id(projectId)}/billing-portal`, body),
+  getLatestRerun: (projectId) => request(`/projects/${id(projectId)}/reruns/latest`),
+  startRerun: (projectId, promptIds) => send<{ id: string }>("POST", `/projects/${id(projectId)}/reruns`, { promptIds }),
 };
 
 /**
@@ -458,6 +465,9 @@ const mockBridge = (): ApiClient => ({
       // Sample data has no Stripe: the plan page asks for a plan instead
       startCheckout: () => Promise.reject(new ApiError(503, "billing_unavailable")),
       openBillingPortal: () => Promise.reject(new ApiError(503, "billing_unavailable")),
+      // Sample data is never asked again
+      getLatestRerun: () => Promise.resolve({ max: 10, canStart: false, reason: "plan", nextAt: null, rerun: null }),
+      startRerun: () => Promise.reject(new ApiError(403, "rerun_plan")),
 });
 
 /** The calls of the login slice: who the visitor is. */

@@ -104,6 +104,9 @@ def project_json(db: Db, project: Project) -> Dict[str, Any]:
         "limits": PLAN_LIMITS[project.plan],
         # Stripe's subscription, or the trial's 7 days (`billing.billing_json`)
         "billing": billing.billing_json(project),
+        # When the timer checks it next: a paid project only (a trial is checked once). Every project page shows it
+        # (the user, 30 Nov 2026: "time for next run is not showing up")
+        "nextCheckAt": next_check(project.plan) if settings.weekly_runs and project.paid else None,
     }
 
 
@@ -482,9 +485,15 @@ class _Check:
         return [{"name": spelled[key], "answers": len(answers), "dismissed": key in hidden} for key, answers in sorted(named.items(), key=lambda item: (-len(item[1]), item[0]))]
 
 
-def _checks(db: Db, project: Project, prompt_ids: List[str], until: Optional[str]) -> List[_Check]:
-    """The project's finished runs, oldest first, each over the questions asked for; a run that asked none of them is left out."""
-    runs = list(db.scalars(select(Run).where(Run.project_id == project.id, Run.status == "done").order_by(Run.collected_at)))
+# A rerun ends as this, never "done" (`app/rerun.py`): only one question's report counts it
+RERUN_DONE = "rerun_done"
+
+
+def _checks(db: Db, project: Project, prompt_ids: List[str], until: Optional[str], reruns: bool = False) -> List[_Check]:
+    """The project's finished runs, oldest first, each over the questions asked for; a run that asked none of them is left out.
+    `reruns`: a rerun of these questions counts too (one question's own report)."""
+    ended = ["done", RERUN_DONE] if reruns else ["done"]
+    runs = list(db.scalars(select(Run).where(Run.project_id == project.id, Run.status.in_(ended)).order_by(Run.collected_at)))
     if until is not None:
         index = next((index for index, run in enumerate(runs) if run.id == until), None)
         if index is None:
@@ -512,7 +521,8 @@ def _wrong_facts(db: Db, project: Project, checks: List[_Check], prompt_ids: set
     if not checks:
         return []
     when = {run.id: run.collected_at for run in db.scalars(select(Run).where(Run.project_id == project.id))}
-    latest = checks[-1].run
+    # The latest full check: a rerun reads no wrong facts
+    latest = next((check.run for check in reversed(checks) if check.run.status == "done"), checks[-1].run)
     # One from a brand answer has no question of the project's: its own question and assistant come with it,
     # and its claim in the three languages
     return [
@@ -538,7 +548,7 @@ def report(db: Db, project: Project, language: Optional[str] = None, topic: Opti
             raise ProjectError(404, "prompt_not_found")
     else:
         prompts = [prompt for prompt in prompts if prompt.archived_at is None and (not language or prompt.language == language) and (not topic or prompt.topic == topic)]
-    checks = _checks(db, project, [prompt.id for prompt in prompts], run_id)
+    checks = _checks(db, project, [prompt.id for prompt in prompts], run_id, reruns=prompt_id is not None)
     # The assistants that answered in the latest check, whatever one the page is looking at
     answered = Counter(answer.engine for answer in checks[-1].answers) if checks else Counter()
     assistants = [{"engine": key, "name": ENGINE_NAMES.get(key, key), "answers": answered[key]} for key in ENGINE_NAMES if answered[key]]
@@ -549,6 +559,8 @@ def report(db: Db, project: Project, language: Optional[str] = None, topic: Opti
         engine = None
     latest = checks[-1] if checks else None
     before = checks[-2] if len(checks) > 1 else None
+    # What only a full check reads (the brand questions, the facts, the research): a rerun asks the questions alone
+    full = next((check for check in reversed(checks) if check.run.status == "done"), None)
     # The cited sites' reviews and AI types, read once for every check shown
     stored = domains.stored_for(db, {domain for check in checks for domain in check.domains()}, project.id)
 
@@ -566,9 +578,9 @@ def report(db: Db, project: Project, language: Optional[str] = None, topic: Opti
         "topSources": latest.sources(brands, stored) if latest else [],
         "wrongFacts": wrong,
         # False: nobody checked this run's answers against the client's facts, so an empty list is not "none found"
-        "factsChecked": bool(latest and latest.run.facts_checked),
+        "factsChecked": bool(full and full.run.facts_checked),
         # What each assistant said of the business by name at this check; [] when no brand question was asked
-        "brandView": [view for view in (latest.run.brand_view if latest else None) or [] if not engine or view.get("engine") == engine],
+        "brandView": [view for view in (full.run.brand_view if full else None) or [] if not engine or view.get("engine") == engine],
         "engines": assistants,
         # Each check's answers and those naming the client: Hisobotlar's register and the project cards show the
         # count in the place of the 0–100 score (report spec Phase 0 item 0.2)
@@ -587,7 +599,7 @@ def report(db: Db, project: Project, language: Optional[str] = None, topic: Opti
         "untrackedBrands": latest.untracked(brands, project.dismissed or []) if latest else [],
         "nextRunAt": next_check(project.plan) if settings.weekly_runs and project.paid and prompts and run_id is None else None,
         # Why AI names others and not the client, per lost question of the check shown (`research`); null until researched
-        "research": (latest.run.research or {}).get("items") if latest and latest.run.research else None,
+        "research": (full.run.research or {}).get("items") if full and full.run.research else None,
     }
 
 

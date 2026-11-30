@@ -1125,4 +1125,9 @@ export const mockApi: ApiClient = {
   openBillingPortal: async () => {
     throw new ApiError(503, "billing_unavailable");
   },
+  // Sample data is never asked again
+  getLatestRerun: async () => ({ max: 10, canStart: false, reason: "plan", nextAt: null, rerun: null }),
+  startRerun: async () => {
+    throw new ApiError(403, "rerun_plan");
+  },
 };

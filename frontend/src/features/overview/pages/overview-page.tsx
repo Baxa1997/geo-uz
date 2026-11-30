@@ -7,6 +7,7 @@ import { FilteredEmpty } from "@/shared/components/filtered-empty";
 import { NoData } from "@/shared/components/no-data";
 import { Page } from "@/shared/components/page";
 import { ReportFilterBar } from "@/shared/components/report-filter-bar";
+import { RerunCard } from "@/shared/components/rerun-card";
 import { BrandTable } from "@/shared/components/scores/brand-table";
 import { HeadlineKpis } from "@/shared/components/scores/headline-kpis";
 import { MethodLabel } from "@/shared/components/scores/method-label";
@@ -23,7 +24,6 @@ import { seriesBrands, sourceTypeShares, totalAnswers } from "@/shared/helpers/s
 import { ActionsCard } from "../components/actions-card";
 import { BreakdownCard } from "../components/breakdown-card";
 import { MissingCard } from "../components/missing-card";
-import { NextRun } from "../components/next-run";
 import { RecentAnswers } from "../components/recent-answers";
 import { ShareMenu } from "../components/share-menu";
 import { Verdict } from "../components/verdict";
@@ -99,7 +99,6 @@ export default async function OverviewPage({ params, searchParams }: Props) {
             <ReportFilterBar topics={topics} />
           </div>
           <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-            {report.nextRunAt && <NextRun at={report.nextRunAt} />}
             <div data-tour="share">
               <ShareMenu
                 projectId={report.project.id}
@@ -119,6 +118,8 @@ export default async function OverviewPage({ params, searchParams }: Props) {
       <div data-tour="verdict">
         <Verdict report={report} engine={filters.engine} />
       </div>
+      {/* The newest rerun beside the same questions in this check, while it is newer than this check */}
+      <RerunCard projectId={report.project.id} since={report.method.collectedAt} />
 
       <HeadlineKpis report={report} />
 

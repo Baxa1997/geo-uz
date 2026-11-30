@@ -15,7 +15,7 @@ import { Evidence } from "./evidence";
 import { ExecutiveSummary } from "./executive-summary";
 import { Glossary, Method } from "./method";
 import { PromptTable } from "./prompt-table";
-import { Research } from "./research";
+import { Research } from "@/shared/components/research";
 import { Recommendations } from "./recommendations";
 import { ReportChanges } from "./report-changes";
 import { ReportLetterhead, ReportSignOff } from "./report-header";

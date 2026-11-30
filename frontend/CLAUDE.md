@@ -164,7 +164,8 @@ The list below is the state of October 2026; what was built since is in `../CLAU
   a rearrangeable overview.
 
 Plans (the user's decision, 15 Nov 2026, in dollars; they replace October's soʻm plans): the first check free,
-once an account (ten questions on Gemini, five of them on ChatGPT) · Standard (`start`) $34.99 a month, weekly,
+once an account (fifteen questions on ChatGPT and Gemini both since 30 Nov 2026; ten on Gemini, five of them on
+ChatGPT before) · Standard (`start`) $34.99 a month, weekly,
 25 questions · Pro (`business`) $79.99, twice a week, 50 questions, wrong facts against the owner's facts ·
 Enterprise (`agency`) "Custom", several projects · Managed GEO "Custom" (the prices of 22 Nov 2026). Every competitor limit is 5;
 one answer a question. The table is in `../PLAN.md`; the limits are `PLAN_LIMITS`, in shared/constants and in
@@ -380,7 +381,15 @@ Every workspace page's top follows Peec's (the user's correction, Oct 8: "page t
 same"), through `Page` (shared/components/page.tsx):
 
 1. **The bar**: where the page is, as a breadcrumb in plain weight ("Manbalar › Saytlar › 2gis.uz"; `crumbs`
-   are the pages above, the last part is the page's h1), the engine switcher on the right.
+   are the pages above, the last part is the page's h1), the engine switcher on the right, then on every page of a
+   project `CheckStatus` (30 Nov 2026, the user: "rerun or time for next run is not showing up"): the next check's date
+   for a paid project (`Project.nextCheckAt`), else "Checked once" linking to the plans, and **Rerun**, which opens a
+   window to pick up to 10 questions (`RerunState.max`) asked again now, Pro and Enterprise once a day (a trial or
+   Standard sees what Pro offers and the plans). The open project comes from the workspace (`useCurrentProject`); the
+   rerun's state is `useRerun`, read again every 5 s while one runs. The Overview shows the newest rerun beside the
+   same questions in the last full check (`RerunCard`) while it is newer than the check the page counts, and says that
+   the page's numbers are the full check's; a question's own page counts the rerun's answers (`backend/README.md`,
+   "The rerun").
 2. **The filters' strip** (`toolbar`): the language and topic chips, and tools for the whole page (the
    Overview's next check and share menu), with a line under it.
 3. **The views' strip** (`tabs`, `PageTabs`) when a page has views: links, the open one on a light pill with a
@@ -456,8 +465,11 @@ frontend/src/
     marketing/            # landing (components/landing/: one file per section), free check,
                           #   components/layout/: navbar + footer of all public pages; SectionLink (a link to
                           #   "/#section", never prefetched); see "Keeping the landing page fast"
-    auth/                 # login screen (auth-layout + auth-panel): an email, then the code sent to it; where to go after login
-    workspace/            # shell: sidebar by task in sections (collapsible) with a "start here" checklist at its foot
+    auth/                 # login screen (auth-layout + auth-panel): an email, then the code sent to it; where to go after login,
+                          #   by a full page load since 30 Nov 2026 (`hardNavigate`; logging out too): the user saw the
+                          #   projects list empty or wrong right after login, and nothing kept for the account before may show
+    workspace/            # shell: sidebar by task in sections (collapsible) with a "start here" checklist at its foot; its
+                          #   logo opens the projects list (30 Nov 2026: it opened the public home page, which says "Log in")
                           #   (progress kept in the browser), project card, account, help sheet, placeholder (Reports),
                           #   the Seenova AI assistant panel (design only, opened from a page, e.g. "Analyze" in Answers)
     answers/              # Answers: numbers about the answers themselves (naming the client, negative about it,
@@ -472,7 +484,8 @@ frontend/src/
                           #   under All languages each language's questions come under its name and count
                           #   (`answerRows` orders them Uzbek, Russian, English; `AnswersList`'s `languageHeadings`)
     competitors/          # Competitors: four numbers on where the client stands (place, gap to the leader, topics
-                          #   led, questions without it), the brands table, who leads each
+                          #   led, questions without it), the brands table, "Why AI names them, not you" (30 Nov 2026,
+                          #   the report's section 6 in the app's look: shared/components/research.tsx), who leads each
                           #   topic (helpers/topics.ts; a topic opens its questions), the brands ChatGPT names that
                           #   aren't tracked, like Peec's brand suggestions (track one while the plan has room:
                           #   Project.limits.competitors; or hide it, and show it again), and a card per competitor

@@ -7,7 +7,7 @@ import { openActions } from "../helpers/report";
 import { weekEvents } from "../helpers/weeks";
 import { HeadlineSummary } from "./headline-summary";
 import { BlockTitle, Share, Verdict } from "./report-parts";
-import { researchShown } from "./research";
+import { researchShown } from "@/shared/components/research";
 import { ShelfStatus } from "./shelf-status";
 import { TopFinding } from "./top-finding";
 import { WeekEventLine } from "./week-event";

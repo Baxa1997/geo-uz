@@ -9,6 +9,7 @@
     "retry": "Qayta urinish",
     "logout": "Chiqish",
     "home": "Seenova AI — bosh sahifa",
+    "projects": "Seenova AI — loyihalaringiz",
     "about": "Bu nima?",
     "expand": "Kattalashtirish",
     "close": "Yopish",
@@ -1740,8 +1741,6 @@
     "wrongFacts": "AI siz haqingizda {count} ta notoʻgʻri fakt aytmoqda",
     "wrongFactsAction": "Koʻrib chiqish",
     "export": "CSV yuklab olish",
-    "nextRun": "Keyingi haftalik tekshiruv: {date}",
-    "nextRunHint": "Savollaringiz har hafta dushanba kuni ertalab AI’ga qayta beriladi.",
     "csv": {
       "date": "Sana",
       "brand": "Brend",
@@ -1853,6 +1852,10 @@
       "hint": "Kuzatishni toʻxtatish. Brend jadval va grafiklardan olinadi; javoblardagi maʼlumoti saqlanadi va uni qayta kuzatish mumkin.",
       "label": "Kuzatishni toʻxtatish: {name}",
       "failed": "Saqlab boʻlmadi. Qayta urinib koʻring."
+    },
+    "research": {
+      "title": "Nega AI sizni emas, ularni tilga oladi",
+      "description": "AI boshqa bizneslarni tilga olib, sizni bir marta ham olmagan har bir savol boʻyicha: ular haqida nima dedi, ular uchun qaysi sahifani keltirdi va sizning eng yaqin sahifangiz, ularning sahifasida bor, sizda yoʻq narsalar hamda qoʻshish mumkin boʻlgan boʻlim."
     }
   },
   "PromptManager": {
@@ -2414,7 +2417,7 @@
           "name": "Bepul tekshiruv",
           "for": "Qayerda turganingizni koʻrish uchun",
           "cta": "Bepul tekshirish",
-          "f1": "10 ta savol, bir marta",
+          "f1": "15 ta savol, bir marta",
           "f2": "ChatGPT va Gemini",
           "f3": "Siz va 5 tagacha raqobatchi",
           "f4": "Email orqali kirish, karta kerak emas"
@@ -2573,7 +2576,7 @@
     "cta": {
       "eyebrow": "Karta kerak emas",
       "title": "AI sizni tavsiya qilyaptimi? 5 daqiqada bilib oling.",
-      "text": "Sayt manzilini kiriting: mijozlaringizning 10 ta savolini ChatGPT va Gemini’ga beramiz va natijani darhol koʻrsatamiz.",
+      "text": "Sayt manzilini kiriting: mijozlaringizning 15 ta savolini ChatGPT va Gemini’ga beramiz va natijani darhol koʻrsatamiz.",
       "button": "Bepul tekshirish",
       "demo": "Demo soʻrash"
     },
@@ -2647,7 +2650,7 @@
         "check": {
           "when": "4–5 daqiqa",
           "title": "Birinchi tekshiruv — bepul",
-          "text": "Saytingizni oʻqiymiz, mijozlaringiz beradigan 10 ta savolni tuzamiz va ularni ChatGPT hamda Gemini’ga beramiz."
+          "text": "Saytingizni oʻqiymiz, mijozlaringiz beradigan 15 ta savolni tuzamiz va ularni ChatGPT hamda Gemini’ga beramiz."
         },
         "results": {
           "when": "Har hafta",
@@ -3186,7 +3189,7 @@
     "running": "{site} tekshirilmoqda",
     "hint": "Bu bir daqiqagacha vaqt olishi mumkin. Sahifani yopmang.",
     "stepSite": "Sayt ochilmoqda",
-    "stepQuestions": "ChatGPT’ga 10 ta savol berilmoqda",
+    "stepQuestions": "ChatGPT’ga 15 ta savol berilmoqda",
     "stepAnswers": "Javoblar tahlil qilinmoqda",
     "stepResult": "Natija tayyorlanmoqda",
     "failed": "Tekshirib boʻlmadi. Birozdan soʻng qayta urinib koʻring.",
@@ -4486,7 +4489,7 @@
         "text": "Kimsiz, nima taklif qilasiz va qaysi shaharda."
       },
       "p2": {
-        "title": "10 ta savol beramiz",
+        "title": "15 ta savol beramiz",
         "text": "Mijozlar beradigan savollar, mijozlaringiz davlati tilida: Oʻzbekistonda oʻzbek va rus tillarida. Hech birida nomingiz yoʻq."
       },
       "p3": {
@@ -4781,7 +4784,7 @@
   },
   "Legal": {
     "label": "Huquqiy maʼlumot",
-    "updated": "Oxirgi yangilanish: 2026-yil 24-noyabr",
+    "updated": "Oxirgi yangilanish: 2026-yil 30-noyabr",
     "contents": "Bu sahifada",
     "questions": "Bu sahifa boʻyicha savollaringiz boʻlsa, {email} manziliga yozing.",
     "terms": {
@@ -4800,7 +4803,7 @@
         },
         "free": {
           "title": "Bepul tekshiruv",
-          "body": "Har bir hisobga bitta saytni bir marta bepul tekshirish beriladi: 10 tagacha savol, taxminan besh daqiqada. Bir kunda koʻp kishi tekshiruv boshlasa, tekshiruv navbatda kutishi mumkin, natijalar tayyor boʻlganda sizga xat yuboramiz. Undan keyin loyihangizda hisobot qoladi; har hafta (yoki haftada ikki marta) tekshirish pullik tarif bilan boshlanadi.\n\nXizmat hamma uchun ishlashi uchun bitta ulanishdan keladigan tekshiruvlar, kirish kodlari va soʻrovlar sonini cheklashimiz mumkin."
+          "body": "Har bir hisobga bitta saytni bir marta bepul tekshirish beriladi: 15 tagacha savol, taxminan besh daqiqada. Bir kunda koʻp kishi tekshiruv boshlasa, tekshiruv navbatda kutishi mumkin, natijalar tayyor boʻlganda sizga xat yuboramiz. Undan keyin loyihangizda hisobot qoladi; har hafta (yoki haftada ikki marta) tekshirish pullik tarif bilan boshlanadi.\n\nXizmat hamma uchun ishlashi uchun bitta ulanishdan keladigan tekshiruvlar, kirish kodlari va soʻrovlar sonini cheklashimiz mumkin."
         },
         "plans": {
           "title": "Pullik tariflar va toʻlov",
@@ -4860,7 +4863,7 @@
         },
         "where": {
           "title": "Maʼlumotlar qayerda saqlanadi va ular bilan kim ishlaydi",
-          "body": "Maʼlumotlar bazamiz Supabase’da, Hindistonning Mumbay shahrida joylashgan. Tekshiruvlarni oʻtkazadigan va zaxira nusxalarni saqlaydigan serverimiz Germaniyadagi Contabo’da. Sayt Vercel orqali Germaniyaning Frankfurt shahridan ishlaydi. Xatlar Google orqali yuboriladi, toʻlovlarni Stripe amalga oshiradi. Bu kompaniyalarning har biri maʼlumotlar bilan faqat bizga oʻz xizmatini koʻrsatish uchun ishlaydi."
+          "body": "Maʼlumotlar bazamiz ham, tekshiruvlarni oʻtkazadigan va zaxira nusxalarni saqlaydigan serverimiz ham Germaniyadagi Contabo’da. Sayt Vercel orqali Germaniyaning Frankfurt shahridan ishlaydi. Xatlar Google orqali yuboriladi, toʻlovlarni Stripe amalga oshiradi. Bu kompaniyalarning har biri maʼlumotlar bilan faqat bizga oʻz xizmatini koʻrsatish uchun ishlaydi."
         },
         "keep": {
           "title": "Qancha vaqt saqlaymiz",
@@ -5022,6 +5025,39 @@
         "done": "Tayyor",
         "failed": "Xato bilan"
       }
+    }
+  },
+  "Rerun": {
+    "nextCheck": "Keyingi tekshiruv: {date}",
+    "nextCheckHint": "Tarifingiz savollaringizni qachon yana berishi. Sana Toshkent vaqti boʻyicha.",
+    "checkedOnce": "Bir marta tekshirilgan",
+    "checkedOnceHint": "Bepul tekshiruv bir marta oʻtkaziladi. Tarif bilan savollaringiz har hafta yana beriladi. Tariflarni koʻrish uchun bosing.",
+    "button": "Qayta tekshirish",
+    "running": "Qayta tekshirilmoqda {answered}/{total}",
+    "title": "Savollarni hozir qayta tekshirish",
+    "description": "{max} tagacha savol tanlang. Har biri hozir {engines}da yana beriladi. Javoblar har bir savolning sahifasida va Umumiy koʻrinishda oxirgi tekshiruvingiz yonida chiqadi. Kuniga bir marta.",
+    "chosen": "{max} tadan {count} tasi tanlandi",
+    "start": "{count, plural, =0 {Qayta tekshirish} other {# ta savolni qayta tekshirish}}",
+    "cancel": "Bekor qilish",
+    "close": "Yopish",
+    "plans": "Tariflarni koʻrish",
+    "planTitle": "Qayta tekshirish Pro tarifida bor",
+    "planText": "Pro va Enterprise tariflarida haftasiga ikki marta oʻtadigan tekshiruvlardan tashqari kuniga bir marta {max} tagacha savolingizni yana berish mumkin. Shunda tuzatish AI javoblarini oʻzgartirdimi, koʻrinadi.",
+    "usedToday": "Bugungi qayta tekshiruv ishlatilgan. Keyingisini {date} boshlash mumkin.",
+    "unavailable": "Hozir qayta tekshiruvni boshlab boʻlmaydi. Keyinroq urinib koʻring.",
+    "errors": {
+      "rerun_used_today": "Bugungi qayta tekshiruv ishlatilgan.",
+      "rerun_plan": "Qayta tekshirish Pro tarifida bor.",
+      "generic": "Qayta tekshiruv boshlanmadi. Yana urinib koʻring."
+    },
+    "card": {
+      "title": "{date}dagi qayta tekshiruv",
+      "running": "Qayta tekshirilmoqda: {total} ta javobdan {answered} tasi keldi",
+      "hint": "Faqat tanlangan savollar. Bu sahifadagi raqamlar oxirgi toʻliq tekshiruv boʻyicha.",
+      "sentence": "Shu {count} ta savolda AI sizni {answers} ta javobdan {named} tasida tilga oldi. Oxirgi toʻliq tekshiruvda: {beforeAnswers} tadan {beforeNamed} ta.",
+      "question": "Savol",
+      "before": "Oxirgi tekshiruv",
+      "now": "Qayta tekshiruv"
     }
   }
 }

@@ -9,6 +9,7 @@
     "retry": "Try again",
     "logout": "Log out",
     "home": "Seenova AI — home",
+    "projects": "Seenova AI — your projects",
     "about": "What is this?",
     "expand": "Expand",
     "close": "Close",
@@ -1740,8 +1741,6 @@
     "wrongFacts": "AI states {count, plural, one {# wrong fact} other {# wrong facts}} about you",
     "wrongFactsAction": "Review",
     "export": "Download CSV",
-    "nextRun": "Next weekly check: {date}",
-    "nextRunHint": "Your questions are asked to AI again every Monday morning.",
     "csv": {
       "date": "Date",
       "brand": "Brand",
@@ -1853,6 +1852,10 @@
       "hint": "Stop tracking. The brand leaves the tables and charts; its mentions stay in the answers, so you can track it again.",
       "label": "Stop tracking {name}",
       "failed": "Couldn’t save. Try again."
+    },
+    "research": {
+      "title": "Why AI names them, not you",
+      "description": "For each question where AI named other businesses and never you: what it said about them, the page it cited for them beside your closest page, what their page states and yours doesn’t, and a section you could add."
     }
   },
   "PromptManager": {
@@ -2414,7 +2417,7 @@
           "name": "Free check",
           "for": "To see where you stand",
           "cta": "Check for free",
-          "f1": "10 questions, once",
+          "f1": "15 questions, once",
           "f2": "ChatGPT and Gemini",
           "f3": "You and up to 5 competitors",
           "f4": "Sign in with your email, no card"
@@ -2573,7 +2576,7 @@
     "cta": {
       "eyebrow": "No card needed",
       "title": "Does AI recommend you? Find out in 5 minutes.",
-      "text": "Enter your website: we’ll put 10 of your customers’ questions to ChatGPT and Gemini and show you the result right away.",
+      "text": "Enter your website: we’ll put 15 of your customers’ questions to ChatGPT and Gemini and show you the result right away.",
       "button": "Check for free",
       "demo": "Book a demo"
     },
@@ -2647,7 +2650,7 @@
         "check": {
           "when": "4–5 minutes",
           "title": "The first check is free",
-          "text": "We read your site, write 10 questions your customers ask and put them to ChatGPT and Gemini."
+          "text": "We read your site, write 15 questions your customers ask and put them to ChatGPT and Gemini."
         },
         "results": {
           "when": "Every week",
@@ -3186,7 +3189,7 @@
     "running": "Checking {site}",
     "hint": "This can take up to a minute. Keep this page open.",
     "stepSite": "Opening the website",
-    "stepQuestions": "Asking ChatGPT 10 questions",
+    "stepQuestions": "Asking ChatGPT 15 questions",
     "stepAnswers": "Analyzing the answers",
     "stepResult": "Preparing the result",
     "failed": "The check didn’t work. Please try again in a moment.",
@@ -4486,7 +4489,7 @@
         "text": "Who you are, what you offer and in which city."
       },
       "p2": {
-        "title": "We ask 10 questions",
+        "title": "We ask 15 questions",
         "text": "The ones customers ask, in the language of your customers' country: Uzbek and Russian in Uzbekistan. None of them names you."
       },
       "p3": {
@@ -4781,7 +4784,7 @@
   },
   "Legal": {
     "label": "Legal",
-    "updated": "Last updated: 24 November 2026",
+    "updated": "Last updated: 30 November 2026",
     "contents": "On this page",
     "questions": "Questions about this page? Write to {email}.",
     "terms": {
@@ -4800,7 +4803,7 @@
         },
         "free": {
           "title": "The free check",
-          "body": "Each account gets one free check of one website: up to 10 questions, in about five minutes. When many people start checks on the same day, a check may wait in a queue, and we email you when its results are ready. After it, your project keeps its report; checks every week (or twice a week) start with a paid plan.\n\nWe may limit how many checks, sign-in codes and requests come from one connection, to keep the service available to everyone."
+          "body": "Each account gets one free check of one website: up to 15 questions, in about five minutes. When many people start checks on the same day, a check may wait in a queue, and we email you when its results are ready. After it, your project keeps its report; checks every week (or twice a week) start with a paid plan.\n\nWe may limit how many checks, sign-in codes and requests come from one connection, to keep the service available to everyone."
         },
         "plans": {
           "title": "Paid plans and payment",
@@ -4860,7 +4863,7 @@
         },
         "where": {
           "title": "Where it is kept, and who handles it",
-          "body": "Our database is hosted by Supabase in Mumbai, India. Our server, which runs the checks and keeps backup copies, is at Contabo in Germany. The website is served by Vercel from Frankfurt, Germany. Emails are sent through Google, and payments are handled by Stripe. Each of these companies handles the information only to provide its part of the service to us."
+          "body": "Our database and our server, which runs the checks and keeps backup copies, are at Contabo in Germany. The website is served by Vercel from Frankfurt, Germany. Emails are sent through Google, and payments are handled by Stripe. Each of these companies handles the information only to provide its part of the service to us."
         },
         "keep": {
           "title": "How long we keep it",
@@ -5022,6 +5025,39 @@
         "done": "Done",
         "failed": "Failed"
       }
+    }
+  },
+  "Rerun": {
+    "nextCheck": "Next check {date}",
+    "nextCheckHint": "When your plan asks your questions again. The date is in Tashkent time.",
+    "checkedOnce": "Checked once",
+    "checkedOnceHint": "The free check runs once. With a plan, your questions are asked again every week. Click to see the plans.",
+    "button": "Rerun",
+    "running": "Rerunning {answered}/{total}",
+    "title": "Rerun questions now",
+    "description": "Pick up to {max} questions. Each is asked again now on {engines}. The answers show on each question’s page and beside your last check on the Overview. One rerun a day.",
+    "chosen": "{count} of {max} chosen",
+    "start": "{count, plural, =0 {Rerun} one {Rerun # question} other {Rerun # questions}}",
+    "cancel": "Cancel",
+    "close": "Close",
+    "plans": "See the plans",
+    "planTitle": "Reruns come with Pro",
+    "planText": "On Pro and Enterprise you can ask up to {max} of your questions again once a day, on top of the checks twice a week. Use it to see whether a fix changed what AI says.",
+    "usedToday": "Today’s rerun is used. The next one can start {date}.",
+    "unavailable": "A rerun can’t start right now. Try again later.",
+    "errors": {
+      "rerun_used_today": "Today’s rerun is used.",
+      "rerun_plan": "Reruns come with Pro.",
+      "generic": "The rerun didn’t start. Try again."
+    },
+    "card": {
+      "title": "Rerun of {date}",
+      "running": "Rerunning: {answered} of {total} answers in",
+      "hint": "Only the questions picked. The numbers on this page count your last full check.",
+      "sentence": "On these {count, plural, one {# question} other {# questions}}, AI named you in {named} of {answers} answers. In your last full check: {beforeNamed} of {beforeAnswers}.",
+      "question": "Question",
+      "before": "Last check",
+      "now": "Rerun"
     }
   }
 }

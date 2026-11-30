@@ -7,8 +7,9 @@ Two things live here:
 
 ## The stack (decided 14 Nov 2026)
 
-- **Supabase** for the database (Postgres) only: since 15 Nov 2026 this service sends the login code itself (see
-  "On the server"). Google login comes later.
+- **Postgres** for the database: Supabase's in Mumbai from 15 to 30 Nov 2026, then the server's own Postgres 17 in Docker
+  (the user's choice, 30 Nov 2026, when pages were slow: "On the server" below). This service sends the login code itself.
+  Google login comes later.
 - **A server at Contabo** runs this Python service: the API and the runs that ask the assistants.
 - The frontend talks only to this service, which sets the `geo_session` cookie the pages already expect.
 - **Assistants:** ChatGPT and Gemini. Each is asked only when its key is set and it is in `ANSWER_ENGINES`.
@@ -81,6 +82,7 @@ server, an assistant or an inbox.
 | `GET /projects/{id}/reports/{runId}/pdf` `?lang=` | The run's report as a PDF (503 when no browser is installed) |
 | `GET /projects/{id}/waves/{runId}` | A check's data object and its metrics (report spec §10; `runId` `latest` is the newest finished check), read by the report's link like the report: `{wave, metrics}`. Since 21 Nov 2026 the report's scope card and its counts read it (no 0–100 score); see "The slot log and the data object" |
 | `GET /projects/{id}/actions` | The recommended fixes, each with its proof once done (read without login, like the report) |
+| `GET /projects/{id}/reruns/latest`, `POST /projects/{id}/reruns` `{promptIds}` | The rerun (30 Nov 2026, "The rerun" below): the newest one beside the last full check and whether one can start; up to 10 questions asked again now (202), Pro and Enterprise once a Tashkent day (403 `rerun_plan`, 409 `rerun_used_today`, 422 `rerun_questions`) |
 | `PATCH /projects/{id}/actions/{actionId}`, `PATCH /projects/{id}/actions`, `POST /projects/{id}/actions` | An action's status and ticked steps; one status for several; "Add a page" (a page of the client's to rework) |
 | `GET /projects/{id}/prompt-suggestions`, `GET /members` | Empty or default answers, so those pages open on a real project; nothing is kept for them yet |
 | `GET /runs/{id}/progress` | A run's progress (a project's first check is done when the project is made) |
@@ -98,9 +100,10 @@ Beside the `Snapshot` of the contract the result carries `engines` (the scores p
 (how often each business is recommended), `answers`, `description` and `services`; each answer says which
 `engine` gave it and each mention whether it is `recommended`.
 
-**Plans, and free then paid (the user's decision, 15 Nov 2026).** A new account's first check is free: ten
-questions to Gemini and five of them to ChatGPT too (`FIRST_RUN_CHATGPT_QUESTIONS`; an assistant asked alone
-gets all ten). The project saved from it is a trial (`billing.status` "trial", `projects.paid` empty): it
+**Plans, and free then paid (the user's decision, 15 Nov 2026).** A new account's first check is free: since 30 Nov
+2026 fifteen questions to both ChatGPT and Gemini (the user: "increase first result 15 chatgpt, 15 gemini"; about $1.40,
+asked ten at a time so it takes about as long as before); until then ten to Gemini and five of them to ChatGPT
+(`FIRST_RUN_QUESTIONS`, `FIRST_RUN_CHATGPT_QUESTIONS`). The project saved from it is a trial (`billing.status` "trial", `projects.paid` empty): it
 keeps its first check and is not checked again. Standard and Pro are paid through Stripe once its key is set
 ("Paying with Stripe" below); until then, and for Enterprise, we switch a plan on by hand, `python -m app.admin plan
 <project id> start|business|agency` (`list` shows the projects), and from then the timer checks it:
@@ -384,6 +387,18 @@ empty (OpenAI's `insufficient_quota`) goes back to its place, its slots dropped,
 there) or from the site (the visitor sees the queue, not a failure). Test: `tests/test_queue.py` (stand-in assistants,
 emails kept in a list).
 
+**The rerun** (30 Nov 2026, `app/rerun.py`; the user: "make it available for pro users daily one rerun"; asked, they
+chose one a day of up to 10 questions, about $1.30 each, since a full Pro check is about $6-7). A project on Pro or
+Enterprise that is paid, and the team's accounts (`TEAM_EMAILS`) on any of theirs, may ask up to `RERUN_MAX` (10) of
+its tracked questions again now, on every assistant, once a Tashkent day (a rerun that got no answer doesn't count).
+It is a check of its own (`runs.kind` "rerun") that ends as `rerun_done`, never `done`, so every query for the full
+checks leaves it out: the report, the data object, the digest, the actions, the emails and the admin's costs go on
+counting full checks alone. One question's own report counts it (`projects._checks(reruns=True)`), so the question's
+page shows its newest answers; `latest` puts each question beside the last full check ("named / answers"), which the
+Overview shows. Only the answers are asked and read (`weekly._collect(light=True)`): no brand questions, wrong facts,
+research or briefs. With `FIRST_RUN_REPLAY=true` it saves the chosen questions' latest answers again. Test:
+`tests/test_rerun.py`.
+
 **Paying with Stripe** (22 Nov 2026, `app/billing.py`; the user has a Stripe account; its Standard and Pro monthly
 prices were made by hand in Stripe's dashboard the same day and are taken by `setup --use start:month=price_…
 --use business:month=price_…`, which gives each our lookup key and makes the yearly prices on the same products): Standard ($34.99 a month,
@@ -414,7 +429,16 @@ repository.
 - The frontend's browser code reaches it through the frontend itself (`/api/backend`, a rewrite in
   `frontend/next.config.ts`), so the session cookie works whatever domain the frontend has, and
   `FRONTEND_ORIGIN` (CORS) matters only for a direct call.
-- Since 15 Nov its `.env` points at the user's Supabase project: the database (direct connection, which works
+- **The database (since 30 Nov 2026)**: Postgres 17 in a Docker container of its own on the server (`geo-postgres`,
+  `--restart unless-stopped`, published on `127.0.0.1:5433` only, its data in `/opt/geo-backend/pgdata`, the user `geo`
+  and its password in `/opt/geo-backend/postgres.env`, readable by root alone). The user chose it when pages were slow:
+  every statement had gone to Supabase in Mumbai, about 0.12 s each, so a report took 1.9 s to make; next to the
+  service it takes 0.05 to 0.13 s. Moved with the service and the queue's timer stopped for a minute: `pg_dump` of
+  Supabase's `public` schema, `pg_restore` here, every table's rows counted on both sides (17 tables, the same), the
+  `.env` before kept as `.env.bak-before-localdb`. Supabase's copy is left as it was at the move, a fallback until the
+  user deletes it. The nightly backup (below) reads this database now; a copy kept off the server is still owed, as the
+  server now holds both the database and its backups.
+- From 15 to 30 Nov 2026 its `.env` pointed at the user's Supabase project: the database (direct connection, which works
   from this server) and the email login (`/health` says `"login": "supabase"`). Supabase serves a public
   table through its own API to anyone with the project's public key, so `create_tables` locks every table
   (row level security on, no rights for `anon` and `authenticated`); checked from outside: refused.
@@ -488,8 +512,9 @@ The server is in Germany and Supabase's database in Mumbai: a statement costs ab
   own process). One uvicorn process, so a dictionary is enough; with several workers this needs a shared store.
 
 Measured on the server against Supabase: the report 3.4 s → 0.14 s when kept (2.2 s after a change), the actions
-2.0 s → 0.14 s, the session check 0.56 s → 0.14 s and nothing while kept. A database next to the server would
-make each statement a few milliseconds.
+2.0 s → 0.14 s, the session check 0.56 s → 0.14 s and nothing while kept. Since 30 Nov 2026 the database is next to
+the service ("On the server"): a report made afresh takes 0.05 to 0.13 s on the server (1.9 s before), about 0.4 s
+from outside through nginx.
 
 ## The report as a PDF (18 Nov 2026)
 

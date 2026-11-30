@@ -31,7 +31,7 @@ from . import cache, delivery, firstrun, fixes, mail, projects, slots, wave
 from . import digest as telegram_digest
 from .config import settings
 from .db import Brand, DemoRequest, FirstRun, LoginCode, Project, ReadSession, Run, Session, SessionLocal, User, create_tables, now
-from . import alerts, billing, limits, queue, superadmin
+from . import alerts, billing, limits, queue, rerun, superadmin
 import stripe
 from starlette.concurrency import run_in_threadpool
 
@@ -1059,6 +1059,19 @@ async def stripe_webhook(request: Request) -> Dict[str, bool]:
     for project_id in re.findall(r"project (\w+)", done):
         cache.touch(project_id)
     return {"received": True}
+
+
+@app.get("/projects/{project_id}/reruns/latest")
+def latest_rerun(project_id: str, user: User = Depends(current_user)) -> Any:
+    """The newest rerun beside the last full check, and whether one can start now (`app/rerun.py`)."""
+    return in_project(lambda db: rerun.latest(db, projects.own(db, user, project_id), user), read=True)
+
+
+@app.post("/projects/{project_id}/reruns", status_code=202)
+def start_rerun(project_id: str, body: Json = Body(...), user: User = Depends(current_user)) -> Any:
+    """Up to ten questions asked again now: Pro and Enterprise, once a day (403 `rerun_plan`, 409 `rerun_used_today`,
+    422 `rerun_questions`)."""
+    return in_project(lambda db: {"id": rerun.start(db, projects.own(db, user, project_id), user, body.get("promptIds"))})
 
 
 @app.post("/projects/{project_id}/plan-requests", status_code=204)

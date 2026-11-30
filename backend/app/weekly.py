@@ -211,7 +211,9 @@ def _brand_view(project: Project, client: Brand, run: Run, log: Optional[slots.S
     return cost + usd
 
 
-def _collect(db: Any, project: Project, brands: List[Brand], run: Run, jobs: List[Tuple[Prompt, str, int]], log: Optional[slots.SlotLog] = None) -> float:
+def _collect(db: Any, project: Project, brands: List[Brand], run: Run, jobs: List[Tuple[Prompt, str, int]], log: Optional[slots.SlotLog] = None, light: bool = False) -> float:
+    """Asks the jobs, reads the answers and saves them under `run`, with what is known of the cited sites. `light` (a
+    rerun, `app/rerun.py`): the answers alone, without the wrong facts and the brand questions. Returns the cost."""
     cost = 0.0
     client = next(brand for brand in brands if brand.own)
     answers: List[Dict[str, Any]] = []
@@ -296,8 +298,9 @@ def _collect(db: Any, project: Project, brands: List[Brand], run: Run, jobs: Lis
     run.sources = sources
     if log:
         log.attach(attached)
-    cost += fixes.check_facts(db, project, run, answers)
-    cost += _brand_view(project, client, run, log)
+    if not light:
+        cost += fixes.check_facts(db, project, run, answers)
+        cost += _brand_view(project, client, run, log)
     run.method = {**run.method, "model": ", ".join(sorted({answer["model"] for answer in answers}))}
     return cost
 
