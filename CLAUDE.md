@@ -302,7 +302,8 @@ that is committed.
   clean. No new variable; `FIRST_RUN_QUESTIONS` and `FIRST_RUN_CHATGPT_QUESTIONS` default to 15 (`ENVIRONMENT.md`), and
   `DATABASE_URL` on the server is the local Postgres.
   Then, the same day, Google's AI Overview as a third assistant (the user's "Third assistant", after the test of 50
-  questions; `backend/README.md`, "Google's AI Overview"): `app/serp.py` searches each question on Google through
+  questions; `backend/README.md`, "Google's AI Overview"; on the branch `google-aio`, merged, pushed and deployed the same
+  day, when the user said "yes do step 1", still off on the server; its previous `app/` kept as `app.bak-before-aio`): `app/serp.py` searches each question on Google through
   DataForSEO and reads the overview, "no AI Overview" an outcome (`no_ai_overview`, excluded, not retried); the
   assistants' lists, the scope card, the evidence, the snapshot and the first check's ring know it (`isEngineKey`), its
   name "Google AI Overview" in the three languages; the public pages keep it "soon" (`ENGINES` `live: false`, the
