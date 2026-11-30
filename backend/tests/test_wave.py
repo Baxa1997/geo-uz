@@ -8,7 +8,7 @@ project's when it is saved. Tests that add rows remove them after, so the baseli
 from __future__ import annotations
 
 import dataclasses
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Optional
 
 import pytest
 from sqlalchemy import delete, select
@@ -64,7 +64,7 @@ FAILS = {("gemini", QUESTIONS[1]["text"])}
 EMPTY = {("chatgpt", QUESTIONS[2]["text"])}
 
 
-def stand_in_ask(engine: str, question: str, country: str, city: str, timezone: str) -> Dict[str, Any]:
+def stand_in_ask(engine: str, question: str, country: str, city: str, timezone: str, language: Optional[str] = None) -> Dict[str, Any]:
     if (engine, question) in FAILS:
         raise engines.EngineError("stand-in failure")
     text = "" if (engine, question) in EMPTY else f"An answer to {question}"

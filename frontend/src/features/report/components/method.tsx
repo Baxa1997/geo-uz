@@ -1,5 +1,5 @@
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
-import { TIME_ZONE } from "@/shared/constants";
+import { isEngineKey, TIME_ZONE } from "@/shared/constants";
 import { REPORT_AREAS } from "@/shared/helpers/areas";
 import { formatLongDate } from "@/shared/helpers/dates";
 import type { Report, WaveMetrics } from "@/shared/types/api";
@@ -39,7 +39,7 @@ export function Method({ report, metrics }: { report: Report; metrics: WaveMetri
   const { scope } = metrics;
   const date = (iso: string) => formatLongDate(iso, locale, timeZone);
   const previous = report.history.at(-2)?.collectedAt;
-  const names = scope.engines.map(({ engine }) => (engine === "chatgpt" || engine === "gemini" ? engines(engine) : engine)).join(", ");
+  const names = scope.engines.map(({ engine }) => (isEngineKey(engine) ? engines(engine) : engine)).join(", ");
 
   return (
     <Rows

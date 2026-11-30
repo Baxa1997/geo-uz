@@ -1,6 +1,6 @@
 import { CaretDownIcon as ChevronDown } from "@phosphor-icons/react/dist/ssr/CaretDown";
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
-import { TIME_ZONE } from "@/shared/constants";
+import { isEngineKey, TIME_ZONE } from "@/shared/constants";
 import { formatLongDate } from "@/shared/helpers/dates";
 import { useCountWords } from "@/shared/hooks/use-count-words";
 import type { Brand, WaveResponse } from "@/shared/types/api";
@@ -54,7 +54,7 @@ export function TopFinding({
   const slots = slotsByAnswer(wave.wave);
   const named = found.named.flatMap((id) => brands.filter((brand) => brand.id === id));
   const spellings = [...named, ...(client ? [client] : [])].flatMap((brand) => [brand.name, ...brand.aliases]);
-  const engineName = (engine: string) => (engine === "chatgpt" || engine === "gemini" ? engines(engine) : engine);
+  const engineName = (engine: string) => (isEngineKey(engine) ? engines(engine) : engine);
   const brand = client?.name ?? "";
   const who =
     found.kind === "competitor"

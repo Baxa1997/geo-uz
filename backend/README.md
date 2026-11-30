@@ -12,7 +12,8 @@ Two things live here:
   Google login comes later.
 - **A server at Contabo** runs this Python service: the API and the runs that ask the assistants.
 - The frontend talks only to this service, which sets the `geo_session` cookie the pages already expect.
-- **Assistants:** ChatGPT and Gemini. Each is asked only when its key is set and it is in `ANSWER_ENGINES`.
+- **Assistants:** ChatGPT and Gemini, and since 30 Nov 2026 Google's AI Overview through DataForSEO (`app/serp.py`). Each
+  is asked only when its key is set and it is in `ANSWER_ENGINES`.
 
 ## Run it on this computer
 
@@ -386,6 +387,19 @@ would, and emails each one done a link to its results in its language (it refuse
 empty (OpenAI's `insufficient_quota`) goes back to its place, its slots dropped, whether from the queue (the run stops
 there) or from the site (the visitor sees the queue, not a failure). Test: `tests/test_queue.py` (stand-in assistants,
 emails kept in a list).
+
+**Google's AI Overview, the third assistant** (30 Nov 2026, `app/serp.py`; the user chose "Third assistant" after the test
+of 50 questions: an overview for 34 of 49, `backend/pilot/README.md`). With `google_aio` in `ANSWER_ENGINES` and
+DataForSEO's login set, every buyer and brand question is also searched on Google from the customer's place (the city in
+DataForSEO's list of the country, else the country, read once a country), in the question's language, desktop, live mode,
+the AI Overview loaded (40 to 60 s a search, $0.002 without an overview, $0.004 with one). The overview's Markdown is
+cleaned of Google's marks (the highlight's "[Начало выделения]"..., the citations "[[1]](link)", a link keeps its words)
+and its cited pages, once each, are followed from Google's `google.com/goto` links to their pages. When Google shows no
+overview the slot is `excluded` with the reason `no_ai_overview` (spec §9.1: an outcome, not a failure), paid for and
+never asked again; a call refused as unverified (40104) or failed on Google's side (40101) is asked again, uncharged. Its
+slots' surface is `serp_api`, their location `serp_location`; its answers are counted like the others', and the report's
+scope card leaves it out of "not checked yet". The first check asks fifteen at a time so its searches run beside the
+others. Tests: `tests/test_serp.py`.
 
 **The rerun** (30 Nov 2026, `app/rerun.py`; the user: "make it available for pro users daily one rerun"; asked, they
 chose one a day of up to 10 questions, about $1.30 each, since a full Pro check is about $6-7). A project on Pro or

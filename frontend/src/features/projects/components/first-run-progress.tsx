@@ -16,6 +16,8 @@ const LINES = ["sending", "collecting", "checking"] as const;
 const SEATS = [
   { engine: "gemini", at: "left-[4%] top-[58%]", x: 16.5, y: 70.5 },
   { engine: "chatgpt", at: "right-[2%] top-[64%]", x: 85.5, y: 76.5 },
+  // Google's AI Overview (30 Nov 2026), on the ring's upper right, when the server asks it
+  { engine: "google_aio", at: "right-[10%] top-0", x: 78, y: 12 },
 ] as const;
 
 /**

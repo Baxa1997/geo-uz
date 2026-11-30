@@ -155,7 +155,7 @@ The "what to do" half: the part that keeps a small business paying.
 | Oʻrni (position) | The brand's mean place among the businesses an answer names | counted (the report, since 21 Nov: the median place, from numbered lists only) | yes |
 | Baho (tone) | Mean of positive 100, neutral 50, negative 0 over its mentions | a model reads each answer (the report, since 21 Nov: counted per mention, a word from 3 mentions, never a number, N/A at none) | yes |
 | Manba sifatida (used as a source) | Answers citing the client's own site ÷ all answers (the report, since 21 Nov: ÷ the answers that cite any site, spec §6.3) | counted from citations | yes |
-| Each assistant apart | The same numbers per assistant (ChatGPT, Gemini) | counted | yes, both (the pages' switcher, 16 Nov) |
+| Each assistant apart | The same numbers per assistant (ChatGPT, Gemini; Google's AI Overview since 30 Nov, once the server asks it) | counted | yes, both (the pages' switcher, 16 Nov); Google's AI Overview built 30 Nov, off on the server |
 | Change since last week | This check minus the one before | needs two checks | yes, since the live check of 16 Nov |
 | Cited sites and pages | Which sites the answers rely on, their kind, how often | citations of the answers; the type from the project, a review, our seed list or the AI (`app/domains.py`) | yes; the report shows the spec's types since 21 Nov (Phase 0 item 0.4), the other pages six kinds worked out from them |
 | "Are you on them" | Whether a cited site lists the client | reading the cited pages | yes, for the most cited pages |

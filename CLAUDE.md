@@ -154,6 +154,17 @@ waits for their look. The open work, in the order the user picks (ask as a short
   blanks, then the "Contact sales" form. A Google Cloud project of Seenova's own would keep a suspension off
   EngProgress.
 
+- (30 Nov) Google's AI Overview: the user asked for it in their list of 30 Nov, made a DataForSEO account (its first one
+  could not be verified, phone verification "not available" for it; a second one was) and its login is in
+  `backend/.env.server` (it passed through this chat: reset the API password before adding money). The test of 50 buyer
+  questions ran the same day ("yes run", $0.166, live mode, desktop, from Tashkent): an AI Overview for 34 of 49 answered
+  (Uzbek 19/24, Russian 15/25; one failed on Google's side), about 280 words and 10 cited pages each, most cited pages as
+  Google's `google.com/goto` links to follow; a tracked brand named in 19 of the 34, the client itself in 9, in 2 of the 5
+  projects. `aio.py` now asks again a call refused as unverified (DataForSEO's servers disagreed for a while after the
+  verification) and a search failed on Google's side, neither charged. Asked how to build it in, the user chose "Third
+  assistant": built the same day (`app/serp.py`, "Done", 30 Nov), off on the server until `google_aio` is in its
+  `ANSWER_ENGINES` with the login in its `.env`; tried for real twice ($0.006: one search with no overview, one with an
+  overview of 377 words and 13 pages, every Google link followed). Left about $0.82: about 14 free checks.
 - (29 Nov) Google's AI Overview as a third assistant: "Not now", the user's choice, after asking how to add it, what
   DataForSEO is, why Peec collects with its own browsers ("I need own our") and whether DataForSEO is reliable. Found:
   Google lists Uzbekistan, Uzbek and Russian for AI Overviews; DataForSEO returns an AI Overview's text and cited pages
@@ -290,6 +301,14 @@ that is committed.
   390px and Uzbek on desktop, the Competitors page in Uzbek; nothing wider than the screen. Type check and linter
   clean. No new variable; `FIRST_RUN_QUESTIONS` and `FIRST_RUN_CHATGPT_QUESTIONS` default to 15 (`ENVIRONMENT.md`), and
   `DATABASE_URL` on the server is the local Postgres.
+  Then, the same day, Google's AI Overview as a third assistant (the user's "Third assistant", after the test of 50
+  questions; `backend/README.md`, "Google's AI Overview"): `app/serp.py` searches each question on Google through
+  DataForSEO and reads the overview, "no AI Overview" an outcome (`no_ai_overview`, excluded, not retried); the
+  assistants' lists, the scope card, the evidence, the snapshot and the first check's ring know it (`isEngineKey`), its
+  name "Google AI Overview" in the three languages; the public pages keep it "soon" (`ENGINES` `live: false`, the
+  landing's tiles) until the server asks it. Tests: `pytest` 112 pass (4 new, `test_serp.py`), `-m page` 20 pass; type
+  check and linter clean. To turn it on: the login in the server's `.env` and `ANSWER_ENGINES=chatgpt,gemini,google_aio`,
+  then the landing's texts and `live` change; about $0.06 a free check (15 questions and 2 brand questions).
 
 
 - **Built, waiting for the user's look: the report's competitors and sources made clear (29 Nov), on the branch

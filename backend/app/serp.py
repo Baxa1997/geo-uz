@@ -1,0 +1,192 @@
+"""Google's AI Overview, the third assistant (30 Nov 2026; report spec §9.1, Phase 2, brought forward at the user's
+"Third assistant"): a buyer question searched on Google from the customer's city, in the question's language, through
+DataForSEO's SERP API (live mode, desktop, the AI Overview loaded), and the overview read off the results page.
+
+Measured on 30 Nov 2026 (`backend/pilot/aio.py`, 50 buyer questions from Tashkent): Google showed an overview for 34 of
+49 answered searches (Uzbek 19/24, Russian 15/25), about 280 words and ten cited pages each; a search costs about
+$0.0034 whether an overview is shown or not. When none is shown the search is an outcome, "no AI Overview" (spec §9.1:
+"record it as an outcome, not a failure"), never asked again: `shown` is False and the text empty.
+
+The overview's text comes as Markdown with Google's own marks: a highlight between "[Начало выделения]" and "[Конец
+выделения]" (in the search's language), a citation as "[[1]](link)", a link as "[name](link)". The marks and citations
+are taken out and a link keeps its words. Cited pages come either as their own address or as a `google.com/goto` link
+(132 of the test's), which is followed to the page it leads to.
+
+The login is DataForSEO's API login and API password (`DATAFORSEO_LOGIN`, `DATAFORSEO_PASSWORD`). A call DataForSEO
+refuses as unverified (40104: its servers disagreed for a while after the account's verification) or a search failed on
+Google's side (40101) costs nothing and is asked again.
+"""
+
+from __future__ import annotations
+
+import base64
+import json
+import re
+import threading
+import time
+import urllib.error
+import urllib.request
+from typing import Any, Dict, List, Optional
+
+from .config import settings
+
+API = "https://api.dataforseo.com/v3"
+ENGINE = "google_aio"
+MODEL = "google-ai-overview"
+# Desktop, as measured on 30 Nov 2026; a phone's page may differ
+DEVICE = "desktop"
+SECONDS = 120
+# Asked again: refused as unverified, or failed on Google's side
+RETRY_CODES = {40104, 40101, 50000}
+TRIES = 4
+# Google's marks around a highlighted passage, in the languages the questions are asked in
+HIGHLIGHTS = re.compile(r"`?\s*\[(?:Начало выделения|Конец выделения|Ajratish boshi|Ajratish oxiri|Start of highlight|End of highlight|Highlight start|Highlight end)\]\s*`?", re.IGNORECASE)
+CITATION = re.compile(r"\[\[\d+\]\]\([^)]*\)")
+LINK = re.compile(r"\[([^\[\]]+)\]\((https?://[^)\s]+)\)")
+
+
+class SerpError(RuntimeError):
+    pass
+
+
+def ready() -> bool:
+    return bool(settings.dataforseo_login and settings.dataforseo_password)
+
+
+def _call(path: str, body: Optional[List[Dict[str, Any]]] = None, timeout: int = SECONDS) -> Dict[str, Any]:
+    token = base64.b64encode(f"{settings.dataforseo_login}:{settings.dataforseo_password}".encode()).decode()
+    request = urllib.request.Request(f"{API}{path}", data=json.dumps(body).encode() if body is not None else None, method="POST" if body is not None else "GET")
+    request.add_header("Authorization", f"Basic {token}")
+    request.add_header("Content-Type", "application/json")
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            return json.loads(response.read())
+    except urllib.error.HTTPError as error:
+        text = error.read().decode(errors="replace")
+        try:
+            return json.loads(text)
+        except ValueError:
+            return {"status_code": error.code, "status_message": text[:300]}
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+        raise SerpError(f"DataForSEO unreachable: {error}") from error
+
+
+def _task(answer: Dict[str, Any]) -> Dict[str, Any]:
+    return (answer.get("tasks") or [{}])[0] or {}
+
+
+def _code(answer: Dict[str, Any]) -> Optional[int]:
+    """The task's status when there is one, else the request's."""
+    task = _task(answer)
+    return task.get("status_code") or answer.get("status_code")
+
+
+# --- where the customer is: DataForSEO's place for the city, else for the country ------------------------------
+
+_places: Dict[str, List[Dict[str, Any]]] = {}
+_places_lock = threading.Lock()
+
+
+def location_code(country: str, city: str) -> int:
+    """The place a search is made from: the city in DataForSEO's list for the country (its English name), else the
+    country itself. The list is read once a country (a free call) and kept."""
+    code = (country or "UZ").lower()
+    with _places_lock:
+        rows = _places.get(code)
+    if rows is None:
+        answer = _call(f"/serp/google/locations/{code}")
+        if _code(answer) != 20000:
+            raise SerpError(f"locations for {code}: {_code(answer)} {answer.get('status_message')}")
+        rows = _task(answer).get("result") or []
+        with _places_lock:
+            _places[code] = rows
+    wanted = (city or "").strip().casefold()
+    cities = [row for row in rows if row.get("location_type") == "City" and wanted and row.get("location_name", "").split(",")[0].casefold() == wanted]
+    countries = [row for row in rows if row.get("location_type") == "Country"]
+    found = (cities or countries or rows)[:1]
+    if not found:
+        raise SerpError(f"no place for {country}/{city}")
+    return found[0]["location_code"]
+
+
+# --- the search and its overview --------------------------------------------------------------------------------
+
+
+def clean(markdown: str) -> str:
+    """The overview's words: Google's highlight marks and citation links out, a link's words kept."""
+    text = HIGHLIGHTS.sub(" ", markdown)
+    text = CITATION.sub("", text)
+    text = LINK.sub(r"\1", text)
+    text = re.sub(r"[ \t]{2,}", " ", text)
+    text = re.sub(r" +([.,;:!?])", r"\1", text)
+    return text.strip()
+
+
+def _landing(url: str) -> str:
+    """A `google.com/goto` link's page, or the link itself when it can't be followed."""
+    if "google.com/goto" not in url:
+        return url
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; Seenova)"})
+        with urllib.request.urlopen(request, timeout=8) as reply:
+            return reply.geturl()
+    except (urllib.error.URLError, TimeoutError, ValueError, OSError):
+        return url
+
+
+def overview_of(answer: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """The AI Overview item of a results page, or None when Google showed none."""
+    result = (_task(answer).get("result") or [{}])[0] or {}
+    return next((item for item in result.get("items") or [] if item.get("type") == "ai_overview"), None)
+
+
+def citations_of(overview: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """The pages the overview cites, once each, in their order, each at the address it leads to."""
+    references = list(overview.get("references") or [])
+    for element in overview.get("items") or []:
+        references += element.get("references") or []
+    seen, cited = set(), []
+    for reference in references:
+        url = reference.get("url") or ""
+        if not url or url in seen:
+            continue
+        seen.add(url)
+        cited.append({"url": url, "title": reference.get("title")})
+    # Google's own links followed a few at a time
+    if any("google.com/goto" in citation["url"] for citation in cited):
+        from concurrent.futures import ThreadPoolExecutor
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            landed = list(pool.map(lambda citation: _landing(citation["url"]), cited))
+        cited = [{**citation, "url": url} for citation, url in zip(cited, landed)]
+    kept, addresses = [], set()
+    for citation in cited:
+        if citation["url"] not in addresses:
+            addresses.add(citation["url"])
+            kept.append(citation)
+    return kept
+
+
+def ask(question: str, language: str, country: str, city: str) -> Dict[str, Any]:
+    """One question searched on Google from the customer's place: the overview's words and cited pages, `shown` False
+    with no words when Google showed none, the cost."""
+    if not ready():
+        raise SerpError("No DataForSEO login")
+    body = [{"keyword": question, "location_code": location_code(country, city), "language_code": language or "ru", "device": DEVICE, "load_async_ai_overview": True}]
+    answer: Dict[str, Any] = {}
+    for attempt in range(TRIES):
+        answer = _call("/serp/google/organic/live/advanced", body)
+        if _code(answer) not in RETRY_CODES:
+            break
+        time.sleep(2 * (attempt + 1))
+    if _code(answer) != 20000:
+        raise SerpError(f"{_code(answer)} {_task(answer).get('status_message') or answer.get('status_message')}")
+    usd = float(_task(answer).get("cost") or answer.get("cost") or 0.0)
+    overview = overview_of(answer)
+    if overview is None:
+        return {"engine": ENGINE, "model": MODEL, "text": "", "citations": [], "searches": [question], "usd": usd, "shown": False}
+    parts = [overview.get("markdown") or overview.get("text") or ""]
+    if not parts[0]:
+        parts += [element.get("markdown") or element.get("text") or "" for element in overview.get("items") or []]
+    text = clean("\n".join(part for part in parts if part))
+    return {"engine": ENGINE, "model": MODEL, "text": text, "citations": citations_of(overview), "searches": [question], "usd": usd, "shown": bool(text)}

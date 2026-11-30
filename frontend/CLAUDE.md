@@ -42,7 +42,11 @@ slices change in the contract below:
 - Two assistants, ChatGPT and Gemini, from 15 Nov. Gemini with Google Search was paused for Google's terms from 21 to
   23 Nov 2026 (`ANSWER_ENGINES=chatgpt` on the server) and is back on since 23 Nov (`chatgpt,gemini`, the user's
   choice): the first check's screens show the assistants `/health` lists (`useAnswerEngines`), so a pause on the
-  server needs no change here; the public pages and plans name both (`ENGINES`, `ENGINE_TILES`, both `live`).
+  server needs no change here; the public pages and plans name both (`ENGINES`, `ENGINE_TILES`, both `live`). Google's
+  AI Overview (30 Nov 2026, `google_aio`, `backend/app/serp.py`) is a third: on a project's pages wherever it answered
+  (the switcher, the report, the scope card, the first check's ring when `/health` lists it), named through
+  messages/Engines (`isEngineKey`); `live: false` in `ENGINES`, so the public pages keep it "soon" until the server asks
+  it. A search where Google showed no overview is a slot left out with `no_ai_overview`, not a failure.
 - **Confirm first, check after (16 Nov; the user: "I don't understand the flow we have … more structured").**
   `/onboarding/first-run` is four numbered steps before anybody is asked (`FirstRunSetup`, `FIRST_CHECK_STEPS`):
   1 the website and the country; 2 the business as we read it; 3 its competitors; 4 the questions (ten at most

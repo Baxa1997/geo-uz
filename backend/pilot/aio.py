@@ -49,7 +49,22 @@ def credentials() -> Tuple[str, str]:
     return values["DATAFORSEO_LOGIN"], values["DATAFORSEO_PASSWORD"]
 
 
+# "Please verify your account": on 30 Nov 2026, right after a new account was verified, DataForSEO's servers answered
+# it on about half the calls for a while. Such a call costs nothing, so it is asked again
+UNVERIFIED = "40104"
+UNVERIFIED_TRIES = 8
+
+
 def call(path: str, body: Optional[List[Dict[str, Any]]] = None, timeout: int = 120) -> Dict[str, Any]:
+    for attempt in range(UNVERIFIED_TRIES):
+        answer = _call_once(path, body, timeout)
+        if UNVERIFIED not in f"{answer.get('status_code')} {answer.get('status_message')}":
+            return answer
+        time.sleep(2 + attempt)
+    return answer
+
+
+def _call_once(path: str, body: Optional[List[Dict[str, Any]]], timeout: int) -> Dict[str, Any]:
     login, password = credentials()
     request = urllib.request.Request(f"{API}{path}", data=json.dumps(body).encode() if body is not None else None, method="POST" if body is not None else "GET")
     request.add_header("Authorization", "Basic " + base64.b64encode(f"{login}:{password}".encode()).decode())
@@ -81,7 +96,14 @@ def languages() -> Dict[str, str]:
 def ask(question: Dict[str, Any], location_code: int, device: str) -> Dict[str, Any]:
     body = [{"keyword": question["text"], "location_code": location_code, "language_code": question["language"], "device": device, "load_async_ai_overview": True}]
     started = time.time()
-    answer = call("/serp/google/organic/live/advanced", body)
+    # A search that came back with an error of Google's side ("Internal SE Server Error", 40101 on 30 Nov 2026) is not
+    # charged: asked again, twice at most
+    for attempt in range(3):
+        answer = call("/serp/google/organic/live/advanced", body)
+        task = (answer.get("tasks") or [{}])[0]
+        if task.get("status_code") == 20000 or answer.get("status_code") not in (20000, None):
+            break
+        time.sleep(3 * (attempt + 1))
     answer["_seconds"] = round(time.time() - started, 1)
     return answer
 

@@ -86,4 +86,7 @@ Russian through DataForSEO (report spec §9.3, question 3), before Google's AI O
 Phase 2). The questions are exported read-only from the server into `out/aio-questions.json`; the answers and the
 summary are written to `out/` (both stay on this computer). `python aio.py --check` checks the location and language
 codes (free); `python aio.py` asks them all (live mode, at most $0.004 a question). It needs `DATAFORSEO_LOGIN` and
-`DATAFORSEO_PASSWORD` (`ENVIRONMENT.md`).
+`DATAFORSEO_PASSWORD` (`ENVIRONMENT.md`). Run on 30 Nov 2026 ($0.166): an AI Overview for 34 of 49 answered (Uzbek 19/24,
+Russian 15/25), about 280 words and 10 cited pages each, most of them `google.com/goto` links; a tracked brand named in 19,
+the client in 9. A call refused as unverified (40104) or failed on Google's side (40101) is asked again: neither is
+charged. The product's version is `backend/app/serp.py`.

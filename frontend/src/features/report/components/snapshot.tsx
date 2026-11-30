@@ -1,7 +1,7 @@
 import { LockSimpleIcon as Lock } from "@phosphor-icons/react/dist/ssr/LockSimple";
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { Logo } from "@/shared/components/logo";
-import { TIME_ZONE } from "@/shared/constants";
+import { isEngineKey, TIME_ZONE } from "@/shared/constants";
 import { formatLongDate } from "@/shared/helpers/dates";
 import type { Brand, SnapshotResponse } from "@/shared/types/api";
 import { AuditRequest } from "./audit-request";
@@ -26,7 +26,7 @@ export function Snapshot({ snapshot, firstRunId }: { snapshot: SnapshotResponse;
   const project = wave.project;
   const brands: Brand[] = [project.brand, ...project.competitors].map((brand) => ({ id: brand.id, name: brand.name, aliases: brand.aliases, domain: brand.domains[0] ?? "" }));
   const questions = shelf.questions.length;
-  const byEngine = scope.engines.map((engine) => t("engineAnswers", { engine: engine.engine === "chatgpt" || engine.engine === "gemini" ? engines(engine.engine) : engine.engine, answers: engine.completed })).join(" + ");
+  const byEngine = scope.engines.map((engine) => t("engineAnswers", { engine: isEngineKey(engine.engine) ? engines(engine.engine) : engine.engine, answers: engine.completed })).join(" + ");
 
   // On paper one A4 sheet (spec §4.14): tighter, a little smaller, the questions in two columns
   return (

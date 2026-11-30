@@ -32,7 +32,7 @@ sys.path.insert(0, str(BACKEND / "pilot"))
 import llm  # noqa: E402
 import web  # noqa: E402
 
-ENGINE_NAMES = {"chatgpt": "ChatGPT", "gemini": "Gemini"}
+ENGINE_NAMES = {"chatgpt": "ChatGPT", "gemini": "Gemini", "google_aio": "Google AI Overview"}
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 # One Google search the model runs, in US dollars (after the free monthly allowance)
 GEMINI_SEARCH_USD = 0.014
@@ -64,13 +64,34 @@ class EngineError(RuntimeError):
     pass
 
 
-def ask(engine: str, question: str, country: str, city: str, timezone: str) -> Dict[str, Any]:
-    """One question in a new conversation with web search on: the text, the pages cited, the searches run, the cost."""
+def ask(engine: str, question: str, country: str, city: str, timezone: str, language: Optional[str] = None) -> Dict[str, Any]:
+    """One question in a new conversation with web search on: the text, the pages cited, the searches run, the cost.
+    Google's AI Overview (`app/serp.py`) is a search in the question's `language`; when Google shows no overview its
+    answer has no text and `shown` False, an outcome rather than a failure: not asked again."""
     if engine == "chatgpt":
         return _chatgpt(question, country, city, timezone)
     if engine == "gemini":
         return _gemini(question, country, city)
+    if engine == "google_aio":
+        from . import serp
+
+        try:
+            return serp.ask(question, language or _language_of(question, country), country, city)
+        except serp.SerpError as error:
+            raise EngineError(str(error)) from error
     raise EngineError(f"Unknown assistant: {engine}")
+
+
+def _language_of(question: str, country: str) -> str:
+    """A question's language when its caller didn't say: Russian in Cyrillic, Uzbek in Uzbekistan, else English."""
+    if any("\u0400" <= letter <= "\u04ff" for letter in question):
+        return "ru"
+    return "uz" if (country or "").upper() in ("UZ", "") else "en"
+
+
+def no_overview(answer: Dict[str, Any]) -> bool:
+    """Google showed no AI Overview for this search: an outcome, never asked again."""
+    return answer.get("shown") is False
 
 
 def _chatgpt(question: str, country: str, city: str, timezone: str) -> Dict[str, Any]:

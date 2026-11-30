@@ -3,7 +3,7 @@ import { useId } from "react";
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { buttonVariants } from "@/shared/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { TIME_ZONE } from "@/shared/constants";
+import { isEngineKey, TIME_ZONE } from "@/shared/constants";
 import { formatLongDate, formatShortDate } from "@/shared/helpers/dates";
 import type { Report, WaveResponse } from "@/shared/types/api";
 import { REPORT_PARTS, REPORT_SECTIONS } from "../constants";
@@ -27,7 +27,7 @@ export function LatestReport({ report, wave, href, share }: { report: Report; wa
   const findings = useAreaFindings(report, wave.metrics);
   const before = report.history.at(-2)?.collectedAt;
   const issued = formatLongDate(scope.wave.collected_at, locale, timeZone);
-  const names = scope.engines.map(({ engine }) => (engine === "chatgpt" || engine === "gemini" ? engines(engine) : engine)).join(", ");
+  const names = scope.engines.map(({ engine }) => (isEngineKey(engine) ? engines(engine) : engine)).join(", ");
   const sentences = {
     visibility: findings.visibility.finding,
     competition: findings.competition.finding,
