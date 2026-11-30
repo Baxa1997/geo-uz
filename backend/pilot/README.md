@@ -78,3 +78,12 @@ The draft is a draft. Read every sentence against `answers.json` and fix the rep
 
 Gemini and Yandex; the answers as a person sees them in the
 ChatGPT app (this is the API with web search, and the report says so).
+
+## Google's AI Overview: the test of 50 questions (29 Nov 2026)
+
+`aio.py` measures how often Google shows an AI Overview for our buyer questions, searched from Tashkent in Uzbek and
+Russian through DataForSEO (report spec §9.3, question 3), before Google's AI Overview becomes an assistant (spec
+Phase 2). The questions are exported read-only from the server into `out/aio-questions.json`; the answers and the
+summary are written to `out/` (both stay on this computer). `python aio.py --check` checks the location and language
+codes (free); `python aio.py` asks them all (live mode, at most $0.004 a question). It needs `DATAFORSEO_LOGIN` and
+`DATAFORSEO_PASSWORD` (`ENVIRONMENT.md`).
