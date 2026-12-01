@@ -268,6 +268,23 @@ that is committed.
 
 ## Done (newest first; the latest of 30 November 2026)
 
+- **Built, waiting for the user's look: the questions written like real people's (30 Nov), on the branch
+  `human-questions`; merged, pushed and deployed the same day, when the user said "commit, push and deploy" (backend
+  only; the server's previous `app/` kept as `app.bak-before-human-questions`).** After "Try the new question rules" the
+  user asked for a "more realistic, more human writing version", then to read how Peec AI and Vizible AI do it ("make the
+  prompts as more realistic, and not too simple, but take the best options"), then for "straight questions" ("top ai
+  chat bots", "ielts online practice in uzbekistan"), then shorter ones ("I have education center and I need chat bot,
+  what chat bots I can use"). Read: Peec's docs (intent plus context; 25/50/25 informational, commercial,
+  transactional; 20% branded; personas ask differently), Seer Interactive's 387 observed prompts (median about 20 words,
+  1.24 personal details, 3% keyword-style, 37% tasks for the AI), Profound's guide; Vizible publishes nothing on it.
+  The question rules in `firstrun.PROFILE_RULES` now ask for about a third straight questions (three to eight words,
+  one may be English in Uzbekistan), about half simple ones (one short situation and a plain ask, eight to sixteen
+  words), two or three detailed ones (a criterion or two, at most 180 characters), written as three or four kinds of
+  customers read from the website, in spoken Russian and phone-typed Uzbek (o' and g'), the Russian and Uzbek questions
+  from different people, every one answered well only by naming businesses; brand questions the same way. Tried four
+  times on the user's own site on the server's writing model, nothing saved ($0.045, $0.055, $0.048, $0.062, $0.042;
+  the last set shown to the user). `pytest` 112 pass. No new variable.
+
 - **Built, waiting for the user's look: the user's list of 30 Nov (six points), on the branch `feedback-30-nov`; the
   database's move done on the server the same day; merged, pushed and deployed the same day, when the user said "yes"
   to "commit, push and deploy" (the server's previous `app/` kept as `app.bak-before-rerun`; the free check asks 15 + 15
