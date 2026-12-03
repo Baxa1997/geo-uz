@@ -558,6 +558,89 @@ export interface Report {
   nextRunAt: string | null;
   /** Why AI names others and not the client, per lost question of the check shown (report spec §4.5); null until researched. */
   research?: ResearchFinding[] | null;
+  /** The client's website as AI's crawlers read it, what AI looks for and what to change (2 Dec 2026); null until read. */
+  website?: WebsiteAudit | null;
+}
+
+/** A read page's problems (`backend/app/website.py` ISSUES), worded by messages/Website.issues. */
+export type WebsiteIssue = "unreachable" | "noindex" | "thin" | "no_title" | "weak_title" | "no_description" | "short_description" | "no_h1" | "duplicate_title" | "no_schema";
+
+/** One of the client's pages as a crawler that runs no JavaScript reads it. */
+export interface WebsitePage {
+  url: string;
+  /** The HTTP status; 0 when the site didn't answer. */
+  status: number;
+  title?: string;
+  description?: string;
+  h1?: string;
+  lang?: string;
+  /** JSON-LD types on the page ("Store", "FAQPage"…). */
+  schema?: string[];
+  words?: number;
+  /** A price, a phone number in its text. */
+  prices?: boolean;
+  phones?: boolean;
+  noindex?: boolean;
+  issues: WebsiteIssue[];
+  /** Buyer answers of the check that cite the page. */
+  cited?: number;
+}
+
+type Three = Record<"uz" | "ru" | "en", string>;
+
+/** A reason AI gives when it names a business in the field, with an answer's words, and whether the client's site states it. */
+export interface WebsiteCriterion {
+  name: Three;
+  why: Three;
+  quote: string;
+  answer: { promptId: string; question: string; engine: string };
+  /** Buyer answers that use it. */
+  answers: number;
+  businesses: string[];
+  review: "automated" | "founder-reviewed";
+  client?: { status: "stated"; url: string; quote: string } | { status: "missing"; page: string | null; fix: string | null } | { status: "unread" };
+}
+
+export type WebsiteChangeCode =
+  | "bots_blocked"
+  | "js_only"
+  | "unreachable"
+  | "noindex"
+  | "thin"
+  | "criterion"
+  | "no_prices"
+  | "no_sitemap"
+  | "no_title"
+  | "weak_title"
+  | "no_description"
+  | "short_description"
+  | "no_h1"
+  | "duplicate_title"
+  | "no_schema"
+  | "no_llms_txt";
+
+/** What to change, ranked by rule: `criterion` is the index of a reason in `criteria`. */
+export interface WebsiteChange {
+  kind: "technical" | "content" | "seo";
+  code: WebsiteChangeCode;
+  impact: "high" | "medium" | "low";
+  pages: string[];
+  criterion?: number;
+}
+
+export interface WebsiteAudit {
+  at: string;
+  site: string;
+  home: string;
+  botsBlocked: boolean;
+  /** Addresses the sitemap lists; 0 without one. */
+  sitemap: number;
+  llmsTxt: boolean;
+  pages: WebsitePage[];
+  criteria: WebsiteCriterion[];
+  /** done: the model was asked; failed: it couldn't be; skipped: a replay asks no model. */
+  criteriaStatus: "done" | "failed" | "skipped";
+  changes: WebsiteChange[];
 }
 
 /**
@@ -743,7 +826,7 @@ export interface ScopeEngine extends SlotTally {
 export interface WaveScope {
   wave: { number: number; is_baseline: boolean; kind: string; collected_at: string; settings_hash: string; reconstructed: boolean };
   engines: ScopeEngine[];
-  /** Assistants not checked yet: "google_ai_overviews", "yandex". */
+  /** Assistants not checked yet: "google_ai_overviews" (and "yandex" from a backend before 2 Dec 2026, left unshown). */
   not_tracked: string[];
   prompts: { discovery: number; by_language: Record<string, number>; branded: number; howto: number };
   runs_per_prompt: number;

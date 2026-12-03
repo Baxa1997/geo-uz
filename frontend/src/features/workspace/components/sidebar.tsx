@@ -5,6 +5,7 @@ import { SquaresFourIcon as LayoutGrid } from "@phosphor-icons/react/dist/ssr/Sq
 import { LifebuoyIcon as LifeBuoy } from "@phosphor-icons/react/dist/ssr/Lifebuoy";
 import { ListIcon as Menu } from "@phosphor-icons/react/dist/ssr/List";
 import { SidebarSimpleIcon as PanelLeft } from "@phosphor-icons/react/dist/ssr/SidebarSimple";
+import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -12,6 +13,8 @@ import { Logo } from "@/shared/components/logo";
 import { Button } from "@/shared/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/shared/components/ui/sheet";
 import { usePathname } from "@/i18n/navigation";
+import { api } from "@/shared/api/client";
+import { queryKeys } from "@/shared/api/query-keys";
 import { parseReportFilters, withFilters } from "@/shared/helpers/report-filters";
 import { cn } from "@/shared/helpers/utils";
 import type { Project, User } from "@/shared/types/api";
@@ -26,6 +29,20 @@ interface SidebarProps {
   projects: Project[];
   user: User;
   onHelp: () => void;
+}
+
+/**
+ * How many of the open project's actions are still to do (Harakatlar's first tab), for the red badge beside it (the
+ * user, 2 Dec 2026: "Actions must show the badge how many actions are available"). Harakatlar refreshes it when an
+ * action changes.
+ */
+function useActionsToDo(projectId: string | undefined): number {
+  const { data } = useQuery({
+    queryKey: queryKeys.actions(projectId ?? ""),
+    queryFn: () => api.getActions(projectId ?? ""),
+    enabled: Boolean(projectId),
+  });
+  return data?.filter((action) => action.status === "new").length ?? 0;
 }
 
 /**
@@ -48,6 +65,7 @@ function SidebarContent({
   const isActive = (path: string) => (path === "" ? section === "" : section === path || section.startsWith(`${path}/`));
   // The language and topic filters follow the user from one data page to the next
   const filters = parseReportFilters(Object.fromEntries(useSearchParams()));
+  const toDo = useActionsToDo(current?.id);
   if (current && base && (section === SETTINGS.path || section.startsWith(`${SETTINGS.path}/`))) {
     return <SettingsMenu project={current} base={base} section={section} user={user} onHelp={onHelp} collapsed={collapsed} onToggle={onToggle} onNavigate={onNavigate} />;
   }
@@ -59,6 +77,7 @@ function SidebarContent({
       icon={<item.icon aria-hidden />}
       active={isActive(item.path)}
       collapsed={collapsed}
+      alert={item.key === "actions" && toDo > 0 ? { count: toDo, label: t("actionsToDo", { count: toDo }) } : undefined}
       onNavigate={onNavigate}
     />
   );

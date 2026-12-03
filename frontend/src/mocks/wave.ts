@@ -385,7 +385,7 @@ export function mockWave(report: Report, runId: string, number: number): WaveRes
             searched: mine.filter((slot) => slot.searched).length,
           };
         }),
-        not_tracked: ["google_ai_overviews", "yandex"],
+        not_tracked: ["google_ai_overviews"],
         prompts: { discovery: prompts.length, by_language: byLanguage(prompts), branded: 0, howto: 0 },
         runs_per_prompt: wave.wave.runs_per_prompt,
         slots: tally(slots),

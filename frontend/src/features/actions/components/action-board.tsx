@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { BookOpenIcon as BookOpen } from "@phosphor-icons/react/dist/ssr/BookOpen";
 import { CheckIcon as Check } from "@phosphor-icons/react/dist/ssr/Check";
 import { PlusIcon as Plus } from "@phosphor-icons/react/dist/ssr/Plus";
@@ -18,6 +18,7 @@ import { Tour, type TourStep } from "@/shared/components/tour";
 import { Button } from "@/shared/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/shared/components/ui/dropdown-menu";
 import { api } from "@/shared/api/client";
+import { queryKeys } from "@/shared/api/query-keys";
 import { ACTION_STEP_COUNT, TIME_ZONE } from "@/shared/constants";
 import { downloadCsv } from "@/shared/helpers/csv";
 import { formatIsoDay } from "@/shared/helpers/dates";
@@ -39,7 +40,6 @@ const PANEL_OUT_MS = 160;
 /** From this width of the page (Tailwind's @4xl) an opened action sits beside the list; below it, it covers the screen. */
 const SPLIT_WIDTH = 896;
 /** Remembers in the browser that the tour was shown, so it starts by itself only once. */
-const TOUR_KEY = "geo-tour:actions";
 
 /** Most effective first; of equal effect, in the goals' order (a wrong fact before a listing). */
 const byEffect = (a: Action, b: Action) => IMPACT_ORDER.indexOf(a.impact) - IMPACT_ORDER.indexOf(b.impact) || GOALS.indexOf(a.kind) - GOALS.indexOf(b.kind);
@@ -165,8 +165,13 @@ export function ActionBoard({
     return () => window.removeEventListener("keydown", onKey);
   }, [selectedId, wide, tourOpen]);
 
+  const queryClient = useQueryClient();
+  // The sidebar's count of actions to do follows every change
+  const recount = () => queryClient.invalidateQueries({ queryKey: queryKeys.actions(projectId) });
+
   const save = useMutation({
     mutationFn: ({ id, change }: { id: string; change: UpdateActionRequest }) => api.updateAction(projectId, id, change),
+    onSettled: recount,
     onMutate: ({ id, change }) => {
       const before = actions.find((action) => action.id === id);
       setActions((list) => list.map((action) => (action.id === id ? apply(action, change) : action)));
@@ -181,6 +186,7 @@ export function ActionBoard({
 
   const saveMany = useMutation({
     mutationFn: ({ ids, status }: { ids: string[]; status: ActionStatus }) => api.updateActions(projectId, { ids, status }),
+    onSettled: recount,
     onMutate: ({ ids, status }) => {
       const before = actions.filter((action) => ids.includes(action.id));
       setActions((list) => list.map((action) => (ids.includes(action.id) ? apply(action, { status }) : action)));
@@ -286,21 +292,6 @@ export function ActionBoard({
     showTab(tourAction.status);
     setTourOpen(true);
   }
-
-  // The tour starts by itself on the first visit, once per browser
-  useEffect(() => {
-    if (initialOpenId || initial.length === 0) return;
-    try {
-      if (localStorage.getItem(TOUR_KEY)) return;
-      localStorage.setItem(TOUR_KEY, "seen");
-    } catch {
-      return;
-    }
-    const timer = setTimeout(startTour, 600);
-    return () => clearTimeout(timer);
-    // Once, on the first render's list
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const exportRows = () =>
     actions.map((action) => ({
@@ -582,6 +573,7 @@ export function ActionBoard({
         onOpenChange={setAddOpen}
         onCreated={(action) => {
           setActions((list) => [...list, action]);
+          void recount();
           showTab(action.status);
           setSelectedId(action.id);
           setAnnouncement(t("added", { title: title(action) }));

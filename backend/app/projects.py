@@ -600,6 +600,8 @@ def report(db: Db, project: Project, language: Optional[str] = None, topic: Opti
         "nextRunAt": next_check(project.plan) if settings.weekly_runs and project.paid and prompts and run_id is None else None,
         # Why AI names others and not the client, per lost question of the check shown (`research`); null until researched
         "research": (full.run.research or {}).get("items") if full and full.run.research else None,
+        # The client's website as AI's crawlers read it and what to change (`website`, 2 Dec 2026); null until read
+        "website": full.run.website if full and full.run.website else None,
     }
 
 

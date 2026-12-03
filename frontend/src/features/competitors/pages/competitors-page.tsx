@@ -88,6 +88,7 @@ export default async function CompetitorsPage({ params, searchParams }: Props) {
             label: tCompetitors(leading ? "kpi.lead" : "kpi.gap"),
             hint: tCompetitors(leading ? "kpi.leadHint" : "kpi.gapHint"),
             value: gap === null ? null : String(gap),
+            tone: gap === null || gap === 0 ? "plain" : leading ? "better" : "worse",
             note: gap === null || !rival ? undefined : tCompetitors("kpi.points", { points: gap, name: rival.brand.name }),
           },
           {
@@ -95,6 +96,7 @@ export default async function CompetitorsPage({ params, searchParams }: Props) {
             label: tCompetitors("kpi.topics"),
             hint: tCompetitors("kpi.topicsHint"),
             value: String(topicsLed(rankings)),
+            tone: topicsLed(rankings) > 0 ? "better" : "plain",
             note: tCompetitors("kpi.topicsOf", { total: rankings.length }),
           },
           {
@@ -102,6 +104,7 @@ export default async function CompetitorsPage({ params, searchParams }: Props) {
             label: tCompetitors("kpi.without"),
             hint: tCompetitors("kpi.withoutHint"),
             value: String(withoutYou),
+            tone: withoutYou > 0 ? "worse" : "better",
             note: tCompetitors("kpi.withoutOf", { total: report.prompts.length }),
           },
         ]}

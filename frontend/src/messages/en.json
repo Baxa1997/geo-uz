@@ -8,6 +8,7 @@
     "error": "Something went wrong",
     "retry": "Try again",
     "logout": "Log out",
+    "loggingOut": "Logging out…",
     "home": "Seenova AI — home",
     "projects": "Seenova AI — your projects",
     "about": "What is this?",
@@ -104,8 +105,7 @@
       "searched": "searched the web in {searched} of {completed, plural, one {# answer} other {# answers}}",
       "notTracked": "Not checked yet",
       "notTrackedNames": {
-        "google_ai_overviews": "Google's AI Overviews",
-        "yandex": "Yandex"
+        "google_ai_overviews": "Google's AI Overviews"
       },
       "questions": "Questions",
       "buyerQuestions": "{count, plural, one {# buyer question} other {# buyer questions}}",
@@ -152,7 +152,8 @@
       "glossary": "Definitions",
       "appendix": "All questions and answers",
       "evidence": "Evidence: every answer in full",
-      "research": "Why AI names them, not you"
+      "research": "Why AI names them, not you",
+      "website": "Your website as AI sees it"
     },
     "summary": {
       "highlights": "This week’s highlights",
@@ -732,6 +733,14 @@
         "site_unreadable": "We couldn’t read your own website (its text appears only with JavaScript), so this page wasn’t compared with it."
       },
       "siteUnreadable": "We could read almost nothing on your website: its text appears only with JavaScript, which most AI crawlers don’t run either. So below are who AI named for each question and the page it cited, without a comparison. The fix for it is in the action plan."
+    },
+    "versus": {
+      "ahead": "You lead · {rival} {count}",
+      "level": "Level with {rival}",
+      "behind": "{rival} ahead · {count}"
+    },
+    "website": {
+      "lead": "Your website as AI's crawlers read it: without JavaScript, page by page. What AI looks for when it names a business like yours, whether your pages say it, and what to change first."
     }
   },
   "Headline": {
@@ -2520,7 +2529,7 @@
         },
         "engines": {
           "q": "Which AI assistants do you check?",
-          "a": "ChatGPT (OpenAI, with web search on) and Gemini (with Google Search), asked from your customer’s country: the closest we can get to the answer a customer sees. Google’s AI answers in Search and Yandex are coming soon."
+          "a": "ChatGPT (OpenAI, with web search on) and Gemini (with Google Search), asked from your customer’s country: the closest we can get to the answer a customer sees. Google’s AI answers in Search are coming soon."
         },
         "accuracy": {
           "q": "How accurate are the results?",
@@ -2615,20 +2624,18 @@
     "engines": {
       "kicker": "AI assistants",
       "title": "The AI assistants your customers ask",
-      "text": "We put every question to ChatGPT and Gemini, from your customer’s country and in their language, the way a customer would ask. Google’s AI answers in Search and Yandex come next.",
+      "text": "We put every question to ChatGPT and Gemini, from your customer’s country and in their language, the way a customer would ask. Google’s AI answers in Search come next.",
       "live": "Every check",
       "soon": "Soon",
       "names": {
         "chatgpt": "ChatGPT",
         "gemini": "Gemini",
-        "googleAi": "Google AI answers",
-        "yandex": "Yandex"
+        "googleAi": "Google AI answers"
       },
       "notes": {
         "chatgpt": "OpenAI, with web search on",
         "gemini": "Google, with Google Search",
-        "googleAi": "AI answers in Google Search",
-        "yandex": "AI answers in Yandex Search"
+        "googleAi": "AI answers in Google Search"
       },
       "figuresTitle": "Why these: where people in Uzbekistan ask",
       "figures": {
@@ -2867,7 +2874,9 @@
       "account": "General",
       "members": "Members",
       "plan": "Plan"
-    }
+    },
+    "actionsToDo": "{count} to do",
+    "website": "Your website"
   },
   "Settings": {
     "languageTitle": "Interface language",
@@ -3480,7 +3489,6 @@
     "soon": "soon",
     "chatgpt": "ChatGPT",
     "gemini": "Gemini",
-    "yandex": "Yandex",
     "ai": "AI",
     "google_aio": "Google AI Overview"
   },
@@ -4144,6 +4152,20 @@
       "decisions": {
         "title": "Highlights and decisions",
         "text": "What happened this week, and the three actions the report asks you to decide on first."
+      }
+    },
+    "website": {
+      "criteria": {
+        "title": "What AI looks for",
+        "text": "The reasons AI gave for naming businesses like yours, each with an answer's own words. Green: your site says it. Red: it doesn't, with text you can add."
+      },
+      "changes": {
+        "title": "What to change",
+        "text": "Every change, most effect first: access, content (GEO), then search basics (SEO), each with the pages it concerns."
+      },
+      "pages": {
+        "title": "Pages AI reads",
+        "text": "Each page as AI's crawlers read it, the ones AI cites first, with its problems."
       }
     }
   },
@@ -5032,9 +5054,18 @@
   },
   "Rerun": {
     "nextCheck": "Next check {date}",
-    "nextCheckHint": "When your plan asks your questions again. The date is in Tashkent time.",
+    "nextCheckHint": "{date}, 06:00 Tashkent time: when your plan asks your questions again.",
     "checkedOnce": "Checked once",
     "checkedOnceHint": "The free check runs once. With a plan, your questions are asked again every week. Click to see the plans.",
+    "nextInDays": "Next check in {days}d {hours}h",
+    "nextInHours": "Next check in {hours}h {minutes}m",
+    "nextInMinutes": "Next check in {minutes}m",
+    "nextNow": "Next check is starting",
+    "trialLeft": "Trial · {days, plural, one {# day} other {# days}} left",
+    "trialEnded": "Trial ended · choose a plan",
+    "trialHint": "Your free check ran once. With a plan, your questions are asked again every week and you get a report after each check. Click to see the plans.",
+    "paused": "Checks paused · see your plan",
+    "pausedHint": "Your plan isn't paid up, so your questions aren't asked again for now. Click to see the plan.",
     "button": "Rerun",
     "running": "Rerunning {answered}/{total}",
     "title": "Rerun questions now",
@@ -5062,5 +5093,150 @@
       "before": "Last check",
       "now": "Rerun"
     }
+  },
+  "Website": {
+    "title": "Your website",
+    "lead": "Your website as AI's crawlers read it: without JavaScript, page by page. What AI looks for when it names a business like yours, whether your pages say it, and what to change first.",
+    "notYet": "Not read yet: your website is read after each check, in a minute or two.",
+    "facts": {
+      "pages": "Pages read",
+      "readable": "Readable without JavaScript",
+      "cited": "Cited by AI",
+      "problems": "With problems",
+      "botsAllowed": "AI crawlers allowed",
+      "botsBlocked": "AI crawlers blocked",
+      "sitemap": "Sitemap: {count} addresses",
+      "noSitemap": "No sitemap",
+      "llms": "llms.txt found",
+      "noLlms": "No llms.txt",
+      "languages": "Pages by language"
+    },
+    "criteria": {
+      "title": "What AI looks for",
+      "text": "The reasons the assistants gave in this check's answers when they named a business like yours, each with an answer's own words, and whether your pages say it.",
+      "inAnswers": "{count, plural, one {in # answer} other {in # answers}}",
+      "namedFor": "Given for",
+      "quoteFrom": "{engine}, to “{question}”",
+      "yourSite": "Your site",
+      "stated": "Said on your site",
+      "missing": "Not found on the pages read",
+      "unread": "Your pages couldn't be read",
+      "toAdd": "Text to add",
+      "onPage": "on {page}",
+      "newPage": "on a new page",
+      "blanks": "Fill each [ ] with your own facts before you publish it.",
+      "summary": "AI gave {total, plural, one {# reason} other {# reasons}} for naming businesses like yours; your pages say {stated} of them.",
+      "none": "The answers named businesses without saying why, so there is no reason to quote.",
+      "failed": "What AI looks for couldn't be read this time. It is read again after the next check.",
+      "skipped": "What AI looks for is read in a live check; this check was replayed."
+    },
+    "changes": {
+      "title": "What to change, most effect first",
+      "text": "First what stops AI reading your site, then the reasons AI gives that your site doesn't say, then the basics search engines and AI read on every page.",
+      "none": "Nothing to change was found on the pages read.",
+      "impact": {
+        "high": "High effect",
+        "medium": "Medium effect",
+        "low": "Low effect"
+      },
+      "kind": {
+        "technical": "Access",
+        "content": "Content (GEO)",
+        "seo": "Search basics (SEO)"
+      },
+      "pages": "Pages:",
+      "more": "and {count} more",
+      "items": {
+        "bots_blocked": {
+          "title": "Let AI's crawlers read your site",
+          "text": "Your robots.txt shuts out AI's crawlers (such as GPTBot or Google-Extended), so the assistants can't read your pages. Remove the Disallow rule for them."
+        },
+        "js_only": {
+          "title": "Make your text readable without JavaScript",
+          "text": "Your pages show their text only after JavaScript runs. Most AI crawlers don't run it, so they see empty pages. Have the text rendered on the server, or publish a static version."
+        },
+        "unreachable": {
+          "title": "Fix the pages that don't open",
+          "text": "These pages answer with an error, so neither AI nor search engines can read them. Fix them, or redirect them to a page that works."
+        },
+        "noindex": {
+          "title": "Let your important pages be indexed",
+          "text": "These pages ask search engines not to index them (noindex), so they stay out of the results AI search relies on. Remove noindex wherever the page should be found."
+        },
+        "thin": {
+          "title": "Give these pages real text",
+          "text": "These pages have almost no text a crawler can read. Add a few paragraphs in plain words on what the page offers."
+        },
+        "criterion": {
+          "title": "Say “{criterion}” on your site",
+          "text": "AI gives this reason {answers, plural, one {in # answer} other {in # answers}} when it names other businesses, and your pages don't say it."
+        },
+        "no_prices": {
+          "title": "Show your prices as text",
+          "text": "No price was found in the text of the pages read. Buyers ask AI how much things cost; with prices written as text, AI can quote yours."
+        },
+        "no_sitemap": {
+          "title": "Add a sitemap",
+          "text": "A sitemap (sitemap.xml) lists every page of your site, so search engines and AI find all of them."
+        },
+        "no_title": {
+          "title": "Give each page a title",
+          "text": "These pages have no title, the first thing search engines and AI read."
+        },
+        "weak_title": {
+          "title": "Write clearer page titles",
+          "text": "These titles are too short or too long. Aim for 15 to 70 characters that say what the page offers, and where."
+        },
+        "no_description": {
+          "title": "Add a description to each page",
+          "text": "These pages have no meta description: the sentence or two search results show under the title."
+        },
+        "short_description": {
+          "title": "Write fuller descriptions",
+          "text": "These descriptions are under 50 characters. Write one or two sentences, about 150 characters, on what the page offers."
+        },
+        "no_h1": {
+          "title": "Give each page a main heading",
+          "text": "These pages have no H1 heading, which tells crawlers what the page is about."
+        },
+        "duplicate_title": {
+          "title": "Give each page its own title",
+          "text": "These pages share a title, so search engines and AI can't tell them apart."
+        },
+        "no_schema": {
+          "title": "Add structured data",
+          "text": "These pages have no structured data (schema.org JSON-LD), which gives search engines and AI your business's name, address, hours and prices in a form they read directly."
+        },
+        "no_llms_txt": {
+          "title": "Add an llms.txt file",
+          "text": "Some AI tools read /llms.txt for a short guide to your site. Optional, and quick to add."
+        }
+      }
+    },
+    "pages": {
+      "title": "Pages AI reads",
+      "text": "Each page as a crawler that runs no JavaScript reads it. The pages AI cites come first, then the home page and the pages with your facts (prices, services, contacts).",
+      "page": "Page",
+      "language": "Language",
+      "words": "Words",
+      "cited": "Cited by AI",
+      "problems": "Problems",
+      "ok": "No problem found",
+      "more": "{count, plural, one {# more page} other {# more pages}}",
+      "printMore": "{count, plural, one {# more page is} other {# more pages are}} listed on the Your website page in the app."
+    },
+    "issues": {
+      "unreachable": "Doesn't open",
+      "noindex": "noindex",
+      "thin": "Almost no text",
+      "no_title": "No title",
+      "weak_title": "Weak title",
+      "no_description": "No description",
+      "short_description": "Short description",
+      "no_h1": "No H1",
+      "duplicate_title": "Same title as another page",
+      "no_schema": "No structured data"
+    },
+    "automated": "Found automatically: the pages read by our crawler, the reasons read from the answers by AI and checked word for word against the answers and your pages. Not yet reviewed by a person."
   }
 }

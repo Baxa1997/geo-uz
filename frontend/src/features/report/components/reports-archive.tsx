@@ -154,7 +154,8 @@ export function ReportsArchive({
                   </td>
                   <td>
                     <span className="flex flex-col gap-0.5">
-                      <span className="text-base font-semibold tabular-nums">
+                      {/* The client's count in its color, red at 0 when others were named (2 Dec 2026) */}
+                      <span className={cn("text-base font-bold tabular-nums", row.point.named > 0 ? "text-you" : row.leaders.length > 0 ? "text-worse" : "text-muted-foreground")}>
                         {row.point.named}/{row.point.answers}
                         <span className="sr-only"> {t("namedOf", { named: row.point.named, answers: row.point.answers })}</span>
                       </span>

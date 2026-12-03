@@ -37,6 +37,8 @@ export const IconAnswers = icon("IconAnswers", <><path d={BUBBLE} /><path d="M7.
 export const IconCompetitors = icon("IconCompetitors", <><path d="M3 20h18M4.5 20v-5.5h5V20M9.5 20V10h5v10M14.5 20v-7.5h5V20" />{dot(12, 5.5)}</>);
 /** Sources: the web the answers are drawn from. */
 export const IconSources = icon("IconSources", <><circle cx="12" cy="12" r="8.75" /><path d="M3.25 12h17.5M12 3.25c3 3 3 14.5 0 17.5M12 3.25c-3 3-3 14.5 0 17.5" /></>);
+/** Your website: a page in a browser window, with you on it. */
+export const IconWebsite = icon("IconWebsite", <><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 8.5h18M7 12.5h6.5M7 16h4" />{dot(16.5, 14.5)}</>);
 /** Wrong facts: a statement crossed out. */
 export const IconWrongFacts = icon("IconWrongFacts", <><path d={BUBBLE} /><path d="m9.75 8.5 4.5 4.5M14.25 8.5l-4.5 4.5" /></>);
 /** Actions: a list of work, two done and one to do. */

@@ -194,7 +194,7 @@ words. In order (`SECTION` in marketing/constants, `pages/landing-page.tsx`):
    its dashboard; a visitor already logged in goes through `/dashboard?start=check`, which opens the first check
    for an account without a project.
 2. **Assistants** (`Engines`): ChatGPT and Gemini "every check" (Gemini read "soon" while it was paused, 21–23 Nov
-   2026), Google's AI answers and Yandex "soon", then why
+   2026), Google's AI answers "soon" (Yandex left the page on 2 Dec 2026, the user's "for now remove the Yandex"), then why
    these, three StatCounter figures for Uzbekistan with their month (`MARKET_FIGURES`: update the numbers and
    the month in messages together).
 3. **How it works**: three numbered steps and the button.
@@ -387,7 +387,10 @@ same"), through `Page` (shared/components/page.tsx):
 1. **The bar**: where the page is, as a breadcrumb in plain weight ("Manbalar › Saytlar › 2gis.uz"; `crumbs`
    are the pages above, the last part is the page's h1), the engine switcher on the right, then on every page of a
    project `CheckStatus` (30 Nov 2026, the user: "rerun or time for next run is not showing up"): the next check's date
-   for a paid project (`Project.nextCheckAt`), else "Checked once" linking to the plans, and **Rerun**, which opens a
+   for a paid project (`Project.nextCheckAt`), since 2 Dec 2026 as the time left ("Next check in 3d 4h", counted to the
+   minute in the browser, the date on hover); else, linking to the plans, a trial's days left ("Trial · 5 days left"),
+   "Trial ended · choose a plan", or "Checks paused" for an unpaid or cancelled plan; and **Rerun** (the navy `brand`
+   button since 2 Dec 2026, apart from the workspace's black ones), which opens a
    window to pick up to 10 questions (`RerunState.max`) asked again now, Pro and Enterprise once a day (a trial or
    Standard sees what Pro offers and the plans). The open project comes from the workspace (`useCurrentProject`); the
    rerun's state is `useRerun`, read again every 5 s while one runs. The Overview shows the newest rerun beside the
@@ -431,9 +434,10 @@ Two separate folders, one git repository:
   icons replaced: see "Our look"),
   TanStack Query for data fetching, next-intl for uz/ru/en. Charts are our own (`LinePlot`, `BarRows`):
   `recharts` is still in package.json but nothing imports it since the report's rewrite (Oct 8).
-- `backend/app/`: Python (3.9 on this computer), FastAPI, SQLAlchemy 2.0, SQLite here and Supabase's Postgres
-  on the server, in a plain `.venv`. No Alembic, tests or queue yet: tables are made at start, a first run is a
-  thread. Supabase also does the login; the service runs on a server at Contabo (the user's choices, 14 Nov).
+- `backend/app/`: Python (3.9 on this computer), FastAPI, SQLAlchemy 2.0, SQLite here and the server's own Postgres
+  there (since 30 Nov 2026; Supabase's in Mumbai before), in a plain `.venv`. No Alembic: tables are made at start, a
+  first run is a thread; tests in `backend/tests/` (since 21 Nov), the free checks' queue since 22 Nov. The backend sends
+  the login code itself; the service runs on a server at Contabo (the user's choices, 14 and 15 Nov).
 - API contract: once the backend exists, FastAPI generates OpenAPI and the frontend
   generates its types with `openapi-typescript` (`npm run gen:api`).
   Until then, types are hand-written in `frontend/src/shared/types/api.ts` from the contract below.
@@ -471,8 +475,11 @@ frontend/src/
                           #   "/#section", never prefetched); see "Keeping the landing page fast"
     auth/                 # login screen (auth-layout + auth-panel): an email, then the code sent to it; where to go after login,
                           #   by a full page load since 30 Nov 2026 (`hardNavigate`; logging out too): the user saw the
-                          #   projects list empty or wrong right after login, and nothing kept for the account before may show
-    workspace/            # shell: sidebar by task in sections (collapsible) with a "start here" checklist at its foot; its
+                          #   projects list empty or wrong right after login, and nothing kept for the account before may show.
+                          #   Logging out shows "Logging out…" until the login page loads (`LoggingOut`, 2 Dec 2026)
+    workspace/            # shell: sidebar by task in sections (collapsible; Actions with a red count of the actions to do
+                          #   since 2 Dec 2026, `useActionsToDo`, refreshed by Harakatlar's changes) with a "start here"
+                          #   checklist at its foot; its
                           #   logo opens the projects list (30 Nov 2026: it opened the public home page, which says "Log in")
                           #   (progress kept in the browser), project card, account, help sheet, placeholder (Reports),
                           #   the Seenova AI assistant panel (design only, opened from a page, e.g. "Analyze" in Answers)
@@ -548,6 +555,12 @@ frontend/src/
                           #   to tick, the pages AI reads, the questions it should move, the expected effect or fix →
                           #   proof; at the bottom Decline / Accept, then Cancel / Done. Every change shows a toast
                           #   with a link to its tab (ActionToast). Changes show at once and go back if saving fails
+    website/              # Your website (2 Dec 2026, the user's point 9): /projects/[id]/website, under Improve in the
+                          #   sidebar; the shared `WebsiteAudit` (shared/components/website-audit.tsx) in the app's look:
+                          #   the site's counts and switches, what AI looks for (each reason with an answer's words, the
+                          #   client's page and words, or the section to add), what to change ranked, the pages AI reads.
+                          #   The report's section 7 is the same block in the paper look. No filters, no switcher: it is
+                          #   the latest full check's (`Report.website`, backend/app/website.py)
     dashboard/            # project list
     projects/             # project setup. The first check (FirstRunFlow: FirstRunSetup's four steps with
                           #   CompetitorRows and QuestionList, FirstRunProgress's navy screen, FirstRunLive while it
@@ -918,6 +931,13 @@ from the check's data object (`WaveMetrics`), each with what it is counted over 
   answers' beginnings on paper. With several runs (0.6) each answer says "run 2 of 3", and on paper only the
   questions where the client or a tracked competitor is named print in full, the others by their beginning (whole
   on the screen and in the CSV).
+- colors (2 Dec 2026, the user: "some facts and numbers are not colored and not visible"; they chose "yours in the brand
+  color, better or worse in green or red"): the client's own counts in its color (`text-you`), red at 0 where a
+  competitor is named; a count compared with the strongest competitor's on the same count green, red or plain, with a
+  tag where it helps ("Rival ahead · 4/10", `VersusTag`, `features/report/components/versus.tsx`); questions
+  competitors hold and the names AI chose instead in red, the client's in green. A comparison computed from the data
+  object, never a grade: the areas still have no status (21 Nov 2026). In the app the KPI strip's numbers take the
+  client's color, or green and red where the number is good or bad news (`Kpi.tone`).
 - the Free Snapshot (Phase 0 item 0.8): `/[locale]/snapshot/[firstRunId]` (`features/report/pages/snapshot-page.tsx`,
   `components/snapshot.tsx`; public, like the report's link): what was asked and the single-run note, who holds each
   question, who appeared (every tracked brand first, then the others named most, marked "unverified"), the top
@@ -1189,11 +1209,9 @@ beside it, its pointer on the section, says what the section shows and what to d
 Back, Next). The bubble goes under the section, else over it, else beside it, and follows it when the page
 scrolls. Hint bubbles stay hidden while a tour is open.
 
-- The tour starts by itself on the first visit to a page, once per account on any device (since 23 Nov 2026, the
-  user: "must not show anywhere even in different devices"): the account keeps the tours it has seen
-  (`User.seenTours`, `POST /auth/me/tours`, `useTourMemory` in the workspace), marked the moment one starts by
-  itself; the browser's `localStorage` `geo-tour:<page>` stays as a second memory, and one seen there before is
-  passed to the account. Not while a window is open; the book button at the end of the page's top bar shows it again.
+- A tour opens only from the book button at the end of the page's top bar (since 2 Dec 2026, the user: "make the Touring
+  not show the user, just leave the touring book at the top"). From 10 Oct it started by itself on a page's first visit,
+  and from 23 Nov once per account (`User.seenTours`, which the backend still keeps, unused).
 - A page names its tour with `Page`'s `tour` prop. The steps are the page's entries in `messages/Tours`, in
   their order (keep it the page's order, top to bottom); each points at the element marked with
   `data-tour="<key>"`. Frame whole sections, as Peec does: a card, a strip of numbers, a table's tools or its

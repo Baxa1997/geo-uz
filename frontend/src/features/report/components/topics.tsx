@@ -157,14 +157,17 @@ function GroupTable({
             <td>
               <span className="flex items-center gap-2.5">
                 <PercentBar value={share(row)} className={bar} />
-                <span className="font-semibold whitespace-nowrap tabular-nums">{t("ofAnswers", { named: row.named, answers: row.answers })}</span>
+                {/* Yours in your color, red at 0 where competitors are named: the color says it even before a topic has its standing */}
+                <span className={cn("font-bold whitespace-nowrap tabular-nums", row.named > 0 ? (row.named < row.rivals.value ? "text-worse" : "text-you") : row.rivals.value > 0 ? "text-worse" : "text-muted-foreground")}>
+                  {t("ofAnswers", { named: row.named, answers: row.answers })}
+                </span>
                 <Share k={row.named} n={row.answers} text={words.percent(row.named, row.answers)} className="hidden text-xs text-muted-foreground @3xl:inline" />
               </span>
             </td>
             <td className="hidden @lg:table-cell">
               {row.rivals.ids.length > 0 ? (
                 <span className="flex items-baseline gap-2">
-                  <span className="whitespace-nowrap tabular-nums">{t("ofAnswers", { named: row.rivals.value, answers: row.answers })}</span>
+                  <span className={cn("whitespace-nowrap tabular-nums", row.rivals.value > row.named && "font-semibold text-worse")}>{t("ofAnswers", { named: row.rivals.value, answers: row.answers })}</span>
                   <span className="min-w-0 text-xs text-pretty text-muted-foreground">{rivals}</span>
                 </span>
               ) : (

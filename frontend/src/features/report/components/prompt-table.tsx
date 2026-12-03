@@ -79,7 +79,7 @@ export function PromptTable({ results, brands, youId }: { results: PromptResult[
                   <span
                     className={cn(
                       "mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold tabular-nums",
-                      youCount > 0 ? "bg-you-soft ring-1 ring-you/40" : "bg-muted text-muted-foreground",
+                      youCount > 0 ? "bg-you-soft text-you ring-1 ring-you/40" : named.length > 0 ? "bg-worse/10 text-worse ring-1 ring-worse/30" : "bg-muted text-muted-foreground",
                     )}
                   >
                     {youCount}/{result.answers.length}

@@ -19,6 +19,9 @@ The website's audit and the actions (23 Nov 2026: the SEO audit's checks came af
     python -m app.admin research <project id>                why AI names others and not the client, on the latest check
                                                              (report spec §4.5; the reading model, a few cents), then the
                                                              actions brought in line and the briefs written
+    python -m app.admin website <project id>                 the website read as AI's crawlers read it, what AI looks for in
+                                                             the field and what to change, on the latest check (2 Dec 2026;
+                                                             the reading model, a few cents)
     python -m app.admin briefs <project id>                  every page to write given its brief, not five as a check
                                                              does (24 Nov 2026; the writing model, about a cent a page)
 
@@ -41,7 +44,7 @@ from typing import Any, Optional
 
 from sqlalchemy import delete, select
 
-from . import cache, domains, firstrun, fixes, projects, research, superadmin
+from . import cache, domains, firstrun, fixes, projects, research, superadmin, website
 from .db import Action, Brand, LimitHit, Project, Run, SessionLocal, User, create_tables
 from .projects import PLAN_LIMITS
 
@@ -156,6 +159,17 @@ def main(arguments: list) -> None:
             cache.touch(project_id)
             statuses = ", ".join(f"{status} {sum(item['status'] == status for item in kept['items'])}" for status in ("compared", "no_page", "unreadable", "failed"))
             print(f"{project_id}: {len(kept['items'])} questions researched ({statuses}), ${kept['cost']:.4f}")
+        elif arguments[:1] == ["website"] and len(arguments) == 2:
+            project = db.get(Project, arguments[1])
+            run = _latest(db, project) if project else None
+            if run is None:
+                sys.exit("No such project, or no check yet")
+            project_id, run_id = project.id, run.id
+            db.commit()
+            kept = website.analyse(project_id, run_id)
+            if kept is None:
+                sys.exit("The website wasn't read: see the lines above")
+            print(f"{project_id}: {len(kept['pages'])} pages, {len(kept['criteria'])} criteria ({kept['criteriaStatus']}), {len(kept['changes'])} changes, ${kept['cost']:.4f}")
         elif arguments[:1] == ["briefs"] and len(arguments) == 2:
             project = db.get(Project, arguments[1])
             if project is None:

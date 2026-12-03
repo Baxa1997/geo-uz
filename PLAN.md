@@ -168,6 +168,7 @@ The "what to do" half: the part that keeps a small business paying.
 | Risks and opportunities | The report's register | written from the numbers in the frontend | yes, in a real project's report; since 21 Nov each entry names the answers it stands on |
 | Free Snapshot and Telegram digest | The free first check on one page (`/snapshot/<first check>`); six lines for Telegram in Hisobotlar, on the snapshot and in the report's email | `metrics.shelf`, `metrics.providers`, `app/digest.py` | yes, since 21 Nov (Phase 0 item 0.8); no Telegram bot: copied by hand |
 | Top finding and evidence | One buyer question with its answers; every answer in full, numbered, in the report and the PDF, and as a CSV | `metrics.top_finding`; the data object's answers | yes, since 21 Nov (Phase 0 item 0.5) |
+| The website as AI reads it | Every page without JavaScript (up to 40), what AI looks for in the field and whether the site says it, what to change ranked | `app/website.py`: the pages by rule, the reasons by the reading model, every quote checked in code | built 2–3 Dec 2026, waiting for the user's look; the reasons not yet tried with a real model |
 | Recommended actions | Fixes with impact, steps, questions and proof | rules over the answers and sites | yes, from the first check; a page's brief first ran in the live check of 16 Nov |
 
 ## Decisions the user owes
@@ -180,7 +181,7 @@ The "what to do" half: the part that keeps a small business paying.
 | The product's name and domain | The name is Seenova AI (17 Nov) and the logo two rounds (18 Nov). The site's address is the user's domain, https://www.seenovai.com (public since 23 Nov); a sender on it for the emails is still owed | Stage 5 |
 | Vercel's own login | Settled 23 Nov: the site is public at its own domain (www.seenovai.com), which Vercel's login doesn't cover, and the server's links use it | — |
 | Pilots or self-serve first | Whether to sell hand-made reports while the platform is built | any time |
-| Where personal data is stored | Supabase's database is in Mumbai, and stays there: the user chose a new project in Frankfurt on 17 Nov and dropped it on 23 Nov ("no need for this one"). The lawyer's answer is still owed | Stage 5 |
+| Where personal data is stored | On the Contabo server in Germany since 30 Nov 2026 (Supabase's database in Mumbai before; its copy left as it was until the user deletes it). The lawyer's answer is still owed: Uzbekistan's law asks for its citizens' data to be kept in Uzbekistan | Stage 5 |
 
 ## What can go wrong
 

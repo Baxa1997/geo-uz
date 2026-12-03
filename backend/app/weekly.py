@@ -34,7 +34,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from sqlalchemy import select
 
-from . import alerts, billing, delivery, domains, engines, firstrun, fixes, places, research, slots
+from . import alerts, billing, delivery, domains, engines, firstrun, fixes, places, research, slots, website
 from .config import settings
 from .db import Answer, Brand, Citation, Mention, Project, Prompt, Run, SessionLocal, create_tables, now
 from .engines import web
@@ -158,6 +158,8 @@ def check(project_id: str, runs: Optional[int] = None) -> Optional[str]:
                 # Why AI names others and not the client, before the actions, which take their missing facts from it
                 if not settings.first_run_replay:
                     research.research(project_id, run_id)
+                # The website read again and checked against what AI looks for (2 Dec 2026)
+                website.analyse(project_id, run_id)
                 db.expire_all()
                 project = db.get(Project, project_id)
                 fixes.sync(db, project)

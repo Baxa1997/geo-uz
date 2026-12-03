@@ -2,6 +2,7 @@
 
 import { SignOutIcon as LogOut } from "@phosphor-icons/react/dist/ssr/SignOut";
 import { useTranslations } from "next-intl";
+import { LoggingOut } from "@/shared/components/logout-button";
 import { useLogout } from "@/shared/hooks/use-logout";
 import { cn } from "@/shared/helpers/utils";
 import type { User } from "@/shared/types/api";
@@ -33,6 +34,7 @@ export function AccountBlock({ user, collapsed }: { user: User; collapsed: boole
       >
         <LogOut aria-hidden className="size-4" />
       </button>
+      <LoggingOut shown={logout.isPending || logout.isSuccess} />
     </div>
   );
 }

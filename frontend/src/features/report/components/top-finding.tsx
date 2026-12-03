@@ -2,6 +2,7 @@ import { CaretDownIcon as ChevronDown } from "@phosphor-icons/react/dist/ssr/Car
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { isEngineKey, TIME_ZONE } from "@/shared/constants";
 import { formatLongDate } from "@/shared/helpers/dates";
+import { cn } from "@/shared/helpers/utils";
 import { useCountWords } from "@/shared/hooks/use-count-words";
 import type { Brand, WaveResponse } from "@/shared/types/api";
 import { sectionNumber } from "../constants";
@@ -77,7 +78,8 @@ export function TopFinding({
               {t("meta", { lang: (prompt?.lang ?? "").toUpperCase(), answers: found.of })}
             </span>
           </p>
-          <p className="text-sm text-pretty">{who}</p>
+          {/* Lost in red, won in green (2 Dec 2026, the user: "numbers are not colored and not visible") */}
+          <p className={cn("text-sm font-semibold text-pretty", found.kind === "competitor" ? "text-worse" : found.kind === "client" ? "text-better" : "text-foreground")}>{who}</p>
         </div>
         <ul className="flex flex-col gap-2">
           {answers.map((answer) => (

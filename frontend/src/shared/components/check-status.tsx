@@ -6,7 +6,7 @@ import { CalendarCheckIcon as Calendar } from "@phosphor-icons/react/dist/ssr/Ca
 import { CircleNotchIcon as Spinner } from "@phosphor-icons/react/dist/ssr/CircleNotch";
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Hint } from "@/shared/components/hint";
 import { Modal } from "@/shared/components/modal";
 import { Button, buttonVariants } from "@/shared/components/ui/button";
@@ -14,6 +14,7 @@ import { Link } from "@/i18n/navigation";
 import { ApiError, api } from "@/shared/api/client";
 import { queryKeys } from "@/shared/api/query-keys";
 import { ENGINES, TIME_ZONE, type EngineKey } from "@/shared/constants";
+import { trialDaysLeft } from "@/shared/helpers/billing";
 import { formatWeekdayDate } from "@/shared/helpers/dates";
 import { isTracked } from "@/shared/helpers/prompts";
 import { cn } from "@/shared/helpers/utils";
@@ -40,26 +41,38 @@ function ProjectCheckStatus({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
   const running = state?.rerun?.status === "running" || state?.rerun?.status === "analyzing";
 
+  const status = project.billing.status;
+  // Not checked again by itself: why, with the way to the plans (the user, 2 Dec 2026: a trial shows its days left)
+  const idle =
+    status === "trial"
+      ? { label: t("trialLeft", { days: trialDaysLeft(project.billing) }), hint: t("trialHint") }
+      : status === "trial_ended"
+        ? { label: t("trialEnded"), hint: t("trialHint") }
+        : status === "unpaid" || status === "canceled"
+          ? { label: t("paused"), hint: t("pausedHint") }
+          : { label: t("checkedOnce"), hint: t("checkedOnceHint") };
+
   return (
     <div className="flex items-center gap-2">
       {project.nextCheckAt ? (
-        <Hint text={t("nextCheckHint")} className="hidden md:inline-flex">
-          <span className="flex items-center gap-1.5 text-sm text-muted-foreground">
+        <Hint text={t("nextCheckHint", { date: formatWeekdayDate(project.nextCheckAt, locale, timeZone) })} className="hidden md:inline-flex">
+          <span className="flex items-center gap-1.5 text-sm text-muted-foreground tabular-nums">
             <Calendar aria-hidden className="size-4 shrink-0" />
-            {t("nextCheck", { date: formatWeekdayDate(project.nextCheckAt, locale, timeZone) })}
+            <NextCheckIn at={project.nextCheckAt} />
           </span>
         </Hint>
       ) : (
-        <Hint text={t("checkedOnceHint")} className="hidden md:inline-flex">
+        <Hint text={idle.hint} className="hidden md:inline-flex">
           {(describedBy) => (
             <Link aria-describedby={describedBy} href={`/projects/${project.id}/settings/plan`} className="flex items-center gap-1.5 rounded-md px-1 text-sm text-muted-foreground hover:text-foreground">
               <Calendar aria-hidden className="size-4 shrink-0" />
-              {t("checkedOnce")}
+              {idle.label}
             </Link>
           )}
         </Hint>
       )}
-      <Button variant="outline" size="sm" onClick={() => setOpen(true)} disabled={!state}>
+      {/* Navy, the brand's color, apart from the workspace's black buttons (the user's choice, 2 Dec 2026) */}
+      <Button variant="brand" size="sm" onClick={() => setOpen(true)} disabled={!state}>
         {running ? <Spinner aria-hidden className="animate-spin" data-icon="inline-start" /> : <Rerun aria-hidden data-icon="inline-start" />}
         {running && state?.rerun ? t("running", { answered: state.rerun.answered, total: state.rerun.total }) : t("button")}
       </Button>
@@ -163,4 +176,30 @@ function RerunDialog({ project, state, onClose }: { project: Project; state: Rer
       </div>
     </Modal>
   );
+}
+
+const MINUTE = 60_000;
+const subscribeMinutes = (tick: () => void) => {
+  const timer = setInterval(tick, MINUTE);
+  return () => clearInterval(timer);
+};
+const currentMinute = () => Math.floor(Date.now() / MINUTE);
+
+/**
+ * The time left until the next check, to the minute (the user, 2 Dec 2026: "instead of Checked once there must be time
+ * left for the next run"). Counted in the browser only: the server's render and the first one in the browser show the
+ * date, so the two never differ.
+ */
+function NextCheckIn({ at }: { at: string }) {
+  const t = useTranslations("Rerun");
+  const locale = useLocale();
+  const timeZone = useTimeZone() ?? TIME_ZONE;
+  const minute = useSyncExternalStore(subscribeMinutes, currentMinute, () => null);
+  if (minute === null) return <>{t("nextCheck", { date: formatWeekdayDate(at, locale, timeZone) })}</>;
+  const left = Math.ceil((Date.parse(at) - minute * MINUTE) / MINUTE);
+  if (left <= 0) return <>{t("nextNow")}</>;
+  const days = Math.floor(left / 1440);
+  const hours = Math.floor((left % 1440) / 60);
+  const minutes = left % 60;
+  return <>{days > 0 ? t("nextInDays", { days, hours }) : hours > 0 ? t("nextInHours", { hours, minutes }) : t("nextInMinutes", { minutes })}</>;
 }

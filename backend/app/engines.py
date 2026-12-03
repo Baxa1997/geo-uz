@@ -308,10 +308,11 @@ def _structured(model: str, instructions: str, content: str, name: str, schema: 
     return answer, llm.cost_of(response)["usd"] or 0.0
 
 
-def read(instructions: str, content: str, name: str, schema: Dict[str, Any]) -> Any:
+def read(instructions: str, content: str, name: str, schema: Dict[str, Any], seconds: int = READ_SECONDS) -> Any:
     """Has the reading model answer in a JSON schema (who an answer names, which spellings are one business,
-    which statements are wrong). Returns the answer and what the call cost."""
-    return _structured(settings.read_model, instructions, content, name, schema, READ_SECONDS)
+    which statements are wrong). Returns the answer and what the call cost. `seconds`: longer for a call that reads a
+    whole website (`website`, 2 Dec 2026)."""
+    return _structured(settings.read_model, instructions, content, name, schema, seconds)
 
 
 def write(instructions: str, content: str, name: str, schema: Dict[str, Any]) -> Any:

@@ -43,7 +43,7 @@ const LIMITS: { key: "prompts" | "brands" | "competitors"; icon: AppIcon }[] = [
  * title with Monthly / Yearly on the right, then the plans and Managed GEO four in a row, two by two on a
  * narrower panel. Each card: the name in gray, the price large, its numbers with their marks, the button
  * (the current plan's cancels it, the others switch to them, Managed GEO talks to us), the assistants it
- * asks (ChatGPT with web search; Gemini and Yandex "soon", locked) and what it includes, ✓ or a dash.
+ * asks (ChatGPT and Gemini; Google's AI Overview "soon", locked) and what it includes, ✓ or a dash.
  * Since 22 Nov 2026 Standard and Pro are paid through Stripe (`billing.online`): "Choose" opens Stripe's checkout, and
  * the plan paid for opens Stripe's billing page (change plan, card, cancel). Enterprise, Managed GEO, and every plan
  * when Stripe isn't set up, send us a request after a "sure?", as before.

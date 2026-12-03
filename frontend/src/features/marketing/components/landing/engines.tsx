@@ -21,7 +21,7 @@ export function Engines() {
     <Section id={SECTION.engines} labelledBy="engines-title">
       <SectionHead id="engines-title" kicker={t("kicker")} title={t("title")} text={t("text")} />
 
-      <ul data-reveal className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <ul data-reveal className="grid gap-3 sm:grid-cols-3">
         {ENGINE_TILES.map(({ key, live, icon: Icon }) => (
           <li key={key} className="min-w-0">
             <Panel className={cn("flex h-full flex-col gap-4 p-4 sm:p-6", !live && "bg-background/60")}>
