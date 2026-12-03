@@ -91,7 +91,7 @@ export const NAV: ({ key: "product"; items: NavItem[] } | { key: "how" | "pricin
 export const ENGINE_TILES: { key: "chatgpt" | "gemini" | "googleAi"; live: boolean; icon: AppIcon }[] = [
   { key: "chatgpt", live: true, icon: Bot },
   { key: "gemini", live: true, icon: Sparkles },
-  { key: "googleAi", live: false, icon: Browser },
+  { key: "googleAi", live: true, icon: Browser },
 ];
 
 /**

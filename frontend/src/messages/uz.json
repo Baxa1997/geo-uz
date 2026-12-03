@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Seenova AI — AI javoblarida brendingiz koʻrinishi",
-    "description": "ChatGPT va Gemini mijozlaringiz savollariga javob berganda brendingizni qanchalik koʻp tilga olishini oʻlchang."
+    "description": "ChatGPT, Gemini va Google AI Overview mijozlaringiz savollariga javob berganda brendingizni qanchalik koʻp tilga olishini oʻlchang."
   },
   "Common": {
     "loading": "Yuklanmoqda…",
@@ -549,7 +549,7 @@
       "leaderNamed": "{total} tadan {count}",
       "youLead": "siz",
       "nobody": "Hech kim tilga olinmagan",
-      "notYet": "Google qidiruvidagi AI javoblari (AI Overview) hali tekshirilmaydi: tez orada.",
+      "notYet": "Bu tekshiruvda Google AI Overview soʻralmagan: u 2026-yil 3-dekabrdan boshlab soʻraladi.",
       "knowsTitle": "B. Har biri {brand} haqida nimani biladi",
       "notAsked": "Bu tekshiruvda yordamchilardan biznesingiz haqida nomi bilan soʻralmagan. Brend savollarini Sozlamalarda qoʻshing.",
       "asked": "soʻralgan: «{question}»",
@@ -2307,7 +2307,7 @@
   },
   "Landing": {
     "metaTitle": "AI mijozlaringizga kimni tavsiya qiladi? — Seenova AI",
-    "metaDescription": "Mijozlaringiz ChatGPT va Gemini’ga beradigan savollarni tekshiramiz, sizni raqobatchilar bilan solishtiramiz va nimani tuzatish kerakligini koʻrsatamiz. Birinchi tekshiruv bepul.",
+    "metaDescription": "Mijozlaringiz ChatGPT, Gemini va Google AI Overview’ga beradigan savollarni tekshiramiz, sizni raqobatchilar bilan solishtiramiz va nimani tuzatish kerakligini koʻrsatamiz. Birinchi tekshiruv bepul.",
     "siteLabel": "Sayt manzili",
     "sitePlaceholder": "saytingiz.uz",
     "submit": "Bepul tekshirish",
@@ -2358,10 +2358,10 @@
     },
     "hero": {
       "badge": "Jonli",
-      "news": "Gemini kuzatuvi qoʻshildi",
+      "news": "Google AI Overview kuzatuvi qoʻshildi",
       "title": "Brendingiz AI javoblarida",
       "titleMuted": "qanday koʻrinadi?",
-      "subtitle": "Saytingizni kiriting va ChatGPT hamda Gemini sizni qanday koʻrishini bilib oling: <visibility>Tilga olinish</visibility>, <position>Oʻrni</position>, <sources>Manbalar</sources> va nimani tuzatish kerakligi.",
+      "subtitle": "Saytingizni kiriting va ChatGPT, Gemini hamda Google AI sizni qanday koʻrishini bilib oling: <visibility>Tilga olinish</visibility>, <position>Oʻrni</position>, <sources>Manbalar</sources> va nimani tuzatish kerakligi.",
       "demo": "Demo soʻrash",
       "micro": "Bepul · Email orqali kirasiz · Natija taxminan 5 daqiqada"
     },
@@ -2429,7 +2429,7 @@
           "for": "Qayerda turganingizni koʻrish uchun",
           "cta": "Bepul tekshirish",
           "f1": "15 ta savol, bir marta",
-          "f2": "ChatGPT va Gemini",
+          "f2": "ChatGPT, Gemini va Google AI Overview",
           "f3": "Siz va 5 tagacha raqobatchi",
           "f4": "Email orqali kirish, karta kerak emas"
         },
@@ -2438,7 +2438,7 @@
           "for": "Kichik biznes uchun",
           "cta": "Boshlash",
           "f1": "Har hafta 25 ta savol",
-          "f2": "ChatGPT va Gemini",
+          "f2": "ChatGPT, Gemini va Google AI Overview",
           "f3": "5 ta raqobatchi",
           "f4": "Har tekshiruvdan keyin hisobot emailga"
         },
@@ -2503,7 +2503,7 @@
           "whiteLabel": "Hisobotda agentlik nomi"
         },
         "values": {
-          "assistants": "ChatGPT, Gemini",
+          "assistants": "ChatGPT, Gemini, Google AI Overview",
           "once": "Bir marta",
           "weekly": "Har hafta",
           "twiceWeekly": "Haftasiga 2 marta",
@@ -2529,7 +2529,7 @@
         },
         "engines": {
           "q": "Qaysi AI yordamchilarni tekshirasiz?",
-          "a": "ChatGPT (OpenAI, veb-qidiruv yoqilgan) va Gemini (Google qidiruvi bilan): savol mijozingiz davlatidan beriladi — mijoz koʻradigan javobga eng yaqin usul. Google qidiruvidagi AI javoblari — tez orada."
+          "a": "ChatGPT (OpenAI, veb-qidiruv yoqilgan), Gemini (Google qidiruvi bilan) va Google qidiruv natijalari ustida koʻrsatadigan AI Overview: savol mijozingiz davlatidan beriladi — mijoz koʻradigan javobga eng yaqin usul."
         },
         "accuracy": {
           "q": "Natijalar qanchalik aniq?",
@@ -2587,7 +2587,7 @@
     "cta": {
       "eyebrow": "Karta kerak emas",
       "title": "AI sizni tavsiya qilyaptimi? 5 daqiqada bilib oling.",
-      "text": "Sayt manzilini kiriting: mijozlaringizning 15 ta savolini ChatGPT va Gemini’ga beramiz va natijani darhol koʻrsatamiz.",
+      "text": "Sayt manzilini kiriting: mijozlaringizning 15 ta savolini ChatGPT, Gemini va Google AI Overview’ga beramiz va natijani darhol koʻrsatamiz.",
       "button": "Bepul tekshirish",
       "demo": "Demo soʻrash"
     },
@@ -2624,7 +2624,7 @@
     "engines": {
       "kicker": "AI yordamchilar",
       "title": "Mijozlaringiz savol beradigan AI yordamchilar",
-      "text": "Har bir savolni ChatGPT va Gemini’ga beramiz — mijozingiz davlatidan va uning tilida, xuddi mijozning oʻzi soʻragandek. Google qidiruvidagi AI javoblari — navbatda.",
+      "text": "Har bir savolni ChatGPT va Gemini’ga beramiz va AI Overview uchun Google’da qidiramiz — mijozingiz davlatidan va uning tilida, xuddi mijozning oʻzi soʻragandek.",
       "live": "Har tekshiruvda",
       "soon": "Tez orada",
       "names": {
@@ -2659,7 +2659,7 @@
         "check": {
           "when": "4–5 daqiqa",
           "title": "Birinchi tekshiruv — bepul",
-          "text": "Saytingizni oʻqiymiz, mijozlaringiz beradigan 15 ta savolni tuzamiz va ularni ChatGPT hamda Gemini’ga beramiz."
+          "text": "Saytingizni oʻqiymiz, mijozlaringiz beradigan 15 ta savolni tuzamiz va ularni ChatGPT, Gemini hamda Google AI Overview’ga beramiz."
         },
         "results": {
           "when": "Har hafta",
@@ -3312,7 +3312,7 @@
       "title": "AI sizni tavsiya qilyaptimi — har tekshiruvda koʻrib turing.",
       "items": {
         "real": {
-          "title": "ChatGPT va Gemini’ning haqiqiy javoblari",
+          "title": "ChatGPT, Gemini va Google’ning haqiqiy javoblari",
           "text": "Mijozlaringiz tilida, ular tayangan saytlar bilan."
         },
         "competitors": {

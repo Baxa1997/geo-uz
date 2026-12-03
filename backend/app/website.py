@@ -359,9 +359,9 @@ For each criterion, by its number:
 - url: the address (from the square brackets) of the page that states it best, or "" when missing.
 - quote: the page's own words that state it, copied word for word (at most 200 characters), or "" when missing.
 - page: where the business should state it when missing or weak: one of the addresses in square brackets, or "" for a new page.
-- fix: when missing, 2 to 4 sentences the business could put on that page, in {language}, that state the criterion with the business's own facts. Where a fact is needed that the website doesn't give (a price, a number, a period, a name), write a blank in square brackets, such as [delivery time], never an invented fact. "" when stated.
+- fix: when missing, 2 to 4 sentences the business could put on that page, in {language}, about the criterion. Use only what the website itself shows about the business. The website doesn't say the business meets the criterion, so never claim it does: put the claim itself in square brackets for the owner to confirm or remove, such as [we use the official Cambridge practice tests] or [original products with certificates from the brands], and every fact the website doesn't give (a price, a number, a period, a name) as a blank, such as [delivery time]. "" when stated.
 
-Copy quotes exactly as they are written. Never invent a fact or write a number that isn't on the website."""
+Copy quotes exactly as they are written. Never invent a fact, never claim something about the business its website doesn't show, never write a number that isn't on the website."""
 
 CHECK_SCHEMA = obj(criteria=arr(obj(number=STR, status=STR, url=STR, quote=STR, page=STR, fix=STR)))
 LANGUAGE_NAMES = {"uz": "Uzbek in Latin script", "ru": "Russian", "en": "English"}

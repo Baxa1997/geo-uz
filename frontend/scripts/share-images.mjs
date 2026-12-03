@@ -12,7 +12,7 @@ import { join } from "node:path";
 const CHROME = process.argv[2] || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const LOCALES = ["uz", "ru", "en"];
 // The assistants a check asks (`ANSWER_ENGINES` on the server)
-const ENGINES = ["ChatGPT", "Gemini"];
+const ENGINES = ["ChatGPT", "Gemini", "Google AI"];
 const ADDRESS = "seenovai.com";
 // The mark's two rounds, as shared/components/logo.tsx draws them
 const ROUNDS = [

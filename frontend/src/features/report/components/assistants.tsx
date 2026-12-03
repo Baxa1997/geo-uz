@@ -83,7 +83,8 @@ export function Assistants({ report, metrics }: { report: Report; metrics: WaveM
             ))}
           </ReportTable>
         </ReportCard>
-        <p className="text-xs text-pretty text-muted-foreground">{t("notYet")}</p>
+        {/* Only for a check Google's AI Overview didn't answer (asked since 3 Dec 2026) */}
+        {!metrics.assistants.some((row) => row.engine === "google_aio") && <p className="text-xs text-pretty text-muted-foreground">{t("notYet")}</p>}
       </div>
 
       <div className="flex flex-col gap-3">

@@ -45,8 +45,8 @@ slices change in the contract below:
   server needs no change here; the public pages and plans name both (`ENGINES`, `ENGINE_TILES`, both `live`). Google's
   AI Overview (30 Nov 2026, `google_aio`, `backend/app/serp.py`) is a third: on a project's pages wherever it answered
   (the switcher, the report, the scope card, the first check's ring when `/health` lists it), named through
-  messages/Engines (`isEngineKey`); `live: false` in `ENGINES`, so the public pages keep it "soon" until the server asks
-  it. A search where Google showed no overview is a slot left out with `no_ai_overview`, not a failure.
+  messages/Engines (`isEngineKey`); asked by the server since 3 Dec 2026, so `live: true` in `ENGINES` and the public pages
+  name it beside ChatGPT and Gemini. A search where Google showed no overview is a slot left out with `no_ai_overview`, not a failure.
 - **Confirm first, check after (16 Nov; the user: "I don't understand the flow we have … more structured").**
   `/onboarding/first-run` is four numbered steps before anybody is asked (`FirstRunSetup`, `FIRST_CHECK_STEPS`):
   1 the website and the country; 2 the business as we read it; 3 its competitors; 4 the questions (ten at most
@@ -194,7 +194,8 @@ words. In order (`SECTION` in marketing/constants, `pages/landing-page.tsx`):
    its dashboard; a visitor already logged in goes through `/dashboard?start=check`, which opens the first check
    for an account without a project.
 2. **Assistants** (`Engines`): ChatGPT and Gemini "every check" (Gemini read "soon" while it was paused, 21–23 Nov
-   2026), Google's AI answers "soon" (Yandex left the page on 2 Dec 2026, the user's "for now remove the Yandex"), then why
+   2026), Google's AI answers in every check since 3 Dec 2026 (Yandex left the page on 2 Dec 2026, the user's "for now
+   remove the Yandex"), then why
    these, three StatCounter figures for Uzbekistan with their month (`MARKET_FIGURES`: update the numbers and
    the month in messages together).
 3. **How it works**: three numbered steps and the button.

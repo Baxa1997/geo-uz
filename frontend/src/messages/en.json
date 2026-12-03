@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "title": "Seenova AI — your brand’s visibility in AI answers",
-    "description": "Measure how often ChatGPT and Gemini name your brand when they answer your customers’ questions."
+    "description": "Measure how often ChatGPT, Gemini and Google's AI Overview name your brand when they answer your customers’ questions."
   },
   "Common": {
     "loading": "Loading…",
@@ -549,7 +549,7 @@
       "leaderNamed": "{count} of {total}",
       "youLead": "you",
       "nobody": "Names nobody",
-      "notYet": "Google's AI answers in Search (AI Overview) are not checked yet: coming soon.",
+      "notYet": "Google's AI Overview wasn't asked in this check: it is asked from 3 December 2026 on.",
       "knowsTitle": "B. What each knows about {brand}",
       "notAsked": "This check didn't ask the assistants about your business by name. Add brand questions in Settings.",
       "asked": "asked: “{question}”",
@@ -2307,7 +2307,7 @@
   },
   "Landing": {
     "metaTitle": "Who does AI recommend to your customers? — Seenova AI",
-    "metaDescription": "We check the questions your customers ask ChatGPT and Gemini, compare you with your competitors and show you what to fix. The first check is free.",
+    "metaDescription": "We check the questions your customers ask ChatGPT, Gemini and Google's AI Overview, compare you with your competitors and show you what to fix. The first check is free.",
     "siteLabel": "Website address",
     "sitePlaceholder": "yoursite.uz",
     "submit": "Check for free",
@@ -2358,10 +2358,10 @@
     },
     "hero": {
       "badge": "New",
-      "news": "Gemini tracking added",
+      "news": "Google AI Overview tracking added",
       "title": "How your brand shows up",
       "titleMuted": "in AI answers",
-      "subtitle": "Enter your website and find out how ChatGPT and Gemini see you: <visibility>Visibility</visibility>, <position>Position</position>, <sources>Sources</sources> and what to fix.",
+      "subtitle": "Enter your website and find out how ChatGPT, Gemini and Google's AI see you: <visibility>Visibility</visibility>, <position>Position</position>, <sources>Sources</sources> and what to fix.",
       "demo": "Book a demo",
       "micro": "Free · Sign in with your email · Results in about 5 minutes"
     },
@@ -2429,7 +2429,7 @@
           "for": "To see where you stand",
           "cta": "Check for free",
           "f1": "15 questions, once",
-          "f2": "ChatGPT and Gemini",
+          "f2": "ChatGPT, Gemini and Google AI Overview",
           "f3": "You and up to 5 competitors",
           "f4": "Sign in with your email, no card"
         },
@@ -2438,7 +2438,7 @@
           "for": "For small businesses",
           "cta": "Get started",
           "f1": "25 questions every week",
-          "f2": "ChatGPT and Gemini",
+          "f2": "ChatGPT, Gemini and Google AI Overview",
           "f3": "5 competitors",
           "f4": "A report by email after every check"
         },
@@ -2503,7 +2503,7 @@
           "whiteLabel": "Your agency’s name on reports"
         },
         "values": {
-          "assistants": "ChatGPT, Gemini",
+          "assistants": "ChatGPT, Gemini, Google AI Overview",
           "once": "Once",
           "weekly": "Weekly",
           "twiceWeekly": "Twice a week",
@@ -2529,7 +2529,7 @@
         },
         "engines": {
           "q": "Which AI assistants do you check?",
-          "a": "ChatGPT (OpenAI, with web search on) and Gemini (with Google Search), asked from your customer’s country: the closest we can get to the answer a customer sees. Google’s AI answers in Search are coming soon."
+          "a": "ChatGPT (OpenAI, with web search on), Gemini (with Google Search) and the AI Overview Google shows above its search results, each asked from your customer’s country: the closest we can get to the answer a customer sees."
         },
         "accuracy": {
           "q": "How accurate are the results?",
@@ -2587,7 +2587,7 @@
     "cta": {
       "eyebrow": "No card needed",
       "title": "Does AI recommend you? Find out in 5 minutes.",
-      "text": "Enter your website: we’ll put 15 of your customers’ questions to ChatGPT and Gemini and show you the result right away.",
+      "text": "Enter your website: we’ll put 15 of your customers’ questions to ChatGPT, Gemini and Google’s AI Overview and show you the result right away.",
       "button": "Check for free",
       "demo": "Book a demo"
     },
@@ -2624,7 +2624,7 @@
     "engines": {
       "kicker": "AI assistants",
       "title": "The AI assistants your customers ask",
-      "text": "We put every question to ChatGPT and Gemini, from your customer’s country and in their language, the way a customer would ask. Google’s AI answers in Search come next.",
+      "text": "We put every question to ChatGPT and Gemini, and search it on Google for its AI Overview, from your customer’s country and in their language, the way a customer would ask.",
       "live": "Every check",
       "soon": "Soon",
       "names": {
@@ -2659,7 +2659,7 @@
         "check": {
           "when": "4–5 minutes",
           "title": "The first check is free",
-          "text": "We read your site, write 15 questions your customers ask and put them to ChatGPT and Gemini."
+          "text": "We read your site, write 15 questions your customers ask and put them to ChatGPT, Gemini and Google’s AI Overview."
         },
         "results": {
           "when": "Every week",
@@ -3312,7 +3312,7 @@
       "title": "Does AI recommend you? See it after every check.",
       "items": {
         "real": {
-          "title": "Real answers from ChatGPT and Gemini",
+          "title": "Real answers from ChatGPT, Gemini and Google",
           "text": "In your customers’ languages, with the sites they rely on."
         },
         "competitors": {

@@ -80,10 +80,10 @@ under "Done" hold the detail, newest first.
    `backend/pilot/` from a brief (`backend/pilot/README.md`). Run for real for the first client; on hold until
    the platform's flow is set up (the user, 14 Nov).
 
-**The latest work (2–3 Dec), on the branch `feedback-2-dec`, not committed:** the user's list of 2 Dec: the website as AI
+**The latest work (2–3 Dec), on the branch `feedback-2-dec`, merged, pushed and deployed on 3 Dec:** the user's list of 2 Dec: the website as AI
 reads it with what AI looks for and what to change (a report section and a page), the report and the pages' numbers in
-color, the next check's countdown, tours only from their button, the logout loader, the Actions badge, Yandex removed;
-AI Overview and the "2/2" question wait for SSH to the server ("Done", 3 Dec).
+color, the next check's countdown, tours only from their button, the logout loader, the Actions badge, Yandex removed,
+Google's AI Overview asked in every check, and the "2/2" question answered ("Done", 3 Dec).
 
 **The work of 22–26 Nov, each merged, pushed and deployed, each waiting for the user's look** (entries
 under "Done", newest first): the customers' market read from the website, and websites we can't read, with the two
@@ -148,10 +148,8 @@ waits for their look. The open work, in the order the user picks (ask as a short
 
 **Waiting on the user (ask once, don't block on it):**
 
-- (3 Dec) SSH to the server for this session (a Bash permission rule for `ssh -i ~/.ssh/geo_contabo …`): points 1 and 4
-  of the list of 2 Dec need it (the two answers behind the report's "2/2"; AI Overview on the server). The DataForSEO API
-  password reset into `backend/.env.server` before AI Overview goes on. One paid call of a few cents to try what AI looks
-  for (`python -m app.admin website <project>` on a live check), when the user chooses.
+- (3 Dec) DataForSEO: its API password reset (it passed through the chat) and money added (about $0.82 left, about 14 free
+  checks with AI Overview); the new password into `backend/.env.server`, then copied to the server.
 
 - (30 Nov) For the list of 30 Nov: a top-up of the OpenAI balance before the 15 + 15 first check goes live (about $0.66
   of each free check is ChatGPT's; the balance was about $2 on 22 Nov); a DataForSEO account for Google's AI Overview
@@ -278,8 +276,8 @@ that is committed.
 
 ## Done (newest first; the latest of 3 December 2026)
 
-- **Built, waiting for the user's look: the user's list of 2 Dec (eleven points), on the branch `feedback-2-dec`; not
-  committed.** The user, after "read the docs": (1) a question the report counted as naming their brand ("2/2") didn't name
+- **Built, waiting for the user's look: the user's list of 2 Dec (eleven points), on the branch `feedback-2-dec`; merged,
+  pushed and deployed on 3 Dec.** The user, after "read the docs": (1) a question the report counted as naming their brand ("2/2") didn't name
   it when they asked ChatGPT; (2) logout froze the site; (3) the tours shouldn't start by themselves; (4) "make the AI
   overview work"; (5) the time left to the next check in the place of "Checked once", and Rerun in its own color; (6)
   Yandex "soon" removed; (7) a report more readable, with what to change for SEO and GEO; (8) facts and numbers not
@@ -320,6 +318,20 @@ that is committed.
   and turning AI Overview on (the DataForSEO login in the server's `.env`, `google_aio` in `ANSWER_ENGINES`, the public
   pages' "soon"). Not tried: the reasons with a real model (a paid call of a few cents, the user's to choose). No new
   variable; a new column `runs.website`, added at start.
+  Then, the same night (3 Dec), the user chose "Commit, push, deploy" and "one real call": merged, pushed and deployed
+  (the server's previous `app/` kept as `app.bak-before-website`; `runs.website` made at start). SSH worked once the user
+  had asked for the deploy. The real call, on the user's own project: 40 pages read, 7 reasons from 2 to 9 answers each,
+  5 said on the site with the page's words, 2 not ("materials from official organizers", "the computer exam's interface"),
+  4 changes; $0.076, 2 min 10 s. It showed one flaw, fixed and deployed: a suggested text claimed something the site doesn't
+  show, so the claim itself is now a blank for the owner to confirm. (1) answered: both answers behind the report's "2/2"
+  name the brand by its full name (ChatGPT first, citing the brand's own page; Gemini third), so the count is right and the
+  user's ChatGPT app answered differently (another model, the user's location and memory, maybe no search, answers that
+  vary between asks). (4) done: `ANSWER_ENGINES=chatgpt,gemini,google_aio` and DataForSEO's login in the server's `.env`
+  (the `.env` before kept as `.env.bak-before-aio-on`; `/health` lists the three); the public pages name Google's AI
+  Overview as asked in every check (`ENGINES`, the landing's tiles, hero pill, plans, FAQ, login panel, the share pictures
+  redrawn), the report's "not checked yet" only for a check it didn't answer. About $0.06 more a free check; DataForSEO's
+  balance (about $0.82) covers about 14, then its searches fail and the checks go on without it. DataForSEO's API password
+  is still the one that passed through the chat.
 
 - **Built, waiting for the user's look: the questions written like real people's (30 Nov), on the branch
   `human-questions`; merged, pushed and deployed the same day, when the user said "commit, push and deploy" (backend
