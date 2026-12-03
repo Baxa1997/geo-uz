@@ -514,11 +514,11 @@ export function PromptManager({
     );
   };
 
-  /** How many of the question's answers named the client: "1 / 3", the first number green when any did. */
+  /** How many of the question's answers named the client: "1 / 3", the first number in the client's color when any did, red when none did and competitors were named (2 Dec 2026). */
   const youNamed = (row: Row) =>
     row.stats ? (
       <Hint text={t("visibilityHint", { count: row.stats.named, total: row.stats.total })} focusable={false} described={false} className="whitespace-nowrap tabular-nums">
-        <span className={cn("font-semibold", row.stats.named > 0 ? "text-positive" : "text-muted-foreground")}>{row.stats.named}</span>
+        <span className={cn("font-bold", row.stats.named > 0 ? "text-you" : row.named.length > 0 ? "text-worse" : "text-muted-foreground")}>{row.stats.named}</span>
         {/* No-break spaces: a flex box drops a plain one at its start */}
         <span className="text-muted-foreground">{"\u00a0/\u00a0"}{row.stats.total}</span>
         <span className="sr-only"> {t("visibilityHint", { count: row.stats.named, total: row.stats.total })}</span>

@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { cn } from "@/shared/helpers/utils";
 import { useCountWords } from "@/shared/hooks/use-count-words";
 import type { ShelfStatus as Status, WaveResponse } from "@/shared/types/api";
 import { ReportCard, Share } from "./report-parts";
@@ -11,6 +12,8 @@ export const SHELF: { status: Status; color: string }[] = [
   { status: "open", color: "var(--rival-soft)" },
 ];
 const COLOR = Object.fromEntries(SHELF.map(({ status, color }) => [status, color])) as Record<Status, string>;
+/** The counts' colors (2 Dec 2026, the user: "numbers are not colored and not visible"): a question competitors hold is lost, one the client holds is won. */
+const SHELF_TEXT: Record<Status, string> = { competitor: "text-worse", shared: "text-progress", client: "text-better", open: "text-foreground" };
 /** The untracked businesses listed after every tracked brand; the rest are counted under them. */
 const OTHERS_SHOWN = 8;
 
@@ -36,7 +39,7 @@ export function ShelfStatus({ wave, list = true }: { wave: WaveResponse; list?: 
           <li key={status} className="flex items-baseline gap-2">
             <span aria-hidden className="size-2.5 shrink-0 translate-y-px rounded-[3px] ring-1 ring-border ring-inset" style={{ background: color }} />
             <span className="min-w-0 flex-1">{t(`shelf.${status}`)}</span>
-            <Share k={shelf.counts[status]} n={questions} text={t("questionsOf", { count: shelf.counts[status], total: questions })} className="font-semibold" />
+            <Share k={shelf.counts[status]} n={questions} text={t("questionsOf", { count: shelf.counts[status], total: questions })} className={cn("font-bold", shelf.counts[status] > 0 ? SHELF_TEXT[status] : "text-muted-foreground")} />
           </li>
         ))}
       </ul>

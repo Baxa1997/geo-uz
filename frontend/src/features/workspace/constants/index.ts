@@ -6,7 +6,7 @@ import { SlidersHorizontalIcon as SlidersHorizontal } from "@phosphor-icons/reac
 import { TagIcon as Tag } from "@phosphor-icons/react/dist/ssr/Tag";
 import { UserIcon as UserRound } from "@phosphor-icons/react/dist/ssr/User";
 import { UsersThreeIcon as UsersRound } from "@phosphor-icons/react/dist/ssr/UsersThree";
-import { IconActions, IconAnswers, IconCompetitors, IconOverview, IconQuestions, IconReports, IconSettings, IconSources, IconWrongFacts } from "@/shared/components/own-icons";
+import { IconActions, IconAnswers, IconCompetitors, IconOverview, IconQuestions, IconReports, IconSettings, IconSources, IconWebsite, IconWrongFacts } from "@/shared/components/own-icons";
 import type { AppIcon } from "@/shared/types/icon";
 
 /** Cookie that remembers a collapsed sidebar, so the server renders it that way too. */
@@ -14,7 +14,7 @@ export const SIDEBAR_COOKIE = "geo_sidebar";
 
 /** A project page in the sidebar; `key` is its label in messages/Sidebar, `path` follows /projects/[id]. */
 export interface NavItem {
-  key: "overview" | "prompts" | "answers" | "competitors" | "sources" | "wrongFacts" | "actions" | "reports" | "settings";
+  key: "overview" | "prompts" | "answers" | "competitors" | "sources" | "website" | "wrongFacts" | "actions" | "reports" | "settings";
   path: string;
   icon: AppIcon;
 }
@@ -38,6 +38,7 @@ export const NAV_GROUPS: { key: "home" | "monitor" | "improve" | "share"; items:
   {
     key: "improve",
     items: [
+      { key: "website", path: "/website", icon: IconWebsite },
       { key: "wrongFacts", path: "/wrong-facts", icon: IconWrongFacts },
       { key: "actions", path: "/actions", icon: IconActions },
     ],

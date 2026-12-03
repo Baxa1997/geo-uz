@@ -51,6 +51,7 @@ export function CompetitivePosition({ report, metrics, wave }: { report: Report;
     ...metrics.brands.rows.map((row) => ({ key: row.id, name: row.name, named: row.named, tracked: true, own: row.own })),
     ...others.slice(0, cut).map((row) => ({ key: row.key, name: row.name, named: row.answers, tracked: false, own: false })),
   ].sort((a, b) => b.named - a.named || Number(b.own) - Number(a.own) || Number(b.tracked) - Number(a.tracked));
+  const yours = metrics.brands.rows.find((row) => row.own)?.named ?? 0;
   // Businesses named equally often share a row; the client keeps a row of its own, first among them
   const rows: Entry[][] = [];
   for (const entry of entries) {
@@ -106,7 +107,7 @@ export function CompetitivePosition({ report, metrics, wave }: { report: Report;
                 <td>
                   <span className="flex items-center gap-2.5" aria-hidden={row.length > 1 || undefined}>
                     <PercentBar value={answers > 0 ? (first.named / answers) * 100 : 0} color={color} className="hidden w-24 shrink-0 @xl:block" />
-                    <span className="font-semibold tabular-nums">{words.fraction(first.named, answers)}</span>
+                    <span className={cn("font-bold tabular-nums", first.own ? "text-you" : first.named > yours ? "text-worse" : "text-foreground")}>{words.fraction(first.named, answers)}</span>
                   </span>
                 </td>
               </tr>

@@ -8,6 +8,7 @@
     "error": "Xatolik yuz berdi",
     "retry": "Qayta urinish",
     "logout": "Chiqish",
+    "loggingOut": "Chiqilmoqda…",
     "home": "Seenova AI — bosh sahifa",
     "projects": "Seenova AI — loyihalaringiz",
     "about": "Bu nima?",
@@ -104,8 +105,7 @@
       "searched": "{completed} ta javobdan {searched} tasida internetdan qidirgan",
       "notTracked": "Hali tekshirilmaydi",
       "notTrackedNames": {
-        "google_ai_overviews": "Google AI Overviews",
-        "yandex": "Yandex"
+        "google_ai_overviews": "Google AI Overviews"
       },
       "questions": "Savollar",
       "buyerQuestions": "{count} ta xaridor savoli",
@@ -152,7 +152,8 @@
       "glossary": "Atamalar",
       "appendix": "Barcha savollar va javoblar",
       "evidence": "Dalillar: barcha javoblar toʻliq",
-      "research": "Nega AI sizni emas, ularni tilga oladi"
+      "research": "Nega AI sizni emas, ularni tilga oladi",
+      "website": "Saytingiz AI koʻzi bilan"
     },
     "summary": {
       "highlights": "Hafta yangiliklari",
@@ -732,6 +733,14 @@
         "site_unreadable": "Saytingizni oʻqib boʻlmadi (matni faqat JavaScript orqali chiqadi), shuning uchun bu sahifa u bilan solishtirilmadi."
       },
       "siteUnreadable": "Saytingizdan deyarli hech narsani oʻqib boʻlmadi: matni faqat JavaScript orqali chiqadi, koʻpchilik AI kraulerlari esa uni ishga tushirmaydi. Shuning uchun quyida har bir savol boʻyicha AI kimni tilga olgani va qaysi sahifani keltirgani solishtirmasdan berilgan. Buni qanday tuzatish — harakatlar rejasida."
+    },
+    "versus": {
+      "ahead": "Siz oldindasiz · {rival} {count}",
+      "level": "{rival} bilan teng",
+      "behind": "{rival} oldinda · {count}"
+    },
+    "website": {
+      "lead": "Saytingiz AI qidiruv robotlari oʻqiganidek: JavaScriptsiz, sahifama-sahifa. AI sizga oʻxshash biznesni tilga olganda nimaga qaraydi, sahifalaringiz buni aytadimi va avval nimani oʻzgartirish kerak."
     }
   },
   "Headline": {
@@ -2520,7 +2529,7 @@
         },
         "engines": {
           "q": "Qaysi AI yordamchilarni tekshirasiz?",
-          "a": "ChatGPT (OpenAI, veb-qidiruv yoqilgan) va Gemini (Google qidiruvi bilan): savol mijozingiz davlatidan beriladi — mijoz koʻradigan javobga eng yaqin usul. Google qidiruvidagi AI javoblari va Yandex — tez orada."
+          "a": "ChatGPT (OpenAI, veb-qidiruv yoqilgan) va Gemini (Google qidiruvi bilan): savol mijozingiz davlatidan beriladi — mijoz koʻradigan javobga eng yaqin usul. Google qidiruvidagi AI javoblari — tez orada."
         },
         "accuracy": {
           "q": "Natijalar qanchalik aniq?",
@@ -2615,20 +2624,18 @@
     "engines": {
       "kicker": "AI yordamchilar",
       "title": "Mijozlaringiz savol beradigan AI yordamchilar",
-      "text": "Har bir savolni ChatGPT va Gemini’ga beramiz — mijozingiz davlatidan va uning tilida, xuddi mijozning oʻzi soʻragandek. Google qidiruvidagi AI javoblari va Yandex — navbatda.",
+      "text": "Har bir savolni ChatGPT va Gemini’ga beramiz — mijozingiz davlatidan va uning tilida, xuddi mijozning oʻzi soʻragandek. Google qidiruvidagi AI javoblari — navbatda.",
       "live": "Har tekshiruvda",
       "soon": "Tez orada",
       "names": {
         "chatgpt": "ChatGPT",
         "gemini": "Gemini",
-        "googleAi": "Google AI javoblari",
-        "yandex": "Yandex"
+        "googleAi": "Google AI javoblari"
       },
       "notes": {
         "chatgpt": "OpenAI, veb-qidiruv yoqilgan",
         "gemini": "Google, Google qidiruvi bilan",
-        "googleAi": "Google qidiruvidagi AI javoblari",
-        "yandex": "Yandex qidiruvidagi AI javoblari"
+        "googleAi": "Google qidiruvidagi AI javoblari"
       },
       "figuresTitle": "Nega aynan bular: Oʻzbekistonda odamlar qayerda soʻraydi",
       "figures": {
@@ -2867,7 +2874,9 @@
       "account": "Umumiy",
       "members": "Aʼzolar",
       "plan": "Tarif"
-    }
+    },
+    "actionsToDo": "{count} ta bajarish kerak",
+    "website": "Saytingiz"
   },
   "Settings": {
     "languageTitle": "Interfeys tili",
@@ -3480,7 +3489,6 @@
     "soon": "tez orada",
     "chatgpt": "ChatGPT",
     "gemini": "Gemini",
-    "yandex": "Yandex",
     "ai": "AI",
     "google_aio": "Google AI Overview"
   },
@@ -4144,6 +4152,20 @@
       "decisions": {
         "title": "Yangiliklar va qarorlar",
         "text": "Bu hafta nima boʻldi va hisobot birinchi navbatda qaror qilishni soʻrayotgan uchta harakat."
+      }
+    },
+    "website": {
+      "criteria": {
+        "title": "AI nimaga qaraydi",
+        "text": "AI sizga oʻxshash bizneslarni tilga olgan sabablar, javobdagi soʻzlar bilan. Yashil: saytingizda bor. Qizil: yoʻq, qoʻshish mumkin boʻlgan matn bilan."
+      },
+      "changes": {
+        "title": "Nimani oʻzgartirish kerak",
+        "text": "Barcha oʻzgarishlar taʼsiri boʻyicha: kirish, kontent (GEO), keyin qidiruv asoslari (SEO), har biri tegishli sahifalari bilan."
+      },
+      "pages": {
+        "title": "AI oʻqiydigan sahifalar",
+        "text": "Har bir sahifa AI robotlari oʻqiganidek: avval AI keltiradiganlari, muammolari bilan."
       }
     }
   },
@@ -5032,9 +5054,18 @@
   },
   "Rerun": {
     "nextCheck": "Keyingi tekshiruv: {date}",
-    "nextCheckHint": "Tarifingiz savollaringizni qachon yana berishi. Sana Toshkent vaqti boʻyicha.",
+    "nextCheckHint": "{date}, Toshkent vaqti bilan 06:00: tarifingiz savollaringizni yana beradigan vaqt.",
     "checkedOnce": "Bir marta tekshirilgan",
     "checkedOnceHint": "Bepul tekshiruv bir marta oʻtkaziladi. Tarif bilan savollaringiz har hafta yana beriladi. Tariflarni koʻrish uchun bosing.",
+    "nextInDays": "Keyingi tekshiruv {days} kun {hours} soatdan keyin",
+    "nextInHours": "Keyingi tekshiruv {hours} soat {minutes} daqiqadan keyin",
+    "nextInMinutes": "Keyingi tekshiruv {minutes} daqiqadan keyin",
+    "nextNow": "Keyingi tekshiruv boshlanmoqda",
+    "trialLeft": "Sinov davri · {days} kun qoldi",
+    "trialEnded": "Sinov davri tugadi · tarif tanlang",
+    "trialHint": "Bepul tekshiruv bir marta oʻtdi. Tarif bilan savollaringiz har hafta yana beriladi va har bir tekshiruvdan keyin hisobot keladi. Tariflarni koʻrish uchun bosing.",
+    "paused": "Tekshiruvlar toʻxtatilgan · tarifni oching",
+    "pausedHint": "Tarif toʻlanmagan, shuning uchun savollar hozircha yana berilmaydi. Tarifni ochish uchun bosing.",
     "button": "Qayta tekshirish",
     "running": "Qayta tekshirilmoqda {answered}/{total}",
     "title": "Savollarni hozir qayta tekshirish",
@@ -5062,5 +5093,150 @@
       "before": "Oxirgi tekshiruv",
       "now": "Qayta tekshiruv"
     }
+  },
+  "Website": {
+    "title": "Saytingiz",
+    "lead": "Saytingiz AI qidiruv robotlari oʻqiganidek: JavaScriptsiz, sahifama-sahifa. AI sizga oʻxshash biznesni tilga olganda nimaga qaraydi, sahifalaringiz buni aytadimi va avval nimani oʻzgartirish kerak.",
+    "notYet": "Hali oʻqilmagan: sayt har bir tekshiruvdan keyin bir-ikki daqiqada oʻqiladi.",
+    "facts": {
+      "pages": "Oʻqilgan sahifalar",
+      "readable": "JavaScriptsiz oʻqiladi",
+      "cited": "AI keltiradi",
+      "problems": "Muammoli",
+      "botsAllowed": "AI robotlariga ruxsat bor",
+      "botsBlocked": "AI robotlari bloklangan",
+      "sitemap": "Sayt xaritasi: {count} ta manzil",
+      "noSitemap": "Sayt xaritasi yoʻq",
+      "llms": "llms.txt bor",
+      "noLlms": "llms.txt yoʻq",
+      "languages": "Sahifalar tillar boʻyicha"
+    },
+    "criteria": {
+      "title": "AI nimaga qaraydi",
+      "text": "Assistentlar ushbu tekshiruv javoblarida sizga oʻxshash biznesni tilga olganda aytgan sabablar: har biri javobdagi soʻzlar bilan, sahifalaringiz buni aytadimi — shu bilan.",
+      "inAnswers": "{count} ta javobda",
+      "namedFor": "Kimga aytilgan",
+      "quoteFrom": "{engine}, “{question}” savoliga",
+      "yourSite": "Saytingiz",
+      "stated": "Saytingizda bor",
+      "missing": "Oʻqilgan sahifalarda topilmadi",
+      "unread": "Sahifalaringizni oʻqib boʻlmadi",
+      "toAdd": "Qoʻshish uchun matn",
+      "onPage": "{page} sahifasiga",
+      "newPage": "yangi sahifaga",
+      "blanks": "Eʼlon qilishdan oldin har bir [ ] ga oʻz maʼlumotlaringizni yozing.",
+      "summary": "AI sizga oʻxshash biznesni tanlash uchun {total} ta sabab aytdi; sahifalaringiz ulardan {stated} tasini aytadi.",
+      "none": "Javoblar bizneslarni sababini aytmasdan sanab oʻtdi, shuning uchun keltiradigan sabab yoʻq.",
+      "failed": "AI nimaga qarashini bu safar oʻqib boʻlmadi. Keyingi tekshiruvdan keyin yana oʻqiladi.",
+      "skipped": "AI nimaga qarashi jonli tekshiruvda oʻqiladi; bu tekshiruv takrorlangan edi."
+    },
+    "changes": {
+      "title": "Nimani oʻzgartirish kerak, taʼsiri boʻyicha",
+      "text": "Avval AI saytingizni oʻqishiga nima xalaqit berayotgani, keyin AI aytgan, ammo saytingiz aytmagan sabablar, keyin qidiruv tizimlari va AI har bir sahifada oʻqiydigan asoslar.",
+      "none": "Oʻqilgan sahifalarda oʻzgartiradigan narsa topilmadi.",
+      "impact": {
+        "high": "Taʼsiri yuqori",
+        "medium": "Taʼsiri oʻrtacha",
+        "low": "Taʼsiri past"
+      },
+      "kind": {
+        "technical": "Kirish",
+        "content": "Kontent (GEO)",
+        "seo": "Qidiruv asoslari (SEO)"
+      },
+      "pages": "Sahifalar:",
+      "more": "va yana {count} ta",
+      "items": {
+        "bots_blocked": {
+          "title": "AI robotlariga saytni oʻqishga ruxsat bering",
+          "text": "robots.txt faylingiz AI robotlarini (masalan, GPTBot yoki Google-Extended) toʻsib qoʻygan, shuning uchun assistentlar sahifalaringizni oʻqiy olmaydi. Ular uchun Disallow qoidasini olib tashlang."
+        },
+        "js_only": {
+          "title": "Matnni JavaScriptsiz oʻqiladigan qiling",
+          "text": "Sahifalaringiz matnni faqat JavaScript ishga tushgandan keyin koʻrsatadi. AI robotlarining koʻpi uni ishga tushirmaydi va boʻsh sahifani koʻradi. Matnni serverdan bering yoki statik versiyasini chiqaring."
+        },
+        "unreachable": {
+          "title": "Ochilmaydigan sahifalarni tuzating",
+          "text": "Bu sahifalar xato bilan javob beradi, shuning uchun ularni na AI, na qidiruv tizimlari oʻqiy oladi. Ularni tuzating yoki ishlaydigan sahifaga yoʻnaltiring."
+        },
+        "noindex": {
+          "title": "Muhim sahifalarni indekslashga ruxsat bering",
+          "text": "Bu sahifalar qidiruv tizimlaridan ularni indekslamaslikni soʻraydi (noindex), shuning uchun AI qidiruvi tayanadigan natijalarda yoʻq. Sahifa topilishi kerak boʻlgan joyda noindex ni olib tashlang."
+        },
+        "thin": {
+          "title": "Bu sahifalarga haqiqiy matn bering",
+          "text": "Bu sahifalarda robot oʻqiy oladigan matn deyarli yoʻq. Sahifa nima taklif qilishi haqida oddiy soʻzlar bilan bir necha xatboshi qoʻshing."
+        },
+        "criterion": {
+          "title": "Saytingizda ayting: “{criterion}”",
+          "text": "AI boshqa bizneslarni tilga olganda bu sababni {answers} ta javobda aytadi, sahifalaringiz esa bu haqda aytmaydi."
+        },
+        "no_prices": {
+          "title": "Narxlarni matn bilan koʻrsating",
+          "text": "Oʻqilgan sahifalar matnida birorta ham narx topilmadi. Xaridorlar AIʼdan narxni soʻraydi; narx matn bilan yozilsa, AI sizning narxingizni keltira oladi."
+        },
+        "no_sitemap": {
+          "title": "Sayt xaritasini qoʻshing",
+          "text": "Sayt xaritasi (sitemap.xml) barcha sahifalaringizni sanab beradi, shunda qidiruv tizimlari va AI ularning har birini topadi."
+        },
+        "no_title": {
+          "title": "Har bir sahifaga sarlavha bering",
+          "text": "Bu sahifalarda sarlavha (title) yoʻq — qidiruv tizimlari va AI birinchi oʻqiydigan narsa."
+        },
+        "weak_title": {
+          "title": "Sahifa sarlavhalarini aniqroq yozing",
+          "text": "Bu sarlavhalar juda qisqa yoki juda uzun. 15–70 belgi yaxshi: sahifa nima taklif qiladi va qayerda."
+        },
+        "no_description": {
+          "title": "Har bir sahifaga tavsif qoʻshing",
+          "text": "Bu sahifalarda tavsif (meta description) yoʻq — qidiruv natijalarida sarlavha ostida chiqadigan bir-ikki gap."
+        },
+        "short_description": {
+          "title": "Tavsiflarni toʻliqroq yozing",
+          "text": "Bu tavsiflar 50 belgidan qisqa. Sahifa nima taklif qilishi haqida bir-ikki gap, taxminan 150 belgi yozing."
+        },
+        "no_h1": {
+          "title": "Har bir sahifaga asosiy sarlavha bering",
+          "text": "Bu sahifalarda H1 sarlavhasi yoʻq, u robotlarga sahifa nima haqida ekanini aytadi."
+        },
+        "duplicate_title": {
+          "title": "Har bir sahifaga oʻz sarlavhasini bering",
+          "text": "Bu sahifalarning sarlavhasi bir xil, shuning uchun qidiruv tizimlari va AI ularni farqlay olmaydi."
+        },
+        "no_schema": {
+          "title": "Tuzilgan maʼlumot qoʻshing",
+          "text": "Bu sahifalarda tuzilgan maʼlumot (schema.org JSON-LD) yoʻq — u qidiruv tizimlari va AIʼga biznesingiz nomi, manzili, ish vaqti va narxlarini toʻgʻridan-toʻgʻri oʻqiladigan shaklda beradi."
+        },
+        "no_llms_txt": {
+          "title": "llms.txt faylini qoʻshing",
+          "text": "Baʼzi AI vositalari saytingiz boʻyicha qisqa yoʻriqnoma sifatida /llms.txt ni oʻqiydi. Majburiy emas, tez qoʻshiladi."
+        }
+      }
+    },
+    "pages": {
+      "title": "AI oʻqiydigan sahifalar",
+      "text": "Har bir sahifa JavaScriptni ishga tushirmaydigan robot oʻqiganidek. Avval AI keltiradigan sahifalar, keyin bosh sahifa va maʼlumotlaringiz bor sahifalar (narxlar, xizmatlar, aloqa).",
+      "page": "Sahifa",
+      "language": "Til",
+      "words": "Soʻzlar",
+      "cited": "AI keltiradi",
+      "problems": "Muammolar",
+      "ok": "Muammo topilmadi",
+      "more": "Yana {count} ta sahifa",
+      "printMore": "Yana {count} ta sahifa ilovadagi “Saytingiz” sahifasida."
+    },
+    "issues": {
+      "unreachable": "Ochilmaydi",
+      "noindex": "noindex",
+      "thin": "Matn deyarli yoʻq",
+      "no_title": "Sarlavha yoʻq",
+      "weak_title": "Sarlavha zaif",
+      "no_description": "Tavsif yoʻq",
+      "short_description": "Tavsif qisqa",
+      "no_h1": "H1 yoʻq",
+      "duplicate_title": "Sarlavha boshqa sahifaniki bilan bir xil",
+      "no_schema": "Tuzilgan maʼlumot yoʻq"
+    },
+    "automated": "Avtomatik topildi: sahifalarni robotimiz oʻqidi, sabablarni AI javoblardan oʻqidi va ular javoblar hamda sahifalaringiz bilan soʻzma-soʻz tekshirildi. Hali odam tomonidan koʻrib chiqilmagan."
   }
 }

@@ -5,7 +5,6 @@ import { FilePdfIcon as FilePdf } from "@phosphor-icons/react/dist/ssr/FilePdf";
 import { HandCoinsIcon as HandCoins } from "@phosphor-icons/react/dist/ssr/HandCoins";
 import { LinkIcon as Link2 } from "@phosphor-icons/react/dist/ssr/Link";
 import { MapPinAreaIcon as MapPinned } from "@phosphor-icons/react/dist/ssr/MapPinArea";
-import { MagnifyingGlassIcon as Search } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
 import { PaperPlaneTiltIcon as Send } from "@phosphor-icons/react/dist/ssr/PaperPlaneTilt";
 import { PlugIcon as Plug } from "@phosphor-icons/react/dist/ssr/Plug";
 import { RobotIcon as Bot } from "@phosphor-icons/react/dist/ssr/Robot";
@@ -85,14 +84,14 @@ export const NAV: ({ key: "product"; items: NavItem[] } | { key: "how" | "pricin
 /**
  * The assistants, as the product asks them since 23 Nov 2026: ChatGPT and Gemini in every check (Gemini was paused
  * from 21 to 23 Nov for Google's terms for Gemini with Google Search: `ANSWER_ENGINES`); Google's AI answers in search
- * and Yandex are planned. Generic icons, not the companies' logos. Texts in
+ * are planned (Yandex left the page on 2 Dec 2026, the user's "for now remove the Yandex"). Generic icons, not the
+ * companies' logos. Texts in
  * messages/Landing.engines.
  */
-export const ENGINE_TILES: { key: "chatgpt" | "gemini" | "googleAi" | "yandex"; live: boolean; icon: AppIcon }[] = [
+export const ENGINE_TILES: { key: "chatgpt" | "gemini" | "googleAi"; live: boolean; icon: AppIcon }[] = [
   { key: "chatgpt", live: true, icon: Bot },
   { key: "gemini", live: true, icon: Sparkles },
   { key: "googleAi", live: false, icon: Browser },
-  { key: "yandex", live: false, icon: Search },
 ];
 
 /**

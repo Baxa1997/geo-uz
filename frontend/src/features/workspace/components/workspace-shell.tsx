@@ -5,7 +5,6 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { NavigationProgress } from "@/shared/components/navigation-progress";
 import { AssistantProvider } from "@/shared/hooks/use-assistant";
 import { CurrentProjectProvider } from "@/shared/hooks/use-current-project";
-import { TourMemoryProvider } from "@/shared/hooks/use-tour-memory";
 import type { Project, User } from "@/shared/types/api";
 import { SIDEBAR_COOKIE } from "../constants";
 import { useProjects } from "../hooks/use-projects";
@@ -61,9 +60,7 @@ export function WorkspaceShell({
   const sidebarProps = { projects, user, onHelp: () => setSupportOpen(true) };
 
   return (
-    // The tours this account has seen, on any device: each page's tour starts by itself once (23 Nov 2026)
-    <TourMemoryProvider initial={user.seenTours ?? []}>
-      <AssistantProvider value={controls}>
+    <AssistantProvider value={controls}>
         {/* Clips anything positioned inside, so only the panels scroll, never the page (see globals.css) */}
         <div data-workspace className="relative flex h-svh overflow-hidden bg-sidebar">
           <DesktopSidebar {...sidebarProps} collapsed={collapsed} onToggle={toggleSidebar} />
@@ -86,7 +83,6 @@ export function WorkspaceShell({
           )}
           <SupportSheet open={supportOpen} onOpenChange={setSupportOpen} />
         </div>
-      </AssistantProvider>
-    </TourMemoryProvider>
+    </AssistantProvider>
   );
 }

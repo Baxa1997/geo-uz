@@ -102,11 +102,12 @@ export default async function AnswersPage({ params, searchParams }: Props) {
             label: tAnswers("kpi.total"),
             hint: tAnswers("kpi.totalHint", { samples: report.method.samples }),
             value: String(answers.length),
+            tone: "plain",
           },
           { key: "named", label: tAnswers("kpi.named"), hint: tAnswers("kpi.namedHint"), value: String(named), note: share(named) },
-          { key: "negative", label: tAnswers("kpi.negative"), hint: tAnswers("kpi.negativeHint"), value: String(negative) },
-          { key: "nobody", label: tAnswers("kpi.nobody"), hint: tAnswers("kpi.nobodyHint"), value: String(nobody), note: share(nobody) },
-          { key: "searched", label: tAnswers("kpi.searched"), hint: tAnswers("kpi.searchedHint"), value: String(searched), note: share(searched) },
+          { key: "negative", label: tAnswers("kpi.negative"), hint: tAnswers("kpi.negativeHint"), value: String(negative), tone: negative > 0 ? "worse" : "plain" },
+          { key: "nobody", label: tAnswers("kpi.nobody"), hint: tAnswers("kpi.nobodyHint"), value: String(nobody), note: share(nobody), tone: "plain" },
+          { key: "searched", label: tAnswers("kpi.searched"), hint: tAnswers("kpi.searchedHint"), value: String(searched), note: share(searched), tone: "plain" },
         ]}
       />
       <AnswersTable

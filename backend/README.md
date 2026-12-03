@@ -38,7 +38,7 @@ SMTP_PORT=465
 SMTP_USER=<the address>
 SMTP_PASSWORD=<app password>
 # On the server:
-DATABASE_URL=postgresql+psycopg://...   # Supabase's connection string
+DATABASE_URL=postgresql+psycopg://...   # the server's own Postgres since 30 Nov 2026 (Supabase's before)
 SUPABASE_URL=https://<project>.supabase.co
 SUPABASE_ANON_KEY=...
 FRONTEND_ORIGIN=https://<the site>
@@ -356,6 +356,23 @@ read them. A new project gets a brief for every page to write (`write_briefs(lim
 24 Nov 2026: the user's live test had 5 of 7, and a free project has no next check); a weekly check writes five;
 `python -m app.admin briefs <project>` writes the missing ones. Measured on a 10-question free check: 62 s, $0.11 on Gemini (no Google Search). Tests: `tests/test_research.py`.
 
+**The website as AI's crawlers read it** (2–3 Dec 2026, the user's point 9: "what AI models in search are seeing in
+websites, how it is actually recommending their website, what is the important criteria for recommending, what pages are
+important"; they chose "Criteria + every page"; `app/website.py`, `runs.website`, served as the report's `website`). Up to
+40 of the client's own pages (the home page, the pages the answers cited, the pages with facts, then the sitemap's and the
+home page's links), plain HTTP without JavaScript as most AI crawlers read them; each page's title, description, H1,
+canonical, noindex, language, JSON-LD types, words, prices and phones in its text, the buyer answers citing it, and its
+problems by rule (`ISSUES`). Then two reading-model calls (two minutes each at most, `engines.read(..., seconds)`): the
+reasons AI gives in the check's answers when it names a business (each with an answer's own words and the businesses it
+was given for; a reason without a verbatim quote, a figure in its name or an unknown answer is dropped), and whether the
+client's pages state each (stated only with the page's own words on a page read; else a section to add, a number not on
+the site made "[…]"). Last, what to change, ranked by rule (`changes`): robots.txt shutting out AI, a site that reads as
+empty, pages that don't open, noindex, thin pages, the reasons not said (most answers first), no prices, no sitemap, the
+pages' titles, descriptions, H1s, structured data, llms.txt. Run after a project is saved (`fixes.after_creation`) and
+after every weekly check, after the research; `python -m app.admin website <project id>`. The crawl costs nothing (40
+pages in about 7 s); the two calls a few cents. In replay the pages are read and the model isn't asked (`criteriaStatus`
+"skipped"). Tests: `tests/test_website.py`.
+
 **The user's test of 23 Nov 2026.** A check that ends is saved as its account's project in the same transaction
 (`main._finish_and_save`, `projects.first_run_body`), and its `GET /first-runs/{id}` says `projectId`, so the page opens
 the dashboard; when it can't be saved (the website taken meanwhile, a plan's limit) it is only done, and "Save" on its
@@ -507,7 +524,7 @@ repository.
 - Gemini through a key (the Interactions API) has never run; through Vertex it has (15 Nov).
 - Supabase's own login (its email with the code) is written and was set aside on 15 Nov: its emails kept the
   default sign-in link, so this service sends the code itself. Google login is not written.
-- A browser on the server for the PDF; the report in Telegram; suggested questions; facts read from the
+- The PDF on the server (Chrome is installed since 29 Nov 2026 and waits for a rule in Vercel's Firewall); the report in Telegram; suggested questions; facts read from the
   website; leaving AI assistants ("ChatGPT", "Claude") out of the untracked brands; and everything else in
   `PLAN.md`.
 - A first run is done in a thread of the web process: fine for a start, a queue when there is traffic.

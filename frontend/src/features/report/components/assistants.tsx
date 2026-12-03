@@ -6,6 +6,7 @@ import { cn } from "@/shared/helpers/utils";
 import { shareOf, useCountWords } from "@/shared/hooks/use-count-words";
 import type { BrandView, Report, WaveMetrics } from "@/shared/types/api";
 import { BlockTitle, PercentBar, ReportCard, ReportTable, Share } from "./report-parts";
+import { VERSUS_TEXT, versusOf } from "./versus";
 import { isEngineKey } from "@/shared/constants";
 
 type Locale = "uz" | "ru" | "en";
@@ -60,7 +61,7 @@ export function Assistants({ report, metrics }: { report: Report; metrics: WaveM
                 <td>
                   <span className="flex items-center gap-3">
                     <PercentBar value={(shareOf(row.named, row.answers) ?? 0)} className="min-w-16 flex-1" />
-                    <Share k={row.named} n={row.answers} className="shrink-0 font-semibold whitespace-nowrap" />
+                    <Share k={row.named} n={row.answers} className={cn("shrink-0 font-bold whitespace-nowrap", VERSUS_TEXT[versusOf(row.named, row.top.ids.includes(brand.id) ? row.named : row.top.value)])} />
                   </span>
                 </td>
                 <td className="text-pretty">
@@ -68,7 +69,7 @@ export function Assistants({ report, metrics }: { report: Report; metrics: WaveM
                     <>
                       {words.names(row.top.ids.map(nameOf))}
                       {row.top.ids.includes(brand.id) && <span className="text-muted-foreground"> ({t("youLead")})</span>}
-                      <span className="text-muted-foreground tabular-nums">
+                      <span className={cn("tabular-nums", !row.top.ids.includes(brand.id) && row.top.value > row.named ? "font-semibold text-worse" : "text-muted-foreground")}>
                         {" "}
                         · {t("leaderNamed", { count: row.top.value, total: row.answers })}
                         {row.top.ids.length > 1 && ` · ${t("tied")}`}

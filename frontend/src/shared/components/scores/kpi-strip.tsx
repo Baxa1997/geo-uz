@@ -17,7 +17,15 @@ export interface Kpi {
   change?: { amount: string; better: boolean } | null;
   /** A quieter figure after the number, e.g. its share: "42%". */
   note?: string;
+  /**
+   * The number's color (2 Dec 2026, the user: "numbers are not colored and not visible"): the client's own in its color
+   * (`you`, the default), green or red where the number itself is good or bad news, `plain` for a count of something
+   * else (answers, searches).
+   */
+  tone?: "you" | "better" | "worse" | "plain";
 }
+
+const TONE_TEXT = { you: "text-you", better: "text-better", worse: "text-worse", plain: "text-foreground" } as const;
 
 // Written out so Tailwind finds them: how many columns the last number spans at 2, 3 and 5 per line
 const SPAN_2 = ["", "col-span-2"];
@@ -39,7 +47,7 @@ export function KpiStrip({ items, className }: { items: Kpi[]; className?: strin
     <div data-tour="kpis" className={cn("@container overflow-hidden rounded-xl bg-card ring-1 ring-foreground/10", className)}>
       {/* Every cell draws its left and top border; the ones on the outer edges fall outside and are clipped */}
       <dl className="-mt-px -ml-px grid grid-cols-2 @xl:grid-cols-3 @4xl:grid-cols-5">
-        {items.map(({ key, label, hint, value, lead, change, note }, index) => (
+        {items.map(({ key, label, hint, value, lead, change, note, tone = "you" }, index) => (
           <div
             key={key}
             className={cn("flex min-w-0 flex-col gap-1.5 border-t border-l px-4 py-3.5", index === items.length - 1 && lastSpan(items.length))}
@@ -49,7 +57,7 @@ export function KpiStrip({ items, className }: { items: Kpi[]; className?: strin
               <InfoTip label={t("about", { label })}>{hint}</InfoTip>
             </dt>
             <dd className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <span className="flex min-w-0 items-center gap-1.5 text-2xl font-semibold tracking-tight tabular-nums">
+              <span className={cn("flex min-w-0 items-center gap-1.5 text-2xl font-bold tracking-tight tabular-nums", value === null ? "" : TONE_TEXT[tone])}>
                 {lead}
                 <span className="truncate">{value ?? <span className="text-muted-foreground">—</span>}</span>
               </span>

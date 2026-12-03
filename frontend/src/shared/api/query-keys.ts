@@ -4,6 +4,7 @@ export const queryKeys = {
   promptSuggestions: (projectId: string) => ["projects", projectId, "prompt-suggestions"] as const,
   topics: (projectId: string) => ["projects", projectId, "topics"] as const,
   rerun: (projectId: string) => ["projects", projectId, "rerun"] as const,
+  actions: (projectId: string) => ["projects", projectId, "actions"] as const,
   snapshot: (domain: string) => ["snapshot", domain] as const,
   runProgress: (runId: string) => ["runs", runId, "progress"] as const,
   firstRun: (runId: string) => ["first-runs", runId] as const,

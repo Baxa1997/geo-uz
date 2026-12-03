@@ -83,7 +83,7 @@ export function ExecutiveSummary({
               {instead.map((row) => (
                 <li key={row.key} className="flex items-baseline gap-1.5">
                   <span className="font-medium">{row.name}</span>
-                  <Share k={row.answers} n={providers.answers} text={t("summary.insteadCount", { count: row.answers, total: providers.answers })} className="text-muted-foreground" />
+                  <Share k={row.answers} n={providers.answers} text={t("summary.insteadCount", { count: row.answers, total: providers.answers })} className="font-semibold text-worse" />
                 </li>
               ))}
             </ul>

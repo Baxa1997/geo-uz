@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from sqlalchemy import select
 from sqlalchemy.orm import Session as Db
 
-from . import domains, engines, metrics, projects, research
+from . import domains, engines, metrics, projects, research, website
 from .db import Action, Answer, Brand, Mention, Project, Prompt, Run, SessionLocal, WrongFact, now
 from .engines import web
 from .firstrun import STR, arr, obj
@@ -509,6 +509,9 @@ def after_creation(project_id: str, run_id: str) -> None:
 
         if not settings.first_run_replay:
             research.research(project_id, run_id)
+        # The website as AI's crawlers read it, what AI looks for and what to change (2 Dec 2026); its pages are read in a
+        # replay too, its model asked only in a live check
+        website.analyse(project_id, run_id)
         with SessionLocal() as db:
             project = db.get(Project, project_id)
             if project:

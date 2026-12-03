@@ -93,7 +93,7 @@ export function ScopeCard({ scope }: { scope: WaveScope }) {
         </ul>
       ),
     },
-    { key: "notTracked", label: t("notTracked"), value: scope.not_tracked.map((engine) => t(`notTrackedNames.${engine === "yandex" ? "yandex" : "google_ai_overviews"}`)).join(", ") },
+    { key: "notTracked", label: t("notTracked"), value: scope.not_tracked.filter((engine) => engine !== "yandex").map(() => t("notTrackedNames.google_ai_overviews")).join(", ") },
     {
       key: "questions",
       label: t("questions"),

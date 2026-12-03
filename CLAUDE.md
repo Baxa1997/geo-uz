@@ -58,7 +58,7 @@ something on the website.
   set (`backend/app/billing.py`); until then, and for Enterprise, a plan is switched on by hand (`python -m app.admin
   plan`). The table is in `PLAN.md`.
 
-## Where the project stands (26 November 2026)
+## Where the project stands (3 December 2026)
 
 Read this section first in a new session: it says what exists, how to run it, and where to go on. The entries
 under "Done" hold the detail, newest first.
@@ -80,7 +80,12 @@ under "Done" hold the detail, newest first.
    `backend/pilot/` from a brief (`backend/pilot/README.md`). Run for real for the first client; on hold until
    the platform's flow is set up (the user, 14 Nov).
 
-**The latest work (22–26 Nov), each merged, pushed and deployed, each waiting for the user's look** (entries
+**The latest work (2–3 Dec), on the branch `feedback-2-dec`, not committed:** the user's list of 2 Dec: the website as AI
+reads it with what AI looks for and what to change (a report section and a page), the report and the pages' numbers in
+color, the next check's countdown, tours only from their button, the logout loader, the Actions badge, Yandex removed;
+AI Overview and the "2/2" question wait for SSH to the server ("Done", 3 Dec).
+
+**The work of 22–26 Nov, each merged, pushed and deployed, each waiting for the user's look** (entries
 under "Done", newest first): the customers' market read from the website, and websites we can't read, with the two
 owners concerned emailed on 26 Nov and what stops AI from reading a website first in every plan (25–26 Nov); the
 team's admin page; the queue's page moving on by itself; 10 free checks a day, the queue asked by the server every
@@ -142,6 +147,11 @@ waits for their look. The open work, in the order the user picks (ask as a short
    are built: 22–24 Nov).
 
 **Waiting on the user (ask once, don't block on it):**
+
+- (3 Dec) SSH to the server for this session (a Bash permission rule for `ssh -i ~/.ssh/geo_contabo …`): points 1 and 4
+  of the list of 2 Dec need it (the two answers behind the report's "2/2"; AI Overview on the server). The DataForSEO API
+  password reset into `backend/.env.server` before AI Overview goes on. One paid call of a few cents to try what AI looks
+  for (`python -m app.admin website <project>` on a live check), when the user chooses.
 
 - (30 Nov) For the list of 30 Nov: a top-up of the OpenAI balance before the 15 + 15 first check goes live (about $0.66
   of each free check is ChatGPT's; the balance was about $2 on 22 Nov); a DataForSEO account for Google's AI Overview
@@ -266,7 +276,50 @@ that is committed.
    time: a branch for the work, a commit, a merge into `main`, and a push of both. Before any commit, check
    that no key and no client's name is in it.
 
-## Done (newest first; the latest of 30 November 2026)
+## Done (newest first; the latest of 3 December 2026)
+
+- **Built, waiting for the user's look: the user's list of 2 Dec (eleven points), on the branch `feedback-2-dec`; not
+  committed.** The user, after "read the docs": (1) a question the report counted as naming their brand ("2/2") didn't name
+  it when they asked ChatGPT; (2) logout froze the site; (3) the tours shouldn't start by themselves; (4) "make the AI
+  overview work"; (5) the time left to the next check in the place of "Checked once", and Rerun in its own color; (6)
+  Yandex "soon" removed; (7) a report more readable, with what to change for SEO and GEO; (8) facts and numbers not
+  colored and hard to see; (9) "super useful info about the client's website": every page as AI reads it, what AI looks
+  for when it recommends, the important pages, what to improve; (10) a first report that makes a strong first impression;
+  (11) a red badge on Actions. Asked, the user chose "Criteria + every page" (9), "Go through them yourself" (8), "Trial
+  days left" (5) and navy for Rerun; then, after one part restyled before and after, "Yes, every page", and "Yes, build
+  it" for the plan of (9). Done: (2) "Logging out…" in the middle of the screen from the click until the login page
+  (`LoggingOut`, both logout buttons); (3) a page's tour opens only from its book button (`PageTour`, Harakatlar's own
+  too; the account's memory of tours removed from the frontend, `seen_tours` left on the backend unused); (5) the bar says
+  "Next check in 3d 4h", counted to the minute in the browser (the date on hover), a trial "Trial · 5 days left", then
+  "Trial ended · choose a plan", an unpaid or cancelled plan "Checks paused"; Rerun is the navy `brand` button; (6) Yandex
+  out of `ENGINES`, the landing's tiles (three now), its texts and FAQ, the scope card's "not checked yet" and the
+  backend's `NOT_TRACKED` (the landing keeps StatCounter's "Yandex has 22%", a market figure); (11) a red count of the
+  actions to do beside Actions in the sidebar, on its icon when the sidebar is folded, refreshed when an action changes;
+  (8) the report's numbers in color: the client's counts in its color, each area of the decision brief and each key
+  figure green, red or plain against the strongest competitor with a tag ("Rival ahead · 4/10"), the questions
+  competitors hold in red, the names AI chose instead in red, the top finding's line red or green, the assistants'
+  counts, the competitors' list, the topics' counts and the questions' badges the same; in the app the KPI strip's
+  numbers in the client's color or green and red where they are good or bad news (`Kpi.tone`), Questions' "named you",
+  Hisobotlar's register (`features/report/components/versus.tsx`; a comparison computed from the data object, not the
+  status per area the user dropped on 21 Nov); (9, 7, 10) the website as AI's crawlers read it (`backend/app/website.py`,
+  `runs.website`, served as `Report.website`): up to 40 of the client's pages, the sitemap's and the home page's links,
+  without JavaScript, each with its title, description, H1, structured data, language, words, prices and phones in the
+  text, the answers citing it and its problems; what AI looks for when it names a business in the field, read from the
+  check's answers by the reading model, each reason with an answer's own words and the businesses it was given for, and
+  whether the client's pages say it with the page's own words, or a section to add with blanks for the client's facts
+  (every quote checked word for word in code, a number not on the site made a blank); what to change, ranked by rule
+  (access, the reasons not said, then the search basics grouped with their pages). Run after a project is saved and after
+  every weekly check, after the research; `python -m app.admin website <project>`. Shown as the report's section 7, "Your
+  website as AI sees it", and the app's new page "Your website" under Improve (`/projects/[id]/website`, with its tour),
+  in the three languages. Crawled for real on the local project's site: 40 pages in 7 seconds, a page of its sitemap
+  answering 404, nine weak titles. Tests: `pytest` 117 pass (5 new, `test_website.py`: stand-in pages and model), `-m
+  page` 20 pass; type check and linter clean. Looked at on this computer: the bar, the badge, the logout, the landing's
+  tiles, the report's restyled sections and the new page in English and Russian on desktop and Uzbek and Russian at
+  390px (with stand-in reasons on the local check, removed after); nothing wider than the screen. Not done: (1) and (4),
+  which need SSH to the server (refused by this session's permission check): reading the two answers behind the "2/2",
+  and turning AI Overview on (the DataForSEO login in the server's `.env`, `google_aio` in `ANSWER_ENGINES`, the public
+  pages' "soon"). Not tried: the reasons with a real model (a paid call of a few cents, the user's to choose). No new
+  variable; a new column `runs.website`, added at start.
 
 - **Built, waiting for the user's look: the questions written like real people's (30 Nov), on the branch
   `human-questions`; merged, pushed and deployed the same day, when the user said "commit, push and deploy" (backend
