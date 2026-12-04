@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { cache } from "react";
+import { AnswersMayDiffer } from "@/shared/components/answers/answers-may-differ";
 import { FilteredEmpty } from "@/shared/components/filtered-empty";
 import { NoData } from "@/shared/components/no-data";
 import { Page } from "@/shared/components/page";
@@ -110,6 +111,7 @@ export default async function AnswersPage({ params, searchParams }: Props) {
           { key: "searched", label: tAnswers("kpi.searched"), hint: tAnswers("kpi.searchedHint"), value: String(searched), note: share(searched), tone: "plain" },
         ]}
       />
+      <AnswersMayDiffer collectedAt={report.method.collectedAt} />
       <AnswersTable
         // Keyed: a link to another question or site opens it, even from this same page
         key={`${promptId}:${source}`}

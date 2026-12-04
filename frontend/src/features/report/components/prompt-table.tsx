@@ -8,6 +8,7 @@ import { answersNaming, namedBrands } from "@/shared/helpers/scores";
 import { cn } from "@/shared/helpers/utils";
 import { PROMPT_LANGUAGES } from "@/shared/constants";
 import type { Brand, PromptLanguage, PromptResult, Tone } from "@/shared/types/api";
+import { AnswersMayDiffer } from "@/shared/components/answers/answers-may-differ";
 import { AnswerViewer } from "@/shared/components/scores/answer-viewer";
 import { NamedBrandChips } from "@/shared/components/scores/named-brand-chips";
 import { ToneIcon } from "@/shared/components/scores/tone-icon";
@@ -23,7 +24,7 @@ const TONES: Tone[] = ["positive", "neutral", "negative"];
  * can be opened: a line says that every answer is printed in full, word for word, in the evidence section
  * (Phase 0 item 0.5; until then each printed here by its beginning, the user's request of 16 Nov 2026).
  */
-export function PromptTable({ results, brands, youId }: { results: PromptResult[]; brands: Brand[]; youId: string }) {
+export function PromptTable({ results, brands, youId, collectedAt }: { results: PromptResult[]; brands: Brand[]; youId: string; collectedAt: string }) {
   const t = useTranslations("Prompts");
   const paper = useTranslations("Report.appendix");
   const [filter, setFilter] = useState<Filter>("all");
@@ -41,6 +42,7 @@ export function PromptTable({ results, brands, youId }: { results: PromptResult[
 
   return (
     <div className="flex flex-col gap-3">
+      <AnswersMayDiffer collectedAt={collectedAt} paper />
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="print:hidden">
           <FilterChips
