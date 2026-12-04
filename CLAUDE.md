@@ -82,7 +82,11 @@ under "Done" hold the detail, newest first.
 
 **The latest work (3 Dec), on the branch `chatgpt-may-differ`, merged and pushed on 4 Dec (frontend only; Vercel
 deploys from the push):** a note wherever answers are counted
-and read, saying why the owner's own ChatGPT or Gemini may answer differently ("Done", 3 Dec).
+and read, saying why the owner's own ChatGPT or Gemini may answer differently ("Done", 3 Dec). **Seen right after the
+push (4 Dec, 01:09 UTC): the whole site is down.** www.seenovai.com answers every page with Vercel's "402 Payment
+required, `DEPLOYMENT_DISABLED`" (`x-vercel-error`), Vercel's own stop on the account (a plan's usage limit or a
+payment), not a failed build; the backend answers (`/health` 200). The login, the reports' and snapshots' links and
+the emails' links all go through the site. Waiting on the user: Vercel's dashboard, the team's Usage and Billing.
 
 **The work of 2–3 Dec, on the branch `feedback-2-dec`, merged, pushed and deployed on 3 Dec:** the user's list of 2 Dec: the website as AI
 reads it with what AI looks for and what to change (a report section and a page), the report and the pages' numbers in
@@ -151,6 +155,10 @@ waits for their look. The open work, in the order the user picks (ask as a short
    are built: 22–24 Nov).
 
 **Waiting on the user (ask once, don't block on it):**
+
+- (4 Dec, urgent) The site is down: Vercel answers www.seenovai.com with "402 Payment required, `DEPLOYMENT_DISABLED`".
+  Vercel's dashboard (the team's Usage and Billing) says why: a plan's usage limit reached or a payment due. Once it is
+  back, the push of 4 Dec (`chatgpt-may-differ`) goes live with it.
 
 - (3 Dec) DataForSEO: its API password reset (it passed through the chat) and money added (about $0.82 left, about 14 free
   checks with AI Overview); the new password into `backend/.env.server`, then copied to the server.
