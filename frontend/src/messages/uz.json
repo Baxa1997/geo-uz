@@ -40,6 +40,10 @@
     "label": "{engine} · {webSearch, select, yes {veb-qidiruv bilan} other {veb-qidiruvsiz}} · har savolga {samples} ta javob · {date}",
     "title": "Usul"
   },
+  "AnswersMayDiffer": {
+    "title": "Oʻzingizdagi ChatGPT yoki Gemini boshqacha javob berishi mumkin",
+    "text": "Bu — {date} kuni olgan aynan oʻsha javoblarimiz: har bir savol yangi mijoz kabi noldan, akkauntsiz va oldingi suhbatlarsiz soʻralgan. Sizning ilovangiz boshqa modelda ishlashi, qayerdaligingizni va avval nima soʻraganingizni bilishi yoki internetda qidirmasdan javob berishi mumkin; har bir yordamchi esa har safar javobini oʻzgartiradi. Shuning uchun sizga kelgan bitta javob farq qilishi mumkin; bu yerdagi raqamlar koʻp javoblar boʻyicha umumiy manzarani hisoblaydi."
+  },
   "Tone": {
     "positive": "Ijobiy",
     "neutral": "Neytral",
@@ -3629,7 +3633,8 @@
       "searches": "AI qidirgan",
       "noSearches": "Internetdan qidirmagan.",
       "viewAll": "Hammasi: {count} ta",
-      "viewLess": "Kamroq koʻrsatish"
+      "viewLess": "Kamroq koʻrsatish",
+      "exact": "Bu yordamchi {date} kuni bizga aynan shunday javob bergan; savol yangi mijoz kabi noldan soʻralgan. Sizning ilovangiz boshqacha javob berishi mumkin: boshqa model, joylashuvingiz va oldingi suhbatlaringiz yoki internetda qidirmaslik sabab, javoblar esa har safar oʻzgaradi."
     }
   },
   "Kpi": {

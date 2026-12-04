@@ -5,6 +5,7 @@ import { ArrowLeftIcon as ArrowLeft } from "@phosphor-icons/react/dist/ssr/Arrow
 import { ArrowRightIcon as ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import { ArrowUpRightIcon as ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
 import { GlobeIcon as Globe } from "@phosphor-icons/react/dist/ssr/Globe";
+import { InfoIcon as Info } from "@phosphor-icons/react/dist/ssr/Info";
 import { ListNumbersIcon as ListOrdered } from "@phosphor-icons/react/dist/ssr/ListNumbers";
 import { MapPinIcon as MapPin } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { MagnifyingGlassIcon as Search } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
@@ -149,6 +150,7 @@ function Conversation({
   const engines = useTranslations("Engines");
   const messages = useMessages();
   const locale = useLocale();
+  const timeZone = useTimeZone() ?? TIME_ZONE;
   const { result, answer } = row;
   const brands: Brand[] = [project.brand, ...project.competitors];
 
@@ -201,6 +203,11 @@ function Conversation({
               <AnswerMarkdown answer={answer} brands={brands} youId={project.brand.id} />
             </div>
           </div>
+          {/* The owner checks it in their own app and gets another answer (the user, 2 Dec 2026): say why here */}
+          <p data-note="answers-may-differ" className="flex items-start gap-1.5 border-t pt-4 text-xs text-pretty text-muted-foreground">
+            <Info aria-hidden className="mt-px size-3.5 shrink-0" />
+            {t("exact", { date: formatLongDate(collectedAt, locale, timeZone) })}
+          </p>
           {/* On phones the details come under the answer */}
           <div className="border-t pt-5 md:hidden">
             <Details key={`${result.prompt.id}:${answer.sample}`} row={row} project={project} collectedAt={collectedAt} />

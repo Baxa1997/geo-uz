@@ -98,7 +98,7 @@ export function ReportBody({
     actions: <Recommendations report={report} actions={actions} />,
     method: <Method report={report} metrics={metrics} />,
     glossary: <Glossary />,
-    appendix: <PromptTable results={report.prompts} brands={[brand, ...competitors]} youId={brand.id} />,
+    appendix: <PromptTable results={report.prompts} brands={[brand, ...competitors]} youId={brand.id} collectedAt={report.method.collectedAt} />,
     evidence: <Evidence wave={wave.wave} brands={[brand, ...competitors]} youId={brand.id} />,
   };
   // The summary and the definitions say what they are without a line under their title

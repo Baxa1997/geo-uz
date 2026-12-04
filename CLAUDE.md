@@ -80,7 +80,11 @@ under "Done" hold the detail, newest first.
    `backend/pilot/` from a brief (`backend/pilot/README.md`). Run for real for the first client; on hold until
    the platform's flow is set up (the user, 14 Nov).
 
-**The latest work (2–3 Dec), on the branch `feedback-2-dec`, merged, pushed and deployed on 3 Dec:** the user's list of 2 Dec: the website as AI
+**The latest work (3 Dec), on the branch `chatgpt-may-differ`, merged and pushed on 4 Dec (frontend only; Vercel
+deploys from the push):** a note wherever answers are counted
+and read, saying why the owner's own ChatGPT or Gemini may answer differently ("Done", 3 Dec).
+
+**The work of 2–3 Dec, on the branch `feedback-2-dec`, merged, pushed and deployed on 3 Dec:** the user's list of 2 Dec: the website as AI
 reads it with what AI looks for and what to change (a report section and a page), the report and the pages' numbers in
 color, the next check's countdown, tours only from their button, the logout loader, the Actions badge, Yandex removed,
 Google's AI Overview asked in every check, and the "2/2" question answered ("Done", 3 Dec).
@@ -275,6 +279,19 @@ that is committed.
    that no key and no client's name is in it.
 
 ## Done (newest first; the latest of 3 December 2026)
+
+- **Built, waiting for the user's look: "Your own ChatGPT or Gemini may answer differently" (3 Dec), on the branch
+  `chatgpt-may-differ`; merged and pushed on 4 Dec, when the user said "commit, push" (frontend only).** After "what is next" the user chose it of four: point 1 of their list of 2 Dec (their own
+  ChatGPT didn't name the brand the report counted in "2/2") is a question every owner will ask. A note says where the
+  answers are counted and read: the report's section "All questions and answers" (in its paper look, printed too), the
+  Answers page under its numbers, and the first check's answers tab: these are the exact answers we got on that date,
+  each question asked fresh as a new customer (no account, no past chats); the owner's app may use another model, know
+  their place and past chats, or skip the web search, and answers change between asks, so the numbers count the pattern
+  over many answers (`AnswersMayDiffer`, `shared/components/answers/answers-may-differ.tsx`; texts `AnswersMayDiffer`).
+  An opened answer (`ChatDialog`) says the same in one line under it (`AnswersPage.dialog.exact`). Looked at on this
+  computer: the report in English on desktop and Uzbek at 390px (nothing wider than the screen), the Answers page and
+  an opened answer in Russian, the first check's answers tab in English. Type check and linter clean; `pytest -m page`
+  20 pass. No new variable, no backend change.
 
 - **Built, waiting for the user's look: the user's list of 2 Dec (eleven points), on the branch `feedback-2-dec`; merged,
   pushed and deployed on 3 Dec.** The user, after "read the docs": (1) a question the report counted as naming their brand ("2/2") didn't name

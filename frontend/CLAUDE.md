@@ -939,6 +939,11 @@ from the check's data object (`WaveMetrics`), each with what it is counted over 
   competitors hold and the names AI chose instead in red, the client's in green. A comparison computed from the data
   object, never a grade: the areas still have no status (21 Nov 2026). In the app the KPI strip's numbers take the
   client's color, or green and red where the number is good or bad news (`Kpi.tone`).
+- why the owner's own app may answer differently (3 Dec 2026, the user's "2/2" that their ChatGPT didn't repeat):
+  `AnswersMayDiffer` (shared/components/answers) stands over every list of answers that counts them: the report's
+  "All questions and answers" (`paper`, printed too), the Answers page and the first check's answers tab; the opened
+  answer (`ChatDialog`) says it in one line. Exact answers on that date, asked fresh as a new customer; the app may use
+  another model, the owner's place and chats, or no search, and answers change between asks.
 - the Free Snapshot (Phase 0 item 0.8): `/[locale]/snapshot/[firstRunId]` (`features/report/pages/snapshot-page.tsx`,
   `components/snapshot.tsx`; public, like the report's link): what was asked and the single-run note, who holds each
   question, who appeared (every tracked brand first, then the others named most, marked "unverified"), the top

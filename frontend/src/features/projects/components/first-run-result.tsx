@@ -5,6 +5,7 @@ import { InfoIcon as Info } from "@phosphor-icons/react/dist/ssr/Info";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useLocale, useMessages, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
+import { AnswersMayDiffer } from "@/shared/components/answers/answers-may-differ";
 import { BrandViewCard } from "@/shared/components/brand-view";
 import { EngineIcon } from "@/shared/components/engine-icon";
 import { Hint } from "@/shared/components/hint";
@@ -253,23 +254,28 @@ export function FirstRunResultView({ result, runId, onAgain, who }: { result: Fi
             </ul>
           )}
           {tab === "answers" && (
-            <ul className="divide-y">
-              {result.prompts.flatMap((item) =>
-                item.answers.map((answer) => (
-                  <li key={`${item.prompt.id}-${answer.engine}-${answer.sample}`} className="flex flex-col gap-1.5 px-4 py-3.5 sm:px-5">
-                    <p className="flex items-start justify-between gap-3 text-sm font-medium text-pretty">
-                      {item.prompt.text}
-                      <span className="shrink-0 rounded-full border px-2 py-0.5 text-xs font-normal text-muted-foreground">{result.engines.find((engine) => engine.engine === answer.engine)?.name ?? answer.engine}</span>
-                    </p>
-                    {/* The beginning as plain words: the answers come with Markdown's marks */}
-                    <p className="line-clamp-3 text-sm text-pretty text-muted-foreground">{answer.text.slice(0, 600).replace(/[*#|`]+|-{2,}/g, " ").replace(/\s+/g, " ")}</p>
-                    <p className={cn("text-xs font-medium", answer.mentions.some((mention) => mention.brandId === result.brand.id) ? "text-positive" : "text-muted-foreground")}>
-                      {t(answer.mentions.some((mention) => mention.brandId === result.brand.id) ? "answerNamed" : "answerNotNamed")}
-                    </p>
-                  </li>
-                )),
-              )}
-            </ul>
+            <>
+              <div className="px-4 pt-3.5 sm:px-5">
+                <AnswersMayDiffer collectedAt={result.method.collectedAt} />
+              </div>
+              <ul className="divide-y">
+                {result.prompts.flatMap((item) =>
+                  item.answers.map((answer) => (
+                    <li key={`${item.prompt.id}-${answer.engine}-${answer.sample}`} className="flex flex-col gap-1.5 px-4 py-3.5 sm:px-5">
+                      <p className="flex items-start justify-between gap-3 text-sm font-medium text-pretty">
+                        {item.prompt.text}
+                        <span className="shrink-0 rounded-full border px-2 py-0.5 text-xs font-normal text-muted-foreground">{result.engines.find((engine) => engine.engine === answer.engine)?.name ?? answer.engine}</span>
+                      </p>
+                      {/* The beginning as plain words: the answers come with Markdown's marks */}
+                      <p className="line-clamp-3 text-sm text-pretty text-muted-foreground">{answer.text.slice(0, 600).replace(/[*#|`]+|-{2,}/g, " ").replace(/\s+/g, " ")}</p>
+                      <p className={cn("text-xs font-medium", answer.mentions.some((mention) => mention.brandId === result.brand.id) ? "text-positive" : "text-muted-foreground")}>
+                        {t(answer.mentions.some((mention) => mention.brandId === result.brand.id) ? "answerNamed" : "answerNotNamed")}
+                      </p>
+                    </li>
+                  )),
+                )}
+              </ul>
+            </>
           )}
         </div>
 

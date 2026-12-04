@@ -40,6 +40,10 @@
     "label": "{engine} · {webSearch, select, yes {with web search} other {without web search}} · {samples, plural, one {# answer} other {# answers}} per question · {date}",
     "title": "Method"
   },
+  "AnswersMayDiffer": {
+    "title": "Your own ChatGPT or Gemini may answer differently",
+    "text": "These are the exact answers we got on {date}, each question asked fresh, as a new customer would ask it: no account, no past chats. Your app may use another model, know where you are and what you asked before, or answer without searching the web, and every assistant changes its answer from one ask to the next. So the one answer you get can differ; what the numbers here count is the pattern over many answers."
+  },
   "Tone": {
     "positive": "Positive",
     "neutral": "Neutral",
@@ -3629,7 +3633,8 @@
       "searches": "What AI searched",
       "noSearches": "It didn’t search the web.",
       "viewAll": "View all {count}",
-      "viewLess": "Show fewer"
+      "viewLess": "Show fewer",
+      "exact": "Word for word, as this assistant answered us on {date}, asked fresh like a new customer. Your own app may answer differently: another model, your location and past chats, or no web search, and answers change from one ask to the next."
     }
   },
   "Kpi": {
