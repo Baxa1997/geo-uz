@@ -64,8 +64,9 @@ Read this section first in a new session: it says what exists, how to run it, an
 under "Done" hold the detail, newest first.
 
 **Three parts, all on `main` (GitHub: LucidSoftware-tech/Seenova-AI, a public repository, since 5 Dec 2026; every branch
-was pushed there from Baxa1997/geo-uz, kept as the remote `geo-uz` and not archived; Vercel is still connected to the old
-one), every branch merged:**
+was pushed there from Baxa1997/geo-uz, kept as the remote `geo-uz` and not archived; the site's Vercel project,
+`seenova-ai`, serves it since 5 Dec; a push to it is made as LucidSoftware-tech, "Waiting on the user"), every branch
+merged:**
 
 1. **`frontend/`: a Next.js 16 app, every page built, in three languages.** With
    `NEXT_PUBLIC_LIVE=auth,first-run,projects` (this computer) a real account's pages read and write the backend;
@@ -82,13 +83,22 @@ one), every branch merged:**
    `backend/pilot/` from a brief (`backend/pilot/README.md`). Run for real for the first client; on hold until
    the platform's flow is set up (the user, 14 Nov).
 
-**The latest work (3 Dec), on the branch `chatgpt-may-differ`, merged and pushed on 4 Dec (frontend only; Vercel
-deploys from the push):** a note wherever answers are counted
-and read, saying why the owner's own ChatGPT or Gemini may answer differently ("Done", 3 Dec). **Seen right after the
-push (4 Dec, 01:09 UTC): the whole site is down.** www.seenovai.com answers every page with Vercel's "402 Payment
-required, `DEPLOYMENT_DISABLED`" (`x-vercel-error`), Vercel's own stop on the account (a plan's usage limit or a
-payment), not a failed build; the backend answers (`/health` 200). The login, the reports' and snapshots' links and
-the emails' links all go through the site. Waiting on the user: Vercel's dashboard, the team's Usage and Billing.
+**The latest work (5 Dec), on the branch `aio-filter`, not committed:** a full first check on the live site with all
+three assistants, and four fixes it found, the main one choosing Google AI Overview on a page ("Done", 5 Dec).
+
+**The work before it (5 Dec), on the branch `vercel-defaults`, merged and pushed to both repositories:** a build on
+Vercel that lacks one of the site's three variables takes the live site's value (`frontend/next.config.ts`,
+`LIVE_SITE`; `ENVIRONMENT.md`), a value set in Vercel still winning. Why: on 4 Dec at 01:09 UTC Vercel stopped the old
+project ("402 Payment required, `DEPLOYMENT_DISABLED`": its own stop on the account, not a failed build); the user
+moved the site to a new Vercel project, `seenova-ai`, from the new repository, whose first build (5 Dec, 09:39 UTC) had
+none of the three variables, so the site sent its backend calls to `localhost:8000` (Vercel's 404
+`DNS_HOSTNAME_RESOLVED_PRIVATE`): nobody could log in from at least 4 Dec 01:09 UTC to 5 Dec 10:11 UTC. The user then set the three
+(Production) and pushed `main` to the new repository as LucidSoftware-tech; the site rebuilt a minute later, and since
+10:11 UTC the login reaches the backend (checked: `/api/backend/auth/me` 401 without a session, `/api/backend/health`
+200, the pages in the three languages 200, the three values built into the live scripts).
+
+**The work of 3 Dec, on the branch `chatgpt-may-differ`, merged and pushed on 4 Dec, live since 5 Dec:** a note wherever
+answers are counted and read, saying why the owner's own ChatGPT or Gemini may answer differently ("Done", 3 Dec).
 
 **The work of 2–3 Dec, on the branch `feedback-2-dec`, merged, pushed and deployed on 3 Dec:** the user's list of 2 Dec: the website as AI
 reads it with what AI looks for and what to change (a report section and a page), the report and the pages' numbers in
@@ -158,26 +168,18 @@ waits for their look. The open work, in the order the user picks (ask as a short
 
 **Waiting on the user (ask once, don't block on it):**
 
-- (5 Dec) A Vercel project from the new repository (LucidSoftware-tech/Seenova-AI): Root Directory `frontend`, framework
-  Next.js, the three variables of `ENVIRONMENT.md` (`NEXT_PUBLIC_API_URL=https://geo-api.shopsready.com`,
-  `NEXT_PUBLIC_USE_MOCKS=true`, `NEXT_PUBLIC_LIVE=auth,first-run,projects`), then www.seenovai.com and seenovai.com
-  moved to it from the old project, and Web Analytics switched on. `FRONTEND_ORIGIN` on the server stays as it is while
-  the domain is the same.
-- (4 Dec, urgent) The site was down: Vercel answered www.seenovai.com with "402 Payment required,
-  `DEPLOYMENT_DISABLED`"; the user chose to settle it in Vercel. Back on 5 Dec at 09:39 UTC, with the push of 4 Dec
-  live, but **built without Vercel's three variables** (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_USE_MOCKS`,
-  `NEXT_PUBLIC_LIVE`: none is inlined in its scripts): `/api/backend/*` goes to `localhost:8000` and Vercel answers 404
-  `DNS_HOSTNAME_RESOLVED_PRIVATE`, so the login and every project page fail. Built on the branch `vercel-defaults`
-  (5 Dec), merged into `main` when the user said "commit, push", and pushed to `geo-uz` only: the new repository
-  refuses pushes from Baxa1997 (403, read-only there; the GitHub CLI's LucidSoftware-tech account can push, and
-  switching to it was refused by this session's permission check). The site didn't rebuild from `geo-uz` (6 min), so
-  the domain is the new Vercel project's: a push of `main` to `origin` as LucidSoftware-tech, or the three variables
-  set in that project, brings the login back. A build on Vercel without them takes the live site's values (`frontend/next.config.ts`,
-  `LIVE_SITE`; `ENVIRONMENT.md`), so a push brings the login back without touching Vercel. Checked: tsc and lint clean,
-  the config evaluated with and without `VERCEL=1` and with a value set.
+- (5 Dec) Pushing to the new repository: Baxa1997 can only read it (a push answers 403), and a session's permission
+  check refuses switching the GitHub CLI to its LucidSoftware-tech account, so the user runs a push to `origin`
+  themselves (`gh auth switch --user LucidSoftware-tech && git push origin main <branch>; gh auth switch --user Baxa1997`,
+  from the project's folder) until Baxa1997 has Write access there (the repository's Settings, Collaborators). The
+  remote `geo-uz` (the old repository) still takes Baxa1997's pushes; the site doesn't build from it.
+- (5 Dec) The new Vercel project `seenova-ai` serves www.seenovai.com with its three variables (Production) since
+  5 Dec. Not checked: Web Analytics switched on in it. The old project, stopped by Vercel on 4 Dec, can be removed when
+  the user is sure. `FRONTEND_ORIGIN` on the server stays as it is while the domain is the same.
 
-- (3 Dec) DataForSEO: its API password reset (it passed through the chat) and money added (about $0.82 left, about 14 free
-  checks with AI Overview); the new password into `backend/.env.server`, then copied to the server.
+- (3 Dec) DataForSEO: its API password reset (it passed through the chat) and money added ($0.74 left on 5 Dec, about 12
+  free checks with AI Overview at $0.06 each; nothing warns when it runs out); the new password into
+  `backend/.env.server`, then copied to the server.
 
 - (30 Nov) For the list of 30 Nov: a top-up of the OpenAI balance before the 15 + 15 first check goes live (about $0.66
   of each free check is ChatGPT's; the balance was about $2 on 22 Nov); a DataForSEO account for Google's AI Overview
@@ -302,7 +304,39 @@ that is committed.
    time: a branch for the work, a commit, a merge into `main`, and a push of both. Before any commit, check
    that no key and no client's name is in it.
 
-## Done (newest first; the latest of 3 December 2026)
+## Done (newest first; the latest of 5 December 2026)
+
+- **Docs, 5 Dec: Peec's facts checked again.** The user sent a summary of Peec AI ("some assumptions") and chose "Update
+  our Peec teardown". Checked against peec.ai/pricing and the news the same day: the prices stand ($95 / $245 / $495,
+  Enterprise custom, 15% off a year), the assistants are 3 of 9 now (Copilot gone; ERNIE, Bing AI Mode, Meta AI new), a
+  fourth costs $30–140 a month, $21M Series A (Nov 2025, Singular), about $29M raised, about $10M annualized revenue by
+  May 2026; the pricing page names no CMS or Linear integration. Written into the Peec teardown ("The company", "Pricing
+  side by side" with our plans of 22 Nov, the engine rows) and the competitor teardown's Peec row. Its point for
+  positioning: we cost about a third of Peec a month, but Peec gives about 5 times more answers per dollar, so we never
+  claim to be cheaper per answer.
+
+- **Tried, waiting for the user's look: a full first check on the live site with Google's AI Overview, and four fixes
+  it found (5 Dec), on the branch `aio-filter`, not committed.** After "what is next" the user chose "Test a full first
+  check" and, asked who logs in, "You do it all". A test account (a "+aio-test" address of the user's Seenova Gmail, so
+  its login codes reach their inbox) got a one-day session written into the server's database (only the token's hash
+  left this computer); a Tashkent clinic's website, readable without JavaScript and not a project before, went through
+  the live site's four steps in headless Chrome: the reading 2¼ min, 5 competitors found by the search, 15 questions,
+  6 brand questions, "We ask: ChatGPT, Gemini, Google AI Overview". The check, 10:27–10:31 UTC: 45 planned, 40
+  completed, 5 excluded (Google showed no AI Overview), 0 failed; ChatGPT 15 and 1 brand question, Gemini 15 and 2,
+  AI Overview 10 and 2; $1.57 in all with the reading (DataForSEO $0.06 of it); saved as the account's project, its
+  page opening the dashboard; then the website (38 pages, 5 criteria, 10 changes, $0.05), the research (0 questions:
+  the clinic is named in an answer to each), 10 actions; Gemini's writing model answered 429 and its reading model timed
+  out a few times, the stand-ins covering them. AI Overview shows in the live results, the Overview's switcher, the
+  report's scope card (with "Google showed no AI Overview for this search"), "Each AI assistant", the brand answers, the
+  evidence cards and the snapshot. Found and fixed: (1) choosing Google AI Overview on a page showed every assistant's
+  numbers: the page's filter took a word of letters and `google_aio` has an underscore (`parseReportFilters`, now
+  `isEngineKey`; the backend filtered right); (2) the scope card's "Not checked yet" stood with its heading alone once
+  every assistant is asked (now only when something is unchecked); (3) "(you)" after a tied pair in "Each AI assistant"
+  ("A and B (you)"; now "A (you) and B"); (4) the method said "a new conversation" for Google AI Overview too (its own
+  sentence now, `Report.method.assistantsAio`, three languages). Checked: tsc and lint clean; the filter parser run on
+  six values; a local report asked on ChatGPT alone in English and in Uzbek at 390px (the row kept, the method line as
+  before). Not yet looked at: the four fixes on the live site, which wait for the push; then the test's session is
+  removed (the account and its project stay). No new variable.
 
 - **Built, waiting for the user's look: "Your own ChatGPT or Gemini may answer differently" (3 Dec), on the branch
   `chatgpt-may-differ`; merged and pushed on 4 Dec, when the user said "commit, push" (frontend only).** After "what is next" the user chose it of four: point 1 of their list of 2 Dec (their own

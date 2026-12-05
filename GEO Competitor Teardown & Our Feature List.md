@@ -10,7 +10,7 @@ Oct 1, 2026 · @Bakhriddin
 
 **What only we do:** Uzbek and Russian prompts, local sources, Telegram reports, wrong-fact alerts, mystery-shopper conversations, and new-competitor alerts.
 
-**Price:** start below Otterly's $29 entry and far below Peec (€85) and Profound ($99), by tracking weekly instead of daily and focusing on ChatGPT first.
+**Price:** start below Otterly's $29 entry and far below Peec ($95) and Profound ($99), by tracking weekly instead of daily and focusing on ChatGPT first. (The plan of Oct 1. Since Nov 22, 2026 ours are $34.99 and $79.99 a month on ChatGPT, Gemini and Google's AI Overview: see `PLAN.md` and the Peec teardown's "Pricing side by side".)
 
 ## Feature matrix
 
@@ -93,7 +93,7 @@ For each feature: how the leaders do it, and our version.
 | Tool | Entry plan | Next plan |
 | --- | --- | --- |
 | Otterly | $29/mo: 15 prompts, 4 engines, daily | $189/mo: 100 prompts ([TMB](https://thatmarketingbuddy.com/pricing/otterly-ai)) |
-| Peec | €85/mo: about 50 prompts, 3 models | €205 and €425/mo; Advanced has 350 prompts ([geotoolbox](https://geotoolbox.ai/blog/what-is-peec-ai), [OMR](https://omr.com/en/reviews/product/peec-ai)) |
+| Peec | $95/mo: 50 prompts, 3 of 9 assistants, daily ([peec.ai/pricing](https://peec.ai/pricing), checked Dec 5, 2026; reviews had €85) | $245 and $495/mo; Advanced has 350 prompts; Enterprise custom |
 | Profound | $99/mo: ChatGPT only, 50 prompts, 1 seat | $399/mo: 3 engines, 100 prompts ([Trakkr](https://trakkr.ai/reviews/profound-review/features)) |
 | AthenaHQ | $295/mo | Custom ([AthenaHQ](https://athenahq.ai/comparison/scrunch)) |
 
