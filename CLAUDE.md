@@ -63,7 +63,9 @@ something on the website.
 Read this section first in a new session: it says what exists, how to run it, and where to go on. The entries
 under "Done" hold the detail, newest first.
 
-**Three parts, all on `main` (GitHub: Baxa1997/geo-uz, a public repository), every branch merged:**
+**Three parts, all on `main` (GitHub: LucidSoftware-tech/Seenova-AI, a public repository, since 5 Dec 2026; every branch
+was pushed there from Baxa1997/geo-uz, kept as the remote `geo-uz` and not archived; Vercel is still connected to the old
+one), every branch merged:**
 
 1. **`frontend/`: a Next.js 16 app, every page built, in three languages.** With
    `NEXT_PUBLIC_LIVE=auth,first-run,projects` (this computer) a real account's pages read and write the backend;
@@ -156,6 +158,11 @@ waits for their look. The open work, in the order the user picks (ask as a short
 
 **Waiting on the user (ask once, don't block on it):**
 
+- (5 Dec) A Vercel project from the new repository (LucidSoftware-tech/Seenova-AI): Root Directory `frontend`, framework
+  Next.js, the three variables of `ENVIRONMENT.md` (`NEXT_PUBLIC_API_URL=https://geo-api.shopsready.com`,
+  `NEXT_PUBLIC_USE_MOCKS=true`, `NEXT_PUBLIC_LIVE=auth,first-run,projects`), then www.seenovai.com and seenovai.com
+  moved to it from the old project, and Web Analytics switched on. `FRONTEND_ORIGIN` on the server stays as it is while
+  the domain is the same.
 - (4 Dec, urgent) The site is down: Vercel answers www.seenovai.com with "402 Payment required, `DEPLOYMENT_DISABLED`".
   Vercel's dashboard (the team's Usage and Billing) says why: a plan's usage limit reached or a payment due. Once it is
   back, the push of 4 Dec (`chatgpt-may-differ`) goes live with it.
