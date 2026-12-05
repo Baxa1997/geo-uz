@@ -1,4 +1,4 @@
-import { PROMPT_LANGUAGES } from "@/shared/constants";
+import { isEngineKey, PROMPT_LANGUAGES } from "@/shared/constants";
 import type { PromptLanguage, ReportFilters } from "@/shared/types/api";
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -16,7 +16,9 @@ export function parseReportFilters(params: SearchParams): ReportFilters {
   return {
     ...(isLanguage(language) ? { language } : {}),
     ...(typeof topic === "string" && topic ? { topic } : {}),
-    ...(typeof engine === "string" && /^[a-z]{2,20}$/.test(engine) ? { engine } : {}),
+    // An assistant the pages know. It was a word of letters, which dropped "google_aio" (5 Dec 2026): choosing
+    // Google AI Overview showed every assistant's numbers
+    ...(typeof engine === "string" && isEngineKey(engine) ? { engine } : {}),
   };
 }
 

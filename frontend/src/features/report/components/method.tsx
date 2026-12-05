@@ -39,12 +39,20 @@ export function Method({ report, metrics }: { report: Report; metrics: WaveMetri
   const { scope } = metrics;
   const date = (iso: string) => formatLongDate(iso, locale, timeZone);
   const previous = report.history.at(-2)?.collectedAt;
-  const names = scope.engines.map(({ engine }) => (isEngineKey(engine) ? engines(engine) : engine)).join(", ");
+  // The chat assistants get a new conversation each question; Google's AI Overview is a Google search (5 Dec 2026)
+  const chats = scope.engines.filter(({ engine }) => engine !== "google_aio");
+  const names = chats.map(({ engine }) => (isEngineKey(engine) ? engines(engine) : engine)).join(", ");
+  const asked = [
+    chats.length > 0 ? t("assistantsValue", { names }) : null,
+    scope.engines.some(({ engine }) => engine === "google_aio") ? t("assistantsAio") : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <Rows
       rows={[
-        { key: "assistants", label: t("assistants"), value: t("assistantsValue", { names }) },
+        { key: "assistants", label: t("assistants"), value: asked },
         { key: "runs", label: t("runs"), value: t("runsValue", { runs: scope.runs_per_prompt }) },
         {
           key: "checks",

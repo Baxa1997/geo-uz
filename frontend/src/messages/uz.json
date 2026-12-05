@@ -340,6 +340,7 @@
       "lead": "Raqamlar qanday yigʻilgani: hisobotni tekshirish va takrorlash mumkin boʻlishi uchun.",
       "assistants": "Qanday soʻralgan",
       "assistantsValue": "{names}: har bir savol yangi suhbatda, assistentning oʻz veb-qidiruvi yoqilgan holda. Har birining modeli va unga aytilgan joy yuqoridagi qamrov kartasida.",
+      "assistantsAio": "Google AI Overview: har bir savol Google’da oʻsha joydan qidiriladi va natijalar tepasidagi AI Overview soʻzma-soʻz oʻqiladi; Google uni koʻrsatmagan qidiruv hisobga olinmaydi.",
       "runs": "Takrorlar",
       "runsValue": "Har bir savol uni olgan har bir assistentga {runs} marta berilgan. Assistent har safar boshqacha javob beradi, shuning uchun bir marta soʻrash haqiqiy oʻzgarishni tasodifdan ajrata olmaydi.",
       "checks": "Tekshiruvlar",

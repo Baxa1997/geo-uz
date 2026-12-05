@@ -40,6 +40,11 @@ export function ScopeCard({ scope }: { scope: WaveScope }) {
   const { slots, prompts, branded } = scope;
   const nameOf = (engine: string) => (isEngineKey(engine) ? engineNames(engine) : engine);
   const chatgpt = scope.engines.find((engine) => engine.engine === "chatgpt");
+  // What this check didn't ask: Google's AI Overview before it was asked (3 Dec 2026), else nothing
+  const notChecked = scope.not_tracked
+    .filter((engine) => engine !== "yandex")
+    .map(() => t("notTrackedNames.google_ai_overviews"))
+    .join(", ");
 
   const words = useSlotWords();
   const located = (engine: ScopeEngine) => words.located(engine.location);
@@ -93,7 +98,9 @@ export function ScopeCard({ scope }: { scope: WaveScope }) {
         </ul>
       ),
     },
-    { key: "notTracked", label: t("notTracked"), value: scope.not_tracked.filter((engine) => engine !== "yandex").map(() => t("notTrackedNames.google_ai_overviews")).join(", ") },
+    // Only when something is left unchecked: since Google's AI Overview is asked (3 Dec 2026) the list is empty, and the
+    // row stood with its heading alone (seen on the live test of 5 Dec)
+    ...(notChecked ? [{ key: "notTracked", label: t("notTracked"), value: notChecked }] : []),
     {
       key: "questions",
       label: t("questions"),

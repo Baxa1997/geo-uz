@@ -67,8 +67,13 @@ export function Assistants({ report, metrics }: { report: Report; metrics: WaveM
                 <td className="text-pretty">
                   {row.top.ids.length > 0 ? (
                     <>
-                      {words.names(row.top.ids.map(nameOf))}
-                      {row.top.ids.includes(brand.id) && <span className="text-muted-foreground"> ({t("youLead")})</span>}
+                      {/* "(you)" right after the client's name, the client first when tied: after the list it read
+                          "Client and Rival (you)", as if both were the client (the live test of 5 Dec 2026) */}
+                      {words.names(
+                        row.top.ids.includes(brand.id)
+                          ? [`${nameOf(brand.id)} (${t("youLead")})`, ...row.top.ids.filter((id) => id !== brand.id).map(nameOf)]
+                          : row.top.ids.map(nameOf),
+                      )}
                       <span className={cn("tabular-nums", !row.top.ids.includes(brand.id) && row.top.value > row.named ? "font-semibold text-worse" : "text-muted-foreground")}>
                         {" "}
                         · {t("leaderNamed", { count: row.top.value, total: row.answers })}
