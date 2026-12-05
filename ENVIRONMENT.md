@@ -19,7 +19,10 @@ the user is told in the reply which variable, where to set it (this computer, Ve
 
 ## Frontend
 
-All three are public (built into the site), none is a secret. Nothing of Stripe's is set here: the backend makes the
+All three are public (built into the site), none is a secret. Since 5 Dec 2026 a build on Vercel that lacks one of
+them takes the value in the Vercel column (`LIVE_SITE` in `frontend/next.config.ts`; Vercel's own `VERCEL=1` tells it
+apart from this computer), after the site was built once with none of them and nobody could log in. A value set in
+the Vercel project still wins. Nothing of Stripe's is set here: the backend makes the
 checkout and billing pages and the site only follows their links, so Stripe's keys live on the server alone.
 
 | Variable | What it does | This computer | Vercel |
