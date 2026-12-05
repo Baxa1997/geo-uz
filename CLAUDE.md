@@ -168,7 +168,11 @@ waits for their look. The open work, in the order the user picks (ask as a short
   live, but **built without Vercel's three variables** (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_USE_MOCKS`,
   `NEXT_PUBLIC_LIVE`: none is inlined in its scripts): `/api/backend/*` goes to `localhost:8000` and Vercel answers 404
   `DNS_HOSTNAME_RESOLVED_PRIVATE`, so the login and every project page fail. Built on the branch `vercel-defaults`
-  (5 Dec), merged and pushed to both repositories when the user said "commit, push": a build on Vercel without them takes the live site's values (`frontend/next.config.ts`,
+  (5 Dec), merged into `main` when the user said "commit, push", and pushed to `geo-uz` only: the new repository
+  refuses pushes from Baxa1997 (403, read-only there; the GitHub CLI's LucidSoftware-tech account can push, and
+  switching to it was refused by this session's permission check). The site didn't rebuild from `geo-uz` (6 min), so
+  the domain is the new Vercel project's: a push of `main` to `origin` as LucidSoftware-tech, or the three variables
+  set in that project, brings the login back. A build on Vercel without them takes the live site's values (`frontend/next.config.ts`,
   `LIVE_SITE`; `ENVIRONMENT.md`), so a push brings the login back without touching Vercel. Checked: tsc and lint clean,
   the config evaluated with and without `VERCEL=1` and with a value set.
 
