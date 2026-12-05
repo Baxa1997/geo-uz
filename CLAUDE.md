@@ -163,9 +163,14 @@ waits for their look. The open work, in the order the user picks (ask as a short
   `NEXT_PUBLIC_USE_MOCKS=true`, `NEXT_PUBLIC_LIVE=auth,first-run,projects`), then www.seenovai.com and seenovai.com
   moved to it from the old project, and Web Analytics switched on. `FRONTEND_ORIGIN` on the server stays as it is while
   the domain is the same.
-- (4 Dec, urgent) The site is down: Vercel answers www.seenovai.com with "402 Payment required, `DEPLOYMENT_DISABLED`".
-  Vercel's dashboard (the team's Usage and Billing) says why: a plan's usage limit reached or a payment due. Once it is
-  back, the push of 4 Dec (`chatgpt-may-differ`) goes live with it.
+- (4 Dec, urgent) The site was down: Vercel answered www.seenovai.com with "402 Payment required,
+  `DEPLOYMENT_DISABLED`"; the user chose to settle it in Vercel. Back on 5 Dec at 09:39 UTC, with the push of 4 Dec
+  live, but **built without Vercel's three variables** (`NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_USE_MOCKS`,
+  `NEXT_PUBLIC_LIVE`: none is inlined in its scripts): `/api/backend/*` goes to `localhost:8000` and Vercel answers 404
+  `DNS_HOSTNAME_RESOLVED_PRIVATE`, so the login and every project page fail. Built on the branch `vercel-defaults`
+  (5 Dec), merged and pushed to both repositories when the user said "commit, push": a build on Vercel without them takes the live site's values (`frontend/next.config.ts`,
+  `LIVE_SITE`; `ENVIRONMENT.md`), so a push brings the login back without touching Vercel. Checked: tsc and lint clean,
+  the config evaluated with and without `VERCEL=1` and with a value set.
 
 - (3 Dec) DataForSEO: its API password reset (it passed through the chat) and money added (about $0.82 left, about 14 free
   checks with AI Overview); the new password into `backend/.env.server`, then copied to the server.
