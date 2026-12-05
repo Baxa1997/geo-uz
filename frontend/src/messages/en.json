@@ -340,6 +340,7 @@
       "lead": "How the numbers were collected, so the report can be checked and repeated.",
       "assistants": "How they were asked",
       "assistantsValue": "{names}: each question in a new conversation, with the assistant's own web search on. The scope card at the top names each model and the place each was told.",
+      "assistantsAio": "Google AI Overview: each question searched on Google as from the same place, and the AI Overview at the top of the results read word for word; a search where Google shows none is left out.",
       "runs": "Runs",
       "runsValue": "Each question was put {runs, plural, one {once} other {# times}} to each assistant that was given it. An assistant answers differently each time, so one run can't tell a real change from chance.",
       "checks": "Checks",

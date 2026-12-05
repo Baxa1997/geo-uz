@@ -1,6 +1,6 @@
 # Peec AI Teardown & Our Plan for Central Asia
 
-Oct 1, 2026 (updated Oct 6, 2026) · @Bakhriddin
+Oct 1, 2026 (updated Oct 6 and Dec 5, 2026) · @Bakhriddin
 
 Sources, read Oct 1–3, 2026:
 
@@ -12,6 +12,8 @@ Sources, read Oct 1–3, 2026:
 
 Since Oct 4 the inside of the app is described from those screenshots. Pages they don't show are marked "not in the screenshots".
 
+Checked again on Dec 5, 2026: peec.ai/pricing (plans, assistants, add-ons and limits) and the news of Peec's funding and revenue ("The company", with its sources). Where a number changed since October, both are given.
+
 ## Summary
 
 **Peec AI sells one idea: track a set of prompts across AI engines every day, and report three numbers per brand: visibility, position and sentiment.** Everything else on the site hangs off that: sources, actions, reports, integrations.
@@ -20,7 +22,7 @@ Since Oct 4 the inside of the app is described from those screenshots. Pages the
 
 **What we take.** The same core loop (prompts → answers → three metrics → sources → fixes), the automatic setup, the structure of their home page, and now the layout of their dashboard.
 
-**What we change for Central Asia.** Uzbek and Russian prompts, ChatGPT first with Gemini and Yandex next, weekly runs instead of daily, local sources (2GIS, local news, Telegram channels), Telegram delivery, and prices in soʻm that are a fraction of Peec's.
+**What we change for Central Asia.** Uzbek and Russian questions written like real customers', the assistants people here use (ChatGPT, Gemini and Google's AI Overview, all three on every plan since Dec 3, 2026; Gemini and ChatGPT have 93% of AI chatbot use in Uzbekistan, StatCounter, Oct 2026), weekly runs instead of daily, local sources (2GIS, local news, Telegram channels), plain words read on a phone, and a free first check. Our prices are about a third of Peec's a month, but not per answer: Peec's daily runs give about 5 times more answers per dollar ("Pricing side by side").
 
 **What we skip.** AI shopping, prompt volumes, the ads library, log-file integrations, SSO and the MCP server. They need data or customers we don't have.
 
@@ -55,11 +57,11 @@ Status of ours: **Built** = works in our frontend on mock data. **Partly** = a s
 
 | Feature | Peec | Ours | Our version for Central Asia |
 | --- | --- | --- | --- |
-| AI engines | Pick 3 of 7 collected from the engines' web interfaces: ChatGPT, Perplexity, AI Overviews, AI Mode, Gemini, Copilot, Naver. Enterprise adds 15 API models (OpenAI, Claude, Qwen, DeepSeek, Grok, Mistral, Meta, Perplexity). More models are an add-on | Built (ChatGPT) | ChatGPT now; Gemini and Yandex next. No Naver |
-| Prompts | 50 / 150 / 350 | Built | 25 / 75 / 300 |
-| Active engines per plan | 3 (Enterprise: unlimited) | Built (1) | 1 now, up to 3 later |
-| Frequency | Daily | Built (weekly) | Weekly: about 7× fewer AI calls, which is what makes local prices possible |
-| Monthly AI answers | 4,500 / 13,500 / 31,500 | Built | 300 / 900 / 3,600 (prompts × 3 samples × 4 weeks) |
+| AI engines | Pick 3 of 9 (Dec 5, 2026): ChatGPT, Perplexity, AI Overview, AI Mode, Gemini, Naver AI Briefing, ERNIE (Baidu), Bing AI Mode, Meta AI; collected from the engines' web interfaces, as setup said on Oct 4. In October 7, with Copilot and without ERNIE, Bing AI Mode and Meta AI. Enterprise: up to 26 models, with API ones (OpenAI, Claude, Qwen, DeepSeek, Grok, Mistral, Meta, Perplexity, Exa). A model more is an add-on: $30 / $70 / $140 a month | Built (3) | ChatGPT, Gemini and Google AI Overview since Dec 3, 2026; Yandex dropped on Dec 2. AI Mode is the one to test next; no Naver, ERNIE, Bing or Meta AI (barely used here) |
+| Prompts | 50 / 150 / 350 | Built | 25 / 50 (Standard, Pro); Enterprise by agreement |
+| Active engines per plan | 3 (Enterprise: unlimited) | Built (3) | All three on every plan |
+| Frequency | Daily (Enterprise: daily or weekly) | Built | Standard weekly, Pro twice a week: far fewer AI calls, which is what makes our prices possible |
+| Monthly AI answers | 4,500 / 13,500 / 31,500 | Built | About 325 / 1,300 (questions × 3 assistants × checks a month, one answer each; AI Overview counts only when Google shows one) |
 | Countries | 1 / 3 / 3 | Partly | Uzbekistan by city; Kazakhstan, Kyrgyzstan and Tajikistan later |
 | Projects | 1 / 2 / 5 | Built | 1 brand; Agentlik: up to 5 brands |
 | Languages | Unlimited | Built | Uzbek and Russian per prompt; Kazakh later |
@@ -122,7 +124,7 @@ Status of ours: **Built** = works in our frontend on mock data. **Partly** = a s
 | Custom tables & views | All plans | No | — |
 | Crawlability audit | All plans | Partly | The free check tests robots.txt for AI bots, prices as text, business markup and contacts; a full site audit is next |
 | AI referrals | All plans | Later | A script that counts visits from ChatGPT |
-| Crawl insights | 4M / 10M / 25M bot visits | Later | Cloudflare first |
+| Crawl insights | 4.5M / 13.5M / 31.5M bot visits (Dec 5; 4M / 10M / 25M in October) | Later | Cloudflare first |
 | Shareable dashboards | All plans | Built | The public report link. Since Oct 8 the report is a document in the order of a standard business report (title block, executive summary, key figures, position, topics, sources, wrong facts, recommendations, method, definitions, appendix), laid out for A4 |
 | Data Studio connector | Advanced and up | No | — |
 | API | Pro and up | Later | For agencies |
@@ -137,7 +139,7 @@ Status of ours: **Built** = works in our frontend on mock data. **Partly** = a s
 | Single sign-on | Enterprise | No | Login is by phone or Telegram |
 | Support | Chat; chat and email; dedicated | Built | Help form in the app; answers in Telegram |
 | Onboarding | Self-serve (about 16 screens, a checklist and a tour); custom for Enterprise | Built | Five steps laid out like Peec's setup (website, brand profile, competitors, topics, questions) with a live picture of the app beside the form; the first run starts at the end; a start checklist in the sidebar |
-| Peec agent (company and project context, memory, skills) | All plans | Partly | "GEO AI" panel: design only, no assistant behind it yet |
+| Peec agent (company and project context, memory, skills) | All plans, with 500 / 750 / 1,000 credits a month (Dec 5). The pricing page names no CMS or Linear integration: its integrations read bot traffic from CDNs and logs, and Google Analytics | Partly | Every action carries a task to paste into the owner's own AI (since Nov 17, 2026); the Seenova AI panel still gives a demo reply |
 | CDN and log providers | Vercel, Cloudflare, AWS, CloudFront, Google Cloud CDN, WordPress, Akamai, webhook, CSV upload | Later | Cloudflare only |
 
 ## Inside Peec's app, from a trial account
@@ -357,21 +359,37 @@ Source: Marketer Milk, "Peec AI Review" by Omid Ghiam, August 6, 2025. The artic
 | Managed GEO: we apply the fixes | Service | Most small businesses won't do it themselves |
 | Mystery shopper (multi-turn conversations) | Later | Easy to show in a demo |
 
+## The company (checked Dec 5, 2026)
+
+Peec AI is a Berlin company. Its founders, Marius Meiners (CEO), Tobias Siwonia (CTO) and Daniel Drabo (CRO), met in Antler's winter 2024 cohort. A seed round led by 20VC followed in July 2025 (reported as €5.2M to €7M), then a $21M Series A in November 2025 led by Singular, with Antler, Combination VC, identity.vc and S20: about $29M in all, at a valuation reported above $100M. Its revenue was $4M a year at the Series A and about $10M annualized by May 2026. It sells to SEO, content, brand and growth teams and to agencies with several clients.
+
+What it means for us: Peec can outspend us on breadth (nine assistants, integrations, an agent, daily runs). We win on depth in one region, where Peec measured a brand from Uzbekistan in English from the US and against the wrong competitors ("What Peec gets wrong").
+
+Sources: [TechCrunch, Nov 17, 2025](https://techcrunch.com/2025/11/17/as-consumers-ditch-google-for-chatgpt-peec-ai-raises-21m-to-help-brands-adapt/), [TechCrunch on $4M ARR](https://techcrunch.com/2025/11/17/as-ai-search-upends-brand-discovery-peec-ai-hits-4m-arr-and-raises-21m), [Peec's announcement](https://peec.ai/blog/we-raised-21m-series-a-to-help-brands-win-in-ai-search), [Tech.eu](https://tech.eu/2025/11/18/peec-ai-raises-21m-series-a-to-help-brands-win-in-ai-search/), [TechCrunch, May 23, 2026](https://techcrunch.com/2026/05/23/peec-one-of-berlins-rising-startups-more-than-doubled-annualized-revenue-in-months-to-10m-sources-say/).
+
 ## Pricing side by side
 
-| | Peec Starter | Peec Pro | Peec Advanced | Our Start | Our Biznes | Our Agentlik |
-| --- | --- | --- | --- | --- | --- | --- |
-| Price per month | $95 | $245 | $495 | 199,000 soʻm (~$16) | 490,000 soʻm (~$41) | 1,490,000 soʻm (~$124) |
-| Per month, billed yearly | $80 | $205 | $420 | — | — | — |
-| Prompts | 50 | 150 | 350 | 25 | 75 | 300 |
-| Engines | 3 | 3 | 3 | ChatGPT | ChatGPT | ChatGPT |
-| Frequency | Daily | Daily | Daily | Weekly | Weekly | Weekly |
-| AI answers per month | 4,500 | 13,500 | 31,500 | 300 | 900 | 3,600 |
-| Projects | 1 | 2 | 5 | 1 | 1 | Up to 5 brands |
-| Countries per project | 1 | 3 | 3 | Uzbekistan | Uzbekistan | Uzbekistan |
-| Users | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited |
+Peec as on [peec.ai/pricing](https://peec.ai/pricing) on Dec 5, 2026 (the same prices as on Oct 1); ours as since Nov 22, 2026.
 
-Peec also has an Enterprise plan (custom price: 722 prompts, unlimited projects and countries, daily or weekly runs, the API models) and separate agency pricing. Our equivalents are Managed GEO (from 3,000,000 soʻm a month) and Agentlik. Every Peec plan starts with a 7-day trial of Starter, and models beyond the plan's three are sold as an add-on (seen in the app on Oct 4).
+| | Peec Starter | Peec Pro | Peec Advanced | Seenova Standard | Seenova Pro |
+| --- | --- | --- | --- | --- | --- |
+| Price per month | $95 | $245 | $495 | $34.99 | $79.99 |
+| A year paid ahead | 15% off ($80, $205, $420 a month in October) | 15% off | 15% off | 10 months | 10 months |
+| Prompts (questions) | 50 | 150 | 350 | 25 | 50 |
+| Assistants | 3 of 9 | 3 of 9 | 3 of 9 | ChatGPT, Gemini, Google AI Overview | The same three |
+| A fourth assistant | $30 a month | $70 a month | $140 a month | — | — |
+| Frequency | Daily | Daily | Daily | Weekly | Twice a week |
+| AI answers per month | 4,500 | 13,500 | 31,500 | About 325 | About 1,300 |
+| Price per answer | About $0.021 | About $0.018 | About $0.016 | About $0.11 | About $0.06 |
+| Projects | 1 | 2 | 5 | 1 | 1 |
+| Countries per project | 1 | 3 | 3 | 1 | 1 |
+| Users | Unlimited | Unlimited | Unlimited | One login (members later) | One login (members later) |
+
+**Per month we cost about a third of Peec; per answer Peec is cheaper.** Its entry plan gives about 14 times our entry plan's answers, about 5 times more per dollar (3 times on the Pro plans). Peec asks every day and, as its setup said on Oct 4, collects from the assistants' web interfaces, which costs far less than our calls to each assistant's API with web search (about $0.04 an answer on ChatGPT, $0.035 on Gemini, $0.004 a Google search for AI Overview; `backend/PLAN.md`). So we never claim to be cheaper than Peec per answer. We claim what Peec doesn't do for a business here: questions in Uzbek and Russian written like real customers', local sites, plain words read on a phone, a free first check in five minutes, and Managed GEO done for them. Daily runs on our side would need a collector of our own, which the report spec rules out for now (§9.2).
+
+Peec also has an Enterprise plan (custom price: unlimited prompts and projects, daily or weekly runs, up to 26 models with the API ones, SSO, a dedicated contact) and separate agency pricing. Our equivalents are Enterprise and Managed GEO, both "Custom". Peec's plans start with a free trial (7 days of Starter when seen in the app on Oct 4; the pricing page gives no length).
+
+In October our plans were in soʻm (Start 199,000, Biznes 490,000, Agentlik 1,490,000 a month, ChatGPT alone, weekly, 3 samples a prompt); dollar plans replaced them on Nov 15, repriced on Nov 22 (`PLAN.md`).
 
 A year earlier (Marketer Milk, August 2025) Peec sold Starter at $89 (25 prompts, 3 countries), Pro at $199 (100 prompts, 5 countries) and Enterprise at $499 (300+ prompts, 10+ countries), with ChatGPT, Perplexity and AI Overviews on every plan. Since then Starter went from 25 to 50 prompts for $6 more, and Pro from 100 to 150 prompts for $46 more.
 
